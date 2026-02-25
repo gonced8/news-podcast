@@ -1,0 +1,10 @@
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Notícias do Dia</title>
+    <description>Resumo diário das principais notícias (edição Portugal), em formato podcast com dois apresentadores.</description>
+    <link>https://news-podcast.goncaloraposo.com</link>
+    <language>pt-pt</language>
+    <itunes:image href="https://news-podcast.goncaloraposo.com/artwork.png" />
+    <lastBuildDate>Wed, 25 Feb 2026 16:59:47 +0000</lastBuildDate>
+  </channel>
+</rss>

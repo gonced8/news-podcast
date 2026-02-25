@@ -1,0 +1,138 @@
+"""Generate podcast audio from a news document using notebooklm-py."""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import os
+from pathlib import Path
+
+from notebooklm import (
+    AudioFormat,
+    AudioLength,
+    NotebookLMClient,
+)
+
+logger = logging.getLogger(__name__)
+
+# Env key for optional episode duration override (e.g. "short" for ~5 min, "long" for ~20 min).
+EPISODE_DURATION_ENV = "EPISODE_DURATION"
+
+_AUDIO_LENGTH_MAP = {
+    "short": AudioLength.SHORT,
+    "5": AudioLength.SHORT,
+    "default": AudioLength.DEFAULT,
+    "medium": AudioLength.DEFAULT,
+    "long": AudioLength.LONG,
+    "20": AudioLength.LONG,
+}
+
+
+def get_audio_length_from_env() -> AudioLength:
+    """Return AudioLength from EPISODE_DURATION env var, or LONG if unset/invalid."""
+    raw = (os.environ.get(EPISODE_DURATION_ENV) or "").strip().lower()
+    if not raw:
+        return AudioLength.LONG
+    return _AUDIO_LENGTH_MAP.get(raw, AudioLength.LONG)
+
+
+async def _wait_for_audio_with_feedback(
+    client: NotebookLMClient,
+    notebook_id: str,
+    task_id: str,
+    timeout: float = 600.0,
+    initial_interval: float = 5.0,
+    max_interval: float = 15.0,
+) -> None:
+    """Poll until audio generation is complete, printing status each time."""
+    start = asyncio.get_running_loop().time()
+    interval = initial_interval
+    last_status = None
+    while True:
+        status = await client.artifacts.poll_status(notebook_id, task_id)
+        if status.status != last_status:
+            last_status = status.status
+            logger.info("NotebookLM generation status: %s", status.status)
+        if status.is_complete:
+            return
+        if status.is_failed:
+            err = getattr(status, "error", None) or "unknown"
+            raise RuntimeError(f"NotebookLM audio generation failed: {err}")
+        elapsed = asyncio.get_running_loop().time() - start
+        if elapsed > timeout:
+            raise TimeoutError(f"Audio generation timed out after {timeout:.0f}s")
+        sleep_for = min(interval, timeout - elapsed)
+        if sleep_for > 0:
+            await asyncio.sleep(sleep_for)
+        interval = min(interval * 1.5, max_interval)
+
+
+async def generate_episode_async(
+    news_document: str,
+    output_path: str | Path,
+    *,
+    title: str = "Notícias do dia",
+    language: str = "pt",
+    audio_format: AudioFormat = AudioFormat.DEEP_DIVE,
+    audio_length: AudioLength | None = None,
+    instructions: str | None = "Dois apresentadores a discutir as notícias do dia em tom conversacional.",
+) -> Path:
+    """
+    Create a notebook, add the news document as a text source, generate audio, and download MP3.
+
+    Uses NOTEBOOKLM_AUTH_JSON if set (CI); otherwise uses default storage (e.g. from notebooklm login).
+    Episode length can be overridden with EPISODE_DURATION (e.g. "short" for ~5 min, "long" for ~20 min).
+    """
+    path = Path(output_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if audio_length is None:
+        audio_length = get_audio_length_from_env()
+    logger.info("Episode duration: %s (set EPISODE_DURATION to override)", audio_length.name)
+
+    client = await NotebookLMClient.from_storage()
+    async with client:
+        logger.info("Creating NotebookLM notebook: %s", title)
+        nb = await client.notebooks.create(title)
+        logger.info("Adding news document as source (waiting for processing)")
+        await client.sources.add_text(
+            nb.id,
+            title=title,
+            content=news_document,
+            wait=True,
+            wait_timeout=300.0,
+        )
+        logger.info("Starting audio generation (format=%s, length=%s)", audio_format, audio_length)
+        status = await client.artifacts.generate_audio(
+            nb.id,
+            language=language,
+            instructions=instructions,
+            audio_format=audio_format,
+            audio_length=audio_length,
+        )
+        logger.info("Waiting for audio generation (task_id=%s, timeout=600s)", status.task_id[:16] + "...")
+        await _wait_for_audio_with_feedback(
+            client,
+            nb.id,
+            status.task_id,
+            timeout=600.0,
+        )
+        logger.info("Downloading MP3 to %s", path)
+        await client.artifacts.download_audio(nb.id, str(path))
+    logger.info("Audio generation finished successfully")
+    return path
+
+
+def generate_episode(
+    news_document: str,
+    output_path: str | Path,
+    **kwargs: object,
+) -> Path:
+    """Synchronous wrapper for generate_episode_async."""
+    return asyncio.run(generate_episode_async(news_document, output_path, **kwargs))
+
+
+def get_client_auth_path() -> str | None:
+    """Return storage path from NOTEBOOKLM_AUTH_JSON or NOTEBOOKLM_HOME if set."""
+    if os.environ.get("NOTEBOOKLM_AUTH_JSON"):
+        return None
+    return os.environ.get("NOTEBOOKLM_HOME", os.path.expanduser("~/.notebooklm"))

@@ -1,3 +1,6 @@
+# Local episode output (MP3s are uploaded to Archive.org)
+episodes/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
