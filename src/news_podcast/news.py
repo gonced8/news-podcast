@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import html
 import logging
+import os
 import re
+from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -20,21 +22,50 @@ LISBON = ZoneInfo("Europe/Lisbon")
 _PORTUGAL_PARAMS = "hl=pt-PT&gl=PT&ceid=PT:pt"
 PORTUGAL_EDITION_RSS = f"https://news.google.com/rss?{_PORTUGAL_PARAMS}"
 
-# Topic feeds (World, Business, Technology, Science, Health, Entertainment) in Portugal edition.
-# See e.g. https://www.fivefilters.org/2021/google-news-rss-feeds/
+# Topic feeds: Portugal (search), World, Business, Technology, Science, Health, Entertainment, Sports (last).
+# Portugal = search RSS for "Portugal" in pt-PT; topic IDs from e.g. https://www.fivefilters.org/2021/google-news-rss-feeds/
 PORTUGAL_TOPIC_FEEDS = [
+    f"https://news.google.com/rss/search?q=Portugal&{_PORTUGAL_PARAMS}",  # Portugal (news about Portugal)
     f"https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx1YlY4U0FtVnVHZ0pWVXlnQVAB?{_PORTUGAL_PARAMS}",  # World
     f"https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx6TVdZU0FtVnVHZ0pWVXlnQVAB?{_PORTUGAL_PARAMS}",  # Business
     f"https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGRqTVhZU0FtVnVHZ0pIUWlnQVAB?{_PORTUGAL_PARAMS}",  # Technology
     f"https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRFp0Y1RjU0FtVnVHZ0pWVXlnQVAB?{_PORTUGAL_PARAMS}",  # Science
     f"https://news.google.com/rss/topics/CAAqIQgKIhtDQkFTRGdvSUwyMHZNR3QwTlRFU0FtVnVLQUFQAQ?{_PORTUGAL_PARAMS}",   # Health
     f"https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNREpxYW5RU0FtVnVHZ0pWVXlnQVAB?{_PORTUGAL_PARAMS}",  # Entertainment
+    f"https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRFp1ZEdvU0FtVnVHZ0pWVXlnQVAB?{_PORTUGAL_PARAMS}",  # Sports (Portugal edition)
 ]
 
 # All feeds to fetch (main + topics) for more coverage.
 ALL_PORTUGAL_FEEDS = [PORTUGAL_EDITION_RSS] + PORTUGAL_TOPIC_FEEDS
-# Labels for logging (same order as ALL_PORTUGAL_FEEDS).
-FEED_LABELS = ["Main", "World", "Business", "Technology", "Science", "Health", "Entertainment"]
+# Labels for logging and doc (same order as ALL_PORTUGAL_FEEDS). Portuguese (pt-PT).
+FEED_LABELS = [
+    "Principal",      # Main
+    "Portugal",
+    "Mundo",          # World
+    "Negócios",       # Business
+    "Tecnologia",     # Technology
+    "Ciência",        # Science
+    "Saúde",          # Health
+    "Entretenimento", # Entertainment
+    "Desporto",       # Sports
+]
+# Order for the doc: Main first, then topic feeds (by this index).
+FEED_ORDER = {label: i for i, label in enumerate(FEED_LABELS)}
+
+# Max articles per feed/topic after dedup. Override with NEWS_MAX_ARTICLES_PER_FEED env.
+DEFAULT_MAX_ARTICLES_PER_FEED = 10
+
+
+def get_max_articles_per_feed() -> int:
+    """Return max articles per topic from env or default (used after dedup; up to N per feed)."""
+    raw = os.environ.get("NEWS_MAX_ARTICLES_PER_FEED", "").strip()
+    if not raw:
+        return DEFAULT_MAX_ARTICLES_PER_FEED
+    try:
+        n = int(raw)
+        return max(1, n) if n > 0 else DEFAULT_MAX_ARTICLES_PER_FEED
+    except ValueError:
+        return DEFAULT_MAX_ARTICLES_PER_FEED
 
 
 @dataclass
@@ -45,6 +76,7 @@ class Article:
     url: str
     description: str
     published_at: datetime
+    source_feed: str = ""  # Feed label (Main, World, etc.) for ordering and display
 
 
 def get_previous_day_lisbon(reference: datetime | None = None) -> date:
@@ -85,6 +117,7 @@ def _parse_pubdate(entry: feedparser.FeedParserDict) -> datetime | None:
 def _fetch_one_feed(
     feed_url: str,
     target_date: date,
+    source_feed: str = "",
 ) -> list[Article]:
     """Fetch a single RSS feed and return articles whose pubDate is on target_date in Lisbon."""
     resp = feedparser.parse(
@@ -116,6 +149,7 @@ def _fetch_one_feed(
                 url=link,
                 description=description,
                 published_at=dt,
+                source_feed=source_feed,
             )
         )
     return articles
@@ -133,7 +167,7 @@ def fetch_articles_for_date(target_date: date) -> list[Article]:
         label = FEED_LABELS[i] if i < len(FEED_LABELS) else f"Feed_{i}"
         logger.info("Fetching RSS feed: %s", label)
         try:
-            batch = _fetch_one_feed(feed_url, target_date)
+            batch = _fetch_one_feed(feed_url, target_date, source_feed=label)
             new_from_feed = sum(1 for a in batch if a.url and a.url not in seen_urls)
             for a in batch:
                 if a.url and a.url not in seen_urls:
@@ -150,10 +184,21 @@ def fetch_articles_for_date(target_date: date) -> list[Article]:
             )
             # Continue with other feeds; do not re-raise
 
-    # Sort by published_at so the document order is chronological
-    merged.sort(key=lambda a: a.published_at)
-    logger.info("Merged total: %d unique articles from %d feeds", len(merged), len(ALL_PORTUGAL_FEEDS))
-    return merged
+    # Sort by feed only (Main first, then topics). Within each feed we keep RSS order (Google uses relevance, not chronological).
+    merged.sort(key=lambda a: FEED_ORDER.get(a.source_feed, 99))
+    logger.info("Merged total: %d unique articles from %d feeds (order: feed, then RSS relevance order)", len(merged), len(ALL_PORTUGAL_FEEDS))
+
+    # Cap to max per topic: take first N per feed (Main, then World, etc.)
+    max_per_feed = get_max_articles_per_feed()
+    by_feed: dict[str, list[Article]] = defaultdict(list)
+    for a in merged:
+        by_feed[a.source_feed].append(a)
+    result = []
+    for label in FEED_LABELS:
+        result.extend(by_feed[label][:max_per_feed])
+    if len(result) < len(merged):
+        logger.info("Capped to max %d per topic: %d articles total", max_per_feed, len(result))
+    return result
 
 
 def build_news_document(articles: list[Article], target_date: date) -> str:
@@ -170,10 +215,16 @@ def build_news_document(articles: list[Article], target_date: date) -> str:
     ]
     for i, a in enumerate(articles, 1):
         lines.append(f"## {i}. {a.title}")
+        if a.source_feed:
+            lines.append("")
+            lines.append(f"**Tópico:** {a.source_feed}")
         summary = _strip_html(a.description) if a.description else ""
         if summary:
             lines.append("")
             lines.append(summary)
+        else:
+            lines.append("")
+            lines.append("(Resumo não disponível no feed.)")
         lines.append("")
         lines.append(f"Fonte: {a.url}")
         lines.append("")

@@ -2,7 +2,7 @@
 
 Generates a ~20-minute daily podcast episode in European Portuguese (pt-PT) with two hosts discussing the previous day's main news. News is fetched from the **Portugal edition** of Google News (worldwide + local), then turned into audio with [notebooklm-py](https://github.com/teng-lin/notebooklm-py). Episodes are uploaded to **Archive.org** (free, unlimited storage and bandwidth) and the podcast RSS feed is served from GitHub Pages at **news-podcast.goncaloraposo.com**.
 
-**News source:** The app fetches from **seven** Google News RSS feeds (Portugal edition): the [main top-stories feed](https://news.google.com/rss?hl=pt-PT&gl=PT&ceid=PT:pt) plus topic feeds for World, Business, Technology, Science, Health, and Entertainment (same locale). Items are filtered to the previous calendar day in Lisbon time, merged and deduplicated by URL. The text sent to NotebookLM is **plain Markdown** (HTML stripped from RSS descriptions) with one `## N. Title` + summary + source per story, which works better for audio overviews than raw HTML.
+**News source:** The app fetches from **nine** Google News RSS feeds (Portugal edition): the [main top-stories feed](https://news.google.com/rss?hl=pt-PT&gl=PT&ceid=PT:pt), a **Portugal** topic (search), plus World, Business, Technology, Science, Health, Entertainment, and **Sports** (last; same locale). Items are filtered to the previous calendar day in Lisbon time, merged and deduplicated by URL. The text sent to NotebookLM is **plain Markdown** (HTML stripped from RSS descriptions) with one `## N. Title` + summary + source per story, which works better for audio overviews than raw HTML.
 
 ## Schedule
 
@@ -18,11 +18,14 @@ Generates a ~20-minute daily podcast episode in European Portuguese (pt-PT) with
 | `ARCHIVE_SECRET_KEY`      | Yes      | Internet Archive S3 secret key. |
 | `ARCHIVE_ITEM_ID`        | No       | Archive.org item identifier for the podcast (default: `news-podcast-goncaloraposo`). One item = one show; each episode is a file. |
 | `EPISODE_DURATION`       | No       | NotebookLM episode length: `short` or `5` (~5 min), `default`/`medium`, `long` or `20` (~20 min, default). |
+| `NEWS_MAX_ARTICLES_PER_FEED` | No  | Max articles per topic after dedup (default: 10). Up to this many from each feed (Main, World, …). |
 | `GITHUB_TOKEN`           | Yes (CI) | Default workflow token; needs repo write to push `feed.xml` and `episodes.json`. |
 
 No GNews or other news API key is required; news comes from the public Google News RSS (Portugal edition).
 
-**Article count:** We pull from seven feeds (main + six topics), so you get many more stories than from the main feed alone. Results are still limited to **pubDate on the previous calendar day in Lisbon** and deduplicated by URL. Each topic feed returns a limited number of items (~10–20); after merging and deduplication you typically get a few dozen unique articles. There is no Google API for “all news from date X”; this multi-feed + client-side date filter is the approach used here.
+**Article count and order:** We pull from nine feeds (main + Portugal + seven topics), then deduplicate by URL. Articles are ordered **main news first, then topics**; within each feed we keep **Google’s RSS order** (relevance-based, not chronological — Google doesn’t document the exact algorithm). We cap at **10 articles per topic by default** (so up to 90 total); set `NEWS_MAX_ARTICLES_PER_FEED` to change the per-topic cap. The generated Markdown lists each article with its **topic** (e.g. **Tópico:** Main). Results are limited to **pubDate on the previous calendar day in Lisbon**.
+
+**Summaries:** Google News RSS often provides no real summary or only a list of related headlines. When the feed has no usable description we insert “(Resumo não disponível no feed.)”. For richer summaries you’d need a different source (e.g. a paid news API with full snippets).
 
 For **GitHub Actions**, add these as repository secrets: `NOTEBOOKLM_AUTH_JSON`, `ARCHIVE_ACCESS_KEY`, `ARCHIVE_SECRET_KEY`, and optionally `ARCHIVE_ITEM_ID`. The workflow uses the default `GITHUB_TOKEN` to push updated `docs/` (feed and episodes) after each run.
 
