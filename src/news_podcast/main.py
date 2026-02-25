@@ -33,6 +33,7 @@ from news_podcast.feed import append_episode_and_save_feed
 from news_podcast.news import (
     build_news_document,
     fetch_articles_for_date,
+    get_max_articles_per_feed,
     get_previous_day_lisbon,
 )
 
@@ -42,9 +43,10 @@ logger = logging.getLogger(__name__)
 def _log_configuration(target_date: date) -> None:
     """Log the effective configuration used for this run."""
     logger.info(
-        "Configuration: date=%s | episode_duration=%s | archive_item=%s | notebooklm_auth=%s",
+        "Configuration: date=%s | episode_duration=%s | max_per_topic=%s | archive_item=%s | notebooklm_auth=%s",
         target_date,
         get_audio_length_from_env().name,
+        get_max_articles_per_feed(),
         get_item_id(),
         "env (NOTEBOOKLM_AUTH_JSON)" if os.environ.get("NOTEBOOKLM_AUTH_JSON") else "storage (~/.notebooklm)",
     )
