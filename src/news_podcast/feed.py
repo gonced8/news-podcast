@@ -65,12 +65,14 @@ def build_feed_xml(episodes: list[dict]) -> str:
     ET.SubElement(channel, "link").text = FEED_LINK
     ET.SubElement(channel, "language").text = FEED_LANGUAGE
     img = ET.SubElement(channel, "itunes:image", attrib={"href": FEED_IMAGE})
-    # Email in feed is required by Spotify (and useful for Apple) to verify ownership
+    # Author and email required by Spotify/Apple for verification and display
     feed_email = os.environ.get("FEED_EMAIL", "").strip()
+    feed_author = os.environ.get("FEED_AUTHOR", "").strip() or FEED_TITLE
+    ET.SubElement(channel, "itunes:author").text = feed_author
     if feed_email:
         ET.SubElement(channel, "managingEditor").text = feed_email
         owner = ET.SubElement(channel, "itunes:owner")
-        ET.SubElement(owner, "itunes:name").text = FEED_TITLE
+        ET.SubElement(owner, "itunes:name").text = feed_author
         ET.SubElement(owner, "itunes:email").text = feed_email
     ET.SubElement(channel, "lastBuildDate").text = datetime.utcnow().strftime(
         "%a, %d %b %Y %H:%M:%S +0000"
