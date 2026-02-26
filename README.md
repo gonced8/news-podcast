@@ -17,6 +17,7 @@ Generates a ~20-minute daily podcast episode in European Portuguese (pt-PT) with
 | `ARCHIVE_ACCESS_KEY`      | Yes      | Internet Archive S3 access key ([get at archive.org/account/s3.php](https://archive.org/account/s3.php)). |
 | `ARCHIVE_SECRET_KEY`      | Yes      | Internet Archive S3 secret key. |
 | `ARCHIVE_ITEM_ID`        | No       | Archive.org item identifier for the podcast (default: `news-podcast-goncaloraposo`). One item = one show; each episode is a file. |
+| `FEED_EMAIL`             | No       | Email added to the RSS feed (e.g. for Spotify/Apple verification). Set if you plan to submit to Spotify. |
 | `EPISODE_DURATION`       | No       | NotebookLM episode length: `short` or `5` (~5 min), `default`/`medium`, `long` or `20` (~20 min, default). |
 | `NEWS_MAX_ARTICLES_PER_FEED` | No  | Max articles per topic after dedup (default: 10). Up to this many from each feed (Main, World, …). |
 | `GITHUB_TOKEN`           | Yes (CI) | Default workflow token; needs repo write to push `feed.xml` and `episodes.json`. |
@@ -106,7 +107,10 @@ Requires `ARCHIVE_ACCESS_KEY` and `ARCHIVE_SECRET_KEY` (e.g. in `.env`).
 
 ## Spotify
 
-There is no automation for Spotify in this repo. You configure the show in [Spotify for Podcasters](https://podcasters.spotify.com/) and submit the feed URL above once.
+1. **Add your email to the feed** (required for Spotify to verify ownership). Set `FEED_EMAIL` in `.env` (e.g. the same email as your Spotify account), then regenerate the feed (run the pipeline or upload a file so `docs/feed.xml` is rewritten). Commit and push so GitHub Pages serves the updated feed. Wait at least 15 minutes after the feed is live.
+2. **Submit the podcast**: Go to [Spotify for Podcasters → Submit](https://podcasters.spotify.com/dash/submit), sign in, and paste your feed URL: **https://news-podcast.goncaloraposo.com/feed.xml**
+3. **Verify**: Spotify will email you an 8-digit code; enter it in the submission form.
+4. **Complete**: Choose category (e.g. News), language (Portuguese), country, then Submit. New episodes will appear on Spotify automatically; no need to resubmit.
 
 ## License
 

@@ -5,6 +5,11 @@
     <link>https://news-podcast.goncaloraposo.com</link>
     <language>pt-pt</language>
     <itunes:image href="https://news-podcast.goncaloraposo.com/artwork.png" />
+    <managingEditor>gonced8@gmail.com</managingEditor>
+    <itunes:owner>
+      <itunes:name>Notícias do Dia</itunes:name>
+      <itunes:email>gonced8@gmail.com</itunes:email>
+    </itunes:owner>
     <lastBuildDate>Wed, 25 Feb 2026 23:56:28 +0000</lastBuildDate>
     <item>
       <title>2026-02-25 Desfiladeiro português e a aposta da Meta</title>
