@@ -21,6 +21,9 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(levelname)s: %(message)s",
 )
+# Reduce noise from notebooklm and HTTP libs
+for _logger_name in ("notebooklm", "httpx", "httpcore"):
+    logging.getLogger(_logger_name).setLevel(logging.WARNING)
 
 # Load .env from repo root when present (local development)
 _load_env = Path(__file__).resolve().parent.parent.parent / ".env"
