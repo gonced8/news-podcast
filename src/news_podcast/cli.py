@@ -79,7 +79,9 @@ def main() -> None:
     subparsers = parser.add_subparsers(dest="command", help="Command")
 
     # run (default)
-    run_parser = subparsers.add_parser("run", help="Run the full pipeline (fetch news → NotebookLM → upload → RSS)")
+    run_parser = subparsers.add_parser(
+        "run", help="Run the full pipeline (fetch news → NotebookLM → upload → RSS)"
+    )
     run_parser.set_defaults(command="run")
 
     # upload
@@ -123,6 +125,7 @@ def main() -> None:
 
     if args.command == "run":
         from news_podcast.main import run
+
         run()
         return
 
@@ -134,7 +137,10 @@ def main() -> None:
             parsed = _parse_date_from_filename(file_path)
             episode_date = parsed if parsed is not None else (date.today() - timedelta(days=1))
             if parsed is None:
-                logger.info("No YYYY-MM-DD in filename; using previous day as episode date: %s", episode_date)
+                logger.info(
+                    "No YYYY-MM-DD in filename; using previous day as episode date: %s",
+                    episode_date,
+                )
         title = args.title or f"{episode_date.isoformat()} {file_path.stem.replace('_', ' ')}"
         description = args.description or (
             f"Resumo das principais notícias do dia {episode_date.isoformat()} (edição Portugal)."

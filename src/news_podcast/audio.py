@@ -75,7 +75,9 @@ async def generate_episode_async(
     language: str = "pt",
     audio_format: AudioFormat = AudioFormat.DEEP_DIVE,
     audio_length: AudioLength | None = None,
-    instructions: str | None = "Dois apresentadores a discutir as notícias do dia em tom conversacional.",
+    instructions: (
+        str | None
+    ) = "Dois apresentadores a discutir as notícias do dia em tom conversacional.",
 ) -> Path:
     """
     Create a notebook, add the news document as a text source, generate audio, and download MP3.
@@ -109,7 +111,9 @@ async def generate_episode_async(
             audio_format=audio_format,
             audio_length=audio_length,
         )
-        logger.info("Waiting for audio generation (task_id=%s, timeout=600s)", status.task_id[:16] + "...")
+        logger.info(
+            "Waiting for audio generation (task_id=%s, timeout=600s)", status.task_id[:16] + "..."
+        )
         await _wait_for_audio_with_feedback(
             client,
             nb.id,

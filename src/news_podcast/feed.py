@@ -46,7 +46,9 @@ def build_rss_item(
     if enclosure_length is not None:
         enc.set("length", str(enclosure_length))
     # guid: unique id for the episode (RSS 2.0); we use enclosure URL so clients can deduplicate
-    ET.SubElement(item, "guid", attrib={"isPermaLink": "true"}).text = guid if guid is not None else enclosure_url
+    ET.SubElement(item, "guid", attrib={"isPermaLink": "true"}).text = (
+        guid if guid is not None else enclosure_url
+    )
     return item
 
 
@@ -146,4 +148,9 @@ def append_episode_and_save_feed(
     feed_xml = build_feed_xml(episodes)
     feed_path = docs_dir / "feed.xml"
     feed_path.write_text(feed_xml, encoding="utf-8")
-    logger.info("Appended episode %s; feed now has %d episodes (saved to %s)", title, len(episodes), feed_path)
+    logger.info(
+        "Appended episode %s; feed now has %d episodes (saved to %s)",
+        title,
+        len(episodes),
+        feed_path,
+    )
