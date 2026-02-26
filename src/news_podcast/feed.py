@@ -17,6 +17,16 @@ FEED_IMAGE = f"{FEED_LINK}/artwork.png"
 FEED_LANGUAGE = "pt-pt"
 
 
+def _enclosure_type_from_url(url: str) -> str:
+    """Return MIME type for enclosure from URL path (e.g. .m4a -> audio/mp4)."""
+    path = url.split("?")[0].lower()
+    if path.endswith(".m4a"):
+        return "audio/mp4"
+    if path.endswith(".mp3"):
+        return "audio/mpeg"
+    return "audio/mpeg"
+
+
 def build_rss_item(
     title: str,
     description: str,
@@ -30,12 +40,12 @@ def build_rss_item(
     ET.SubElement(item, "title").text = title
     ET.SubElement(item, "description").text = description
     ET.SubElement(item, "pubDate").text = pub_date.strftime("%a, %d %b %Y %H:%M:%S %z")
-    enc = ET.SubElement(item, "enclosure", attrib={"url": enclosure_url, "type": "audio/mpeg"})
+    enc_type = _enclosure_type_from_url(enclosure_url)
+    enc = ET.SubElement(item, "enclosure", attrib={"url": enclosure_url, "type": enc_type})
     if enclosure_length is not None:
         enc.set("length", str(enclosure_length))
-    if guid is None:
-        guid = enclosure_url
-    ET.SubElement(item, "guid", attrib={"isPermaLink": "true"}).text = guid
+    # guid: unique id for the episode (RSS 2.0); we use enclosure URL so clients can deduplicate
+    ET.SubElement(item, "guid", attrib={"isPermaLink": "true"}).text = guid if guid is not None else enclosure_url
     return item
 
 
@@ -43,7 +53,8 @@ def build_feed_xml(episodes: list[dict]) -> str:
     """
     Build RSS 2.0 / iTunes-compatible feed XML.
 
-    Each episode dict should have: title, description, pub_date (datetime or ISO str), url, length (optional), guid (optional).
+    Each episode dict should have: title, description, pub_date (datetime or ISO str), url, length (optional).
+    guid in RSS is derived from url when not present (so clients can deduplicate episodes).
     """
     root = ET.Element("rss", attrib={"version": "2.0"})
     root.set("xmlns:itunes", "http://www.itunes.com/dtds/podcast-1.0.dtd")
@@ -111,7 +122,6 @@ def append_episode_and_save_feed(
     episodes_path = docs_dir / "episodes.json"
     episodes = load_episodes_json(episodes_path)
     logger.info("Loaded %d existing episodes from %s", len(episodes), episodes_path)
-    guid = url
     pub_date = datetime(episode_date.year, episode_date.month, episode_date.day, 1, 0, 0)
     new_ep = {
         "title": title,
@@ -119,7 +129,6 @@ def append_episode_and_save_feed(
         "pub_date": pub_date.isoformat(),
         "url": url,
         "length": length,
-        "guid": guid,
         "date": episode_date.isoformat(),
     }
     episodes.insert(0, new_ep)
