@@ -27,8 +27,8 @@ _load_env = Path(__file__).resolve().parent.parent.parent / ".env"
 if _load_env.exists():
     load_dotenv(_load_env)
 
-from news_podcast.audio import generate_episode, get_audio_length_from_env
 from news_podcast.archive_upload import get_item_id, upload_episode
+from news_podcast.audio import generate_episode, get_audio_length_from_env
 from news_podcast.feed import append_episode_and_save_feed
 from news_podcast.news import (
     build_news_document,
@@ -48,7 +48,11 @@ def _log_configuration(target_date: date) -> None:
         get_audio_length_from_env().name,
         get_max_articles_per_feed(),
         get_item_id(),
-        "env (NOTEBOOKLM_AUTH_JSON)" if os.environ.get("NOTEBOOKLM_AUTH_JSON") else "storage (~/.notebooklm)",
+        (
+            "env (NOTEBOOKLM_AUTH_JSON)"
+            if os.environ.get("NOTEBOOKLM_AUTH_JSON")
+            else "storage (~/.notebooklm)"
+        ),
     )
     if os.environ.get("DATE_OVERRIDE"):
         logger.info("Configuration: DATE_OVERRIDE=%s", os.environ.get("DATE_OVERRIDE"))

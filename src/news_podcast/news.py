@@ -30,7 +30,7 @@ PORTUGAL_TOPIC_FEEDS = [
     f"https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx6TVdZU0FtVnVHZ0pWVXlnQVAB?{_PORTUGAL_PARAMS}",  # Business
     f"https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGRqTVhZU0FtVnVHZ0pIUWlnQVAB?{_PORTUGAL_PARAMS}",  # Technology
     f"https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRFp0Y1RjU0FtVnVHZ0pWVXlnQVAB?{_PORTUGAL_PARAMS}",  # Science
-    f"https://news.google.com/rss/topics/CAAqIQgKIhtDQkFTRGdvSUwyMHZNR3QwTlRFU0FtVnVLQUFQAQ?{_PORTUGAL_PARAMS}",   # Health
+    f"https://news.google.com/rss/topics/CAAqIQgKIhtDQkFTRGdvSUwyMHZNR3QwTlRFU0FtVnVLQUFQAQ?{_PORTUGAL_PARAMS}",  # Health
     f"https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNREpxYW5RU0FtVnVHZ0pWVXlnQVAB?{_PORTUGAL_PARAMS}",  # Entertainment
     f"https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRFp1ZEdvU0FtVnVHZ0pWVXlnQVAB?{_PORTUGAL_PARAMS}",  # Sports (Portugal edition)
 ]
@@ -39,15 +39,15 @@ PORTUGAL_TOPIC_FEEDS = [
 ALL_PORTUGAL_FEEDS = [PORTUGAL_EDITION_RSS] + PORTUGAL_TOPIC_FEEDS
 # Labels for logging and doc (same order as ALL_PORTUGAL_FEEDS). Portuguese (pt-PT).
 FEED_LABELS = [
-    "Principal",      # Main
+    "Principal",  # Main
     "Portugal",
-    "Mundo",          # World
-    "Negócios",       # Business
-    "Tecnologia",     # Technology
-    "Ciência",        # Science
-    "Saúde",          # Health
-    "Entretenimento", # Entertainment
-    "Desporto",       # Sports
+    "Mundo",  # World
+    "Negócios",  # Business
+    "Tecnologia",  # Technology
+    "Ciência",  # Science
+    "Saúde",  # Health
+    "Entretenimento",  # Entertainment
+    "Desporto",  # Sports
 ]
 # Order for the doc: Main first, then topic feeds (by this index).
 FEED_ORDER = {label: i for i, label in enumerate(FEED_LABELS)}
@@ -85,7 +85,7 @@ def get_previous_day_lisbon(reference: datetime | None = None) -> date:
         reference = datetime.now(LISBON)
     else:
         reference = reference.astimezone(LISBON)
-    return (reference.date() - timedelta(days=1))
+    return reference.date() - timedelta(days=1)
 
 
 def _strip_html(text: str) -> str:
@@ -125,7 +125,9 @@ def _fetch_one_feed(
         request_headers={"User-Agent": "NewsPodcast/1.0 (RSS feed fetcher)"},
     )
     if resp.bozo and getattr(resp, "bozo_exception", None):
-        raise RuntimeError(f"Failed to parse RSS {feed_url!r}: {resp.bozo_exception}") from resp.bozo_exception
+        raise RuntimeError(
+            f"Failed to parse RSS {feed_url!r}: {resp.bozo_exception}"
+        ) from resp.bozo_exception
 
     start = datetime(target_date.year, target_date.month, target_date.day, 0, 0, 0, tzinfo=LISBON)
     end = start.replace(hour=23, minute=59, second=59, microsecond=999999)
@@ -173,7 +175,12 @@ def fetch_articles_for_date(target_date: date) -> list[Article]:
                 if a.url and a.url not in seen_urls:
                     seen_urls.add(a.url)
                     merged.append(a)
-            logger.info("RSS feed %s: %d items for date, %d new after dedup", label, len(batch), new_from_feed)
+            logger.info(
+                "RSS feed %s: %d items for date, %d new after dedup",
+                label,
+                len(batch),
+                new_from_feed,
+            )
         except Exception as e:
             logger.error(
                 "RSS feed %s failed (skipping): %s — URL: %s",
@@ -186,7 +193,11 @@ def fetch_articles_for_date(target_date: date) -> list[Article]:
 
     # Sort by feed only (Main first, then topics). Within each feed we keep RSS order (Google uses relevance, not chronological).
     merged.sort(key=lambda a: FEED_ORDER.get(a.source_feed, 99))
-    logger.info("Merged total: %d unique articles from %d feeds (order: feed, then RSS relevance order)", len(merged), len(ALL_PORTUGAL_FEEDS))
+    logger.info(
+        "Merged total: %d unique articles from %d feeds (order: feed, then RSS relevance order)",
+        len(merged),
+        len(ALL_PORTUGAL_FEEDS),
+    )
 
     # Cap to max per topic: take first N per feed (Main, then World, etc.)
     max_per_feed = get_max_articles_per_feed()
