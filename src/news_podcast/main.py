@@ -31,6 +31,7 @@ from news_podcast.archive_upload import get_item_id, upload_episode
 from news_podcast.audio import generate_episode, get_audio_length_from_env
 from news_podcast.feed import append_episode_and_save_feed
 from news_podcast.news import (
+    Article,
     build_news_document,
     decode_article_urls,
     fetch_articles_for_date,
@@ -79,7 +80,26 @@ def run() -> None:
         sys.exit(1)
     logger.info("Total unique articles for feed document: %d", len(articles))
 
-    doc = build_news_document(articles, target_date)
+    # Decode Google News URLs to publisher links once; use for both markdown and feed
+    articles_for_feed = [
+        {"title": a.title, "url": a.url, "category": a.source_feed} for a in articles
+    ]
+    logger.info(
+        "Decoding Google News URLs to publisher links (%d articles)...", len(articles_for_feed)
+    )
+    articles_for_feed = decode_article_urls(articles_for_feed, interval=0.5)
+    articles_with_decoded_urls = [
+        Article(
+            title=a.title,
+            url=decoded["url"],
+            description=a.description,
+            published_at=a.published_at,
+            source_feed=a.source_feed,
+        )
+        for a, decoded in zip(articles, articles_for_feed)
+    ]
+
+    doc = build_news_document(articles_with_decoded_urls, target_date)
     out_dir = Path(__file__).resolve().parent.parent.parent  # repo root (src/news_podcast -> repo)
     episodes_dir = out_dir / "episodes"
     episodes_dir.mkdir(parents=True, exist_ok=True)
@@ -106,13 +126,6 @@ def run() -> None:
 
     length = mp3_path.stat().st_size if mp3_path.exists() else None
     docs_dir = out_dir / "docs"
-    articles_for_feed = [
-        {"title": a.title, "url": a.url, "category": a.source_feed} for a in articles
-    ]
-    logger.info(
-        "Decoding Google News URLs to publisher links (%d articles)...", len(articles_for_feed)
-    )
-    articles_for_feed = decode_article_urls(articles_for_feed, interval=0.5)
     append_episode_and_save_feed(
         docs_dir,
         episode_date=target_date,
