@@ -103,6 +103,7 @@ Requires `ARCHIVE_ACCESS_KEY` and `ARCHIVE_SECRET_KEY` (e.g. in `.env`).
 ## RSS and GitHub Pages
 
 - The podcast RSS feed is at **<https://news-podcast.goncaloraposo.com/feed.xml>** (or the path you set in `docs/`).
+- Article links in episode descriptions are decoded from Google News redirect URLs to the original publisher URLs using [googlenewsdecoder](https://github.com/SSujitX/google-news-url-decoder).
 - GitHub Pages is enabled from the `docs/` folder. The custom domain `news-podcast.goncaloraposo.com` is set in repo Settings → Pages; add a CNAME record in your DNS pointing to `goncaloraposo.github.io`. A `CNAME` file in `docs/` keeps the domain across builds.
 
 ## Spotify

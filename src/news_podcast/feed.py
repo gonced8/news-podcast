@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import html
 import json
 import logging
 import os
+from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
 from xml.etree import ElementTree as ET
+
+from news_podcast.news import FEED_LABELS
 
 logger = logging.getLogger(__name__)
 
@@ -16,6 +20,49 @@ FEED_DESCRIPTION = "Resumo diário das principais notícias (edição Portugal),
 FEED_LINK = "https://news-podcast.goncaloraposo.com"
 FEED_IMAGE = f"{FEED_LINK}/artwork.png"
 FEED_LANGUAGE = "pt-pt"
+
+
+def build_episode_description_html(
+    intro: str,
+    articles: list[dict],
+) -> str:
+    """Build HTML description with intro and articles grouped by category (with links)."""
+    parts = [f"<p>{html.escape(intro)}</p>"]
+    by_category: dict[str, list[dict]] = defaultdict(list)
+    for a in articles:
+        cat = a.get("category") or "Notícias"
+        by_category[cat].append(a)
+    for label in FEED_LABELS:
+        items = by_category.get(label)
+        if not items:
+            continue
+        parts.append(f"<h3>{html.escape(label)}</h3>")
+        parts.append("<ul>")
+        for a in items:
+            title = html.escape((a.get("title") or "").strip())
+            url = (a.get("url") or "").strip()
+            url_escaped = html.escape(url)
+            if url:
+                parts.append(f'<li><a href="{url_escaped}">{title}</a></li>')
+            else:
+                parts.append(f"<li>{title}</li>")
+        parts.append("</ul>")
+    # Any category not in FEED_LABELS (e.g. legacy data)
+    for cat, items in sorted(by_category.items()):
+        if cat in FEED_LABELS:
+            continue
+        parts.append(f"<h3>{html.escape(cat)}</h3>")
+        parts.append("<ul>")
+        for a in items:
+            title = html.escape((a.get("title") or "").strip())
+            url = (a.get("url") or "").strip()
+            url_escaped = html.escape(url)
+            if url:
+                parts.append(f'<li><a href="{url_escaped}">{title}</a></li>')
+            else:
+                parts.append(f"<li>{title}</li>")
+        parts.append("</ul>")
+    return "\n".join(parts)
 
 
 def _enclosure_type_from_url(url: str) -> str:
@@ -83,9 +130,12 @@ def build_feed_xml(episodes: list[dict]) -> str:
         pub = ep.get("pub_date")
         if isinstance(pub, str):
             pub = datetime.fromisoformat(pub.replace("Z", "+00:00"))
+        description = ep.get("description", "")
+        if ep.get("articles"):
+            description = build_episode_description_html(description, ep["articles"])
         item = build_rss_item(
             title=ep["title"],
-            description=ep.get("description", ""),
+            description=description,
             pub_date=pub,
             enclosure_url=ep["url"],
             enclosure_length=ep.get("length"),
@@ -127,9 +177,13 @@ def append_episode_and_save_feed(
     description: str,
     url: str,
     length: int | None = None,
+    articles: list[dict] | None = None,
 ) -> None:
     """
     Append a new episode to episodes.json and write feed.xml in docs_dir.
+
+    If articles is provided, each dict should have title, url, and category;
+    the episode description in the feed will include them grouped by category.
     """
     episodes_path = docs_dir / "episodes.json"
     episodes = load_episodes_json(episodes_path)
@@ -143,6 +197,15 @@ def append_episode_and_save_feed(
         "length": length,
         "date": episode_date.isoformat(),
     }
+    if articles:
+        new_ep["articles"] = [
+            {
+                "title": a.get("title", ""),
+                "url": a.get("url", ""),
+                "category": a.get("category", ""),
+            }
+            for a in articles
+        ]
     episodes.insert(0, new_ep)
     save_episodes_json(episodes_path, episodes)
     feed_xml = build_feed_xml(episodes)

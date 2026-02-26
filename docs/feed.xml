@@ -1,8 +1,7 @@
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
   <channel>
     <title>Notícias do Dia</title>
-    <description>Resumo diário das principais notícias (edição Portugal), em formato podcast com
-      dois apresentadores.</description>
+    <description>Resumo diário das principais notícias (edição Portugal), em formato podcast com dois apresentadores.</description>
     <link>https://news-podcast.goncaloraposo.com</link>
     <language>pt-pt</language>
     <itunes:image href="https://news-podcast.goncaloraposo.com/artwork.png" />
@@ -12,16 +11,85 @@
       <itunes:name>Gonçalo Raposo</itunes:name>
       <itunes:email>gonced8@gmail.com</itunes:email>
     </itunes:owner>
-    <lastBuildDate>Wed, 25 Feb 2026 23:56:28 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 26 Feb 2026 13:54:07 +0000</lastBuildDate>
     <item>
       <title>2026-02-24 Desfiladeiro português e a aposta da Meta</title>
-      <description>Resumo das principais notícias do dia 2026-02-24 (edição Portugal).</description>
+      <description>&lt;p&gt;Resumo das principais notícias do dia 2026-02-24 (edição Portugal).&lt;/p&gt;
+&lt;h3&gt;Principal&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.cmjornal.pt/vidas/ultimas/detalhe/tiros-de-metralhadora-e-carros-a-arder-empresario-tauromaquico-rui-bento-vasques-relata-momentos-de-terror-no-mexico"&gt;Tiros de metralhadora e carros a arder! Empresário tauromáquico Rui Bento Vasques relata momentos de terror no México - cmjornal.pt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.publico.pt/2026/02/24/culturaipsilon/noticia/directora-museu-louvre-demitiuse-macron-ja-aceitou-2165890"&gt;Laurence des Cars demitiu-se do Louvre. Macron já aceitou - Público&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.jn.pt/mundo/artigo/parlamento-europeu-assina-emprestimo-a-kiev-de-90-mil-milhoes-bloqueado-pela-hungria/18055522"&gt;Parlamento Europeu assina empréstimo a Kiev de 90 mil milhões bloqueado pela Hungria - Jornal de Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pplware.sapo.pt/smartphones-tablets/android/adeus-ao-ok-google-samsung-tem-um-novo-comando-para-chamar-a-ia/"&gt;Adeus ao “Ok Google”? Samsung tem um novo comando para chamar a IA - Pplware&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://observador.pt/2026/02/24/da-clinica-de-luxo-na-suica-a-escala-no-dubai-que-e-feito-de-sarah-ferguson/"&gt;Da clínica de luxo na Suíça à escala no Dubai, que é feito de Sarah Ferguson? - Observador&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Portugal&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.publico.pt/2026/02/24/publico-brasil/noticia/aima-alerta-imigrantes-informar-endereco-portugal-seguranca-social-2165809"&gt;AIMA alerta que imigrantes devem informar endereço em Portugal à Segurança Social - Público&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.tempo.pt/noticias/previsao/previsao-mensal-o-tempo-em-marco-em-portugal-de-acordo-com-o-modelo-europeu.html"&gt;Previsão mensal: o tempo em março em Portugal, de acordo com o modelo europeu - Meteored Portugal&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://portal.fpa.pt/2026/02/taca-de-portugal-quartos-de-final-definidos-2/"&gt;Taça de Portugal: Quartos de Final definidos - Federação de Andebol de Portugal&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sicnoticias.pt/meteorologia/2026-02-24-video-poeiras-do-deserto-aterram-em-portugal-os-cuidados-redobrados-que-teve-tomar-e82a04af"&gt;Poeiras do deserto &amp;#x27;aterram&amp;#x27; em Portugal: os cuidados redobrados que teve tomar - SIC Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://expresso.pt/meteorologia/2026-02-24-video-poeiras-do-saara-chegam-a-portugal-dgs-recomenda-cuidados-especiais-6e24a5b0"&gt;Poeiras do Saara chegam a Portugal: DGS recomenda cuidados especiais - Expresso&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Mundo&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.vaticannews.va/pt/papa/news/2026-02/ucrania-papa-leao-xiv-ajudas-bispos-medicamentos-frio-radiadores.html"&gt;O Papa responde ao pedido desesperado de ajuda dos bispos ucranianos - Vatican News&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://observador.pt/2026/02/24/jitf-cc-a-forca-dos-eua-criada-em-janeiro-que-ajudou-a-capturar-el-mencho-um-dos-homens-mais-procurados-do-mexico/"&gt;JITF-CC: a nova força dos EUA que ajudou a deter El Mencho - Observador&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.jornaldenegocios.pt/empresas/detalhe/fedex-quer-reembolso-das-tarifas-pagas-e-avanca-com-acao-judicial"&gt;FedEx quer reembolso das tarifas pagas e avança com ação judicial - Jornal de Negócios&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sapo.pt/artigo/irao-lembra-linhas-vermelhas-aos-manifestantes-apos-novos-protestos-estudantis-699dfe28777c07161696408b"&gt;Irão lembra “linhas vermelhas” aos manifestantes após novos protestos estudantis - SAPO&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.noticiasaominuto.com/mundo/2944288/gisele-recorda-como-filhos-souberam-verdade-ouviu-se-grito-de-angustia"&gt;Gisèle recorda como filhos souberam verdade. &amp;quot;Ouviu-se grito de angústia&amp;quot; - Notícias ao Minuto&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Negócios&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.jornaldenegocios.pt/empresas/media/detalhe/impresa-faz-ultimato-a-cmvm-dispensa-de-opa-tem-de-acontecer-ate-11-de-marco"&gt;Impresa faz ultimato à CMVM. Dispensa de OPA tem de acontecer até 11 de março - Jornal de Negócios&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.publico.pt/2026/02/24/enter/noticia/meta-investe-100-mil-milhoes-chips-amd-impulsionar-ia-2165843"&gt;Meta investe 100 mil milhões em “chips” da AMD para impulsionar a IA | Negócios - Público&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pplware.sapo.pt/motores/byd-atto-2-dm-i-e-atto-2-comfort-100-eletrico-chegaram-a-portugal-preco-e-detalhes/"&gt;BYD ATTO 2 DM-i e ATTO 2 Comfort 100% elétrico chegaram a Portugal: preço e detalhes - Pplware&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.noticiasaominuto.com/auto/2944239/estes-sao-os-candidatos-a-carro-do-ano-em-portugal"&gt;Estes são os candidatos ao prémio Carro do Ano em Portugal - Notícias ao Minuto&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.nit.pt/comida/gourmet-e-vinhos/ja-abriu-a-segunda-loja-da-mercadona-em-lisboa"&gt;Já abriu a segunda loja da Mercadona em Lisboa - nit.pt&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Tecnologia&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://pplware.sapo.pt/internet/ataques-com-falsos-captcha-dispararam-563-em-2025-saiba-como-funcionam/"&gt;Ataques com falsos CAPTCHA dispararam 563% em 2025. Saiba como funcionam - Pplware&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.revistacarros.pt/consumidores-escolhem-o-carro-eletrico-mais-satisfatorio-de-conduzir/"&gt;Consumidores escolhem o carro elétrico mais satisfatório de conduzir - Revistacarros&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.deco.proteste.pt/eletrodomesticos/aspiradores-robot/dicas/melhores-aspiradores-robot-estacao-limpeza"&gt;Aspiradores-robô: os melhores com estação de limpeza - DECO Proteste&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pplware.sapo.pt/internet/atencao-novas-regras-para-acesso-a-seguranca-social/"&gt;Atenção: novas regras para acesso à Segurança Social - Pplware&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/software-armageddon-novos-medos-atacam-gigantes-tecnologicas"&gt;“Software-Armageddon”. Novos medos atacam gigantes tecnológicas - Jornal de Negócios&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Ciência&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.publico.pt/2026/02/24/ciencia/noticia/governo-organizou-dia-pensar-ciencia-dedicouo-sobretudo-economia-2165860"&gt;Governo organizou um dia para pensar a ciência, mas dedicou-o sobretudo à economia - Público&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://zap.aeiou.pt/grand-kanyon-atlantico-portugal-729109"&gt;&amp;quot;Grand Canyon&amp;quot; do Atlântico. Força oculta ao largo de Portugal abriu um desfiladeiro de 500 km - ZAP Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://zap.aeiou.pt/morte-lua-corpo-decomposicao-729208"&gt;Que nem uma múmia: o que aconteceria ao seu corpo se morresse na Lua - ZAP Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://zap.aeiou.pt/shipgoo001-gosma-navio-729076"&gt;&amp;quot;ShipGoo001&amp;quot;. Misteriosa gosma preta que cobria um navio era afinal uma nova forma de vida - ZAP Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.tempo.pt/noticias/actualidade/tartaruga-das-galapagos-a-reintroducao-salvara-a-especie.html"&gt;Tartaruga das Galápagos: a reintrodução salvará a espécie? - Meteored Portugal&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Saúde&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://healthnews.pt/2026/02/24/lisboa-lanca-rastreio-gratuito-ao-cancro-colorretal-em-126-farmacias/"&gt;Lisboa lança rastreio gratuito ao cancro colorretal em 126 farmácias - HealthNews&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sic.pt/sic-mulher/saude-e-bem-estar/2026-02-24-barriga-depois-dos-50--a-rotina-de-5-minutos-que-pode-fazer-toda-a-diferenca-98fe9b59?utm_source=sic&amp;amp;utm_medium=root&amp;amp;utm_campaign=WEB&amp;amp;utm_content=/sic-mulher/saude-e-bem-estar/2026-02-24-barriga-depois-dos-50--a-rotina-de-5-minutos-que-pode-fazer-toda-a-diferenca-98fe9b59"&gt;Barriga depois dos 50? A rotina de 5 minutos que pode fazer toda a diferença - SIC&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.em.com.br/trends/2026/02/7361451-como-cuidar-da-saude-do-coracao-apos-os-70-anos-veja-5-dicas.html"&gt;Como cuidar da saúde do coração após os 70 anos; veja 5 dicas - Estado de Minas&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.noticiasaominuto.com/lifestyle/2943764/habito-de-higiene-pode-reduzir-risco-de-demencia-dizem-especialistas"&gt;Hábito de higiene pode reduzir risco de demência, dizem especialistas - Notícias ao Minuto&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.boasaude.com.br/noticias/22064/dormir-menos-de-sete-horas-pode-estar-ligado-a-vida-mais-curta.html"&gt;Dormir menos de sete horas pode estar ligado a vida mais curta - boasaude.com.br&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Entretenimento&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.jn.pt/pessoas/artigo/nuno-homem-de-sa-acusacoes-de-violencia-domestica-em-julgamento-a-porta-fechada/18055614"&gt;Nuno Homem de Sá: acusações de violência doméstica em julgamento à porta fechada - Jornal de Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://expresso.pt/blitz/2026-02-24-eu-gostava-que-a-carolina-tivesse-estudado-mais-mas-a-musica-chamou-a-e-ela-entendeu-assim.-e-minha-filha-mas-nao-e-minha-propriedade-a6af88d0"&gt;“Eu gostava que a Carolina tivesse estudado mais, mas a música chamou-a e ela entendeu assim. É minha filha, mas não é minha propriedade” - Expresso&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://tvi.iol.pt/secretstory/caio/casa-dos-segredos/expulsao-surpreende-no-secret-story-10-decisao-ficou-marcada-por-percentagens-renhidas"&gt;Expulsão surpreende no Secret Story 10: decisão ficou marcada por percentagens renhidas - TVI&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.flash.pt/celebridades/nacional/detalhe/enquanto-se-levantam-duvidas-sobre-a-gravidez-de-luiza-abreu-eis-que-sao-conhecidas-novidades-importantes"&gt;Enquanto se levantam dúvidas sobre a gravidez de Luíza Abreu, eis que são conhecidas novidades importantes - Flash.pt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://magg.sapo.pt/beleza/artigos/unhas-azuis-claras-sao-uma-aposta-segura-para-a-primavera-inspire-se-em-12-manicures-e-veja-8-vernizes"&gt;Unhas azuis claras são uma aposta segura para a primavera. Inspire-se em 12 manicures (e veja 8 vernizes) - MAGG&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Desporto&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://sapo.pt/artigo/mbappe-em-duvida-para-a-rececao-do-real-madrid-ao-benfica-699debde74fd7edf92efaed8"&gt;Mbappé em dúvida para a receção do Real Madrid ao Benfica - SAPO&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.abola.pt/noticias/telma-encarnacao-dispensada-da-selecao-nacional-2026022421053175944"&gt;Telma Encarnação dispensada da Seleção Nacional - A Bola&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.zerozero.pt/noticias/alexander-sorloth-resolve-eliminatoria-de-loucos-frente-ao-club-brugge/1061831"&gt;Alexander Sorloth resolve eliminatória de loucos frente ao Club Brugge - zerozero.pt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sapo.pt/artigo/sporting-faz-queixa-do-benfica-a-uefa-699df30739be56b17d09c20c"&gt;Sporting faz queixa do Benfica à UEFA - SAPO&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://maisfutebol.iol.pt/liga-campeoes/playoff/champions-os-apurados-para-os-oitavos-e-quem-esta-eliminado"&gt;Champions: os apurados para os oitavos e quem está eliminado - Maisfutebol&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</description>
       <pubDate>Wed, 25 Feb 2026 01:00:00 </pubDate>
-      <enclosure
-        url="https://archive.org/download/news-podcast-gonced8/2026-02-24-Desfiladeiro_português_e_a_aposta_da_Meta.m4a"
-        type="audio/mp4" length="13110824" />
-      <guid isPermaLink="true">
-        https://archive.org/download/news-podcast-gonced8/2026-02-24-Desfiladeiro_português_e_a_aposta_da_Meta.m4a</guid>
+      <enclosure url="https://archive.org/download/news-podcast-gonced8/2026-02-24-Desfiladeiro_português_e_a_aposta_da_Meta.m4a" type="audio/mp4" length="13110824" />
+      <guid isPermaLink="true">https://archive.org/download/news-podcast-gonced8/2026-02-24-Desfiladeiro_português_e_a_aposta_da_Meta.m4a</guid>
     </item>
   </channel>
 </rss>
