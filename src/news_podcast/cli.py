@@ -13,7 +13,7 @@ import argparse
 import logging
 import re
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -96,7 +96,7 @@ def main() -> None:
         "--date",
         type=str,
         metavar="YYYY-MM-DD",
-        help="Episode date (default: from filename if YYYY-MM-DD.mp3, else today)",
+        help="Episode date (default: from filename if YYYY-MM-DD, else previous day)",
     )
     upload_parser.add_argument(
         "--title",
@@ -132,9 +132,9 @@ def main() -> None:
             episode_date = date.fromisoformat(args.date)
         else:
             parsed = _parse_date_from_filename(file_path)
-            episode_date = parsed if parsed is not None else date.today()
+            episode_date = parsed if parsed is not None else (date.today() - timedelta(days=1))
             if parsed is None:
-                logger.info("No YYYY-MM-DD in filename; using today as episode date: %s", episode_date)
+                logger.info("No YYYY-MM-DD in filename; using previous day as episode date: %s", episode_date)
         title = args.title or f"{episode_date.isoformat()} {file_path.stem.replace('_', ' ')}"
         description = args.description or (
             f"Resumo das principais notícias do dia {episode_date.isoformat()} (edição Portugal)."

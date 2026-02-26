@@ -1,7 +1,8 @@
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
   <channel>
     <title>Notícias do Dia</title>
-    <description>Resumo diário das principais notícias (edição Portugal), em formato podcast com dois apresentadores.</description>
+    <description>Resumo diário das principais notícias (edição Portugal), em formato podcast com
+      dois apresentadores.</description>
     <link>https://news-podcast.goncaloraposo.com</link>
     <language>pt-pt</language>
     <itunes:image href="https://news-podcast.goncaloraposo.com/artwork.png" />
@@ -13,11 +14,14 @@
     </itunes:owner>
     <lastBuildDate>Wed, 25 Feb 2026 23:56:28 +0000</lastBuildDate>
     <item>
-      <title>2026-02-25 Desfiladeiro português e a aposta da Meta</title>
-      <description>Resumo das principais notícias do dia 2026-02-25 (edição Portugal).</description>
+      <title>2026-02-24 Desfiladeiro português e a aposta da Meta</title>
+      <description>Resumo das principais notícias do dia 2026-02-24 (edição Portugal).</description>
       <pubDate>Wed, 25 Feb 2026 01:00:00 </pubDate>
-      <enclosure url="https://archive.org/download/news-podcast-gonced8/2026-02-25-Desfiladeiro_português_e_a_aposta_da_Meta.m4a" type="audio/mp4" length="13110824" />
-      <guid isPermaLink="true">https://archive.org/download/news-podcast-gonced8/2026-02-25-Desfiladeiro_português_e_a_aposta_da_Meta.m4a</guid>
+      <enclosure
+        url="https://archive.org/download/news-podcast-gonced8/2026-02-24-Desfiladeiro_português_e_a_aposta_da_Meta.m4a"
+        type="audio/mp4" length="13110824" />
+      <guid isPermaLink="true">
+        https://archive.org/download/news-podcast-gonced8/2026-02-24-Desfiladeiro_português_e_a_aposta_da_Meta.m4a</guid>
     </item>
   </channel>
 </rss>
