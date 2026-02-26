@@ -240,3 +240,39 @@ def build_news_document(articles: list[Article], target_date: date) -> str:
         lines.append(f"Fonte: {a.url}")
         lines.append("")
     return "\n".join(lines).strip()
+
+
+def decode_article_urls(
+    articles: list[dict],
+    interval: float = 0.5,
+) -> list[dict]:
+    """Decode Google News redirect URLs to original publisher URLs.
+
+    Each dict should have 'url' (and optionally 'title', 'category').
+    Returns a new list with 'url' replaced by the decoded URL when decoding
+    succeeds; otherwise keeps the original URL. Uses googlenewsdecoder;
+    interval (seconds) between requests to reduce rate limiting.
+    """
+    from googlenewsdecoder import gnewsdecoder
+
+    result = []
+    for i, a in enumerate(articles):
+        url = (a.get("url") or "").strip()
+        if (
+            url
+            and "news.google.com" in url
+            and ("/rss/articles/" in url or "/articles/" in url or "/read/" in url)
+        ):
+            try:
+                r = gnewsdecoder(url, interval=interval)
+                if r.get("status") and r.get("decoded_url"):
+                    result.append({**a, "url": r["decoded_url"]})
+                    logger.debug("Decoded article URL to %s", r["decoded_url"][:60])
+                else:
+                    result.append(a)
+            except Exception as e:
+                logger.warning("Failed to decode URL %s: %s", url[:50], e)
+                result.append(a)
+        else:
+            result.append(a)
+    return result

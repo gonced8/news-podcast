@@ -5,6 +5,233 @@
     "pub_date": "2026-02-25T01:00:00",
     "url": "https://archive.org/download/news-podcast-gonced8/2026-02-24-Desfiladeiro_português_e_a_aposta_da_Meta.m4a",
     "length": 13110824,
-    "date": "2026-02-25"
+    "date": "2026-02-25",
+    "articles": [
+      {
+        "title": "Tiros de metralhadora e carros a arder! Empresário tauromáquico Rui Bento Vasques relata momentos de terror no México - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/vidas/ultimas/detalhe/tiros-de-metralhadora-e-carros-a-arder-empresario-tauromaquico-rui-bento-vasques-relata-momentos-de-terror-no-mexico",
+        "category": "Principal"
+      },
+      {
+        "title": "Laurence des Cars demitiu-se do Louvre. Macron já aceitou - Público",
+        "url": "https://www.publico.pt/2026/02/24/culturaipsilon/noticia/directora-museu-louvre-demitiuse-macron-ja-aceitou-2165890",
+        "category": "Principal"
+      },
+      {
+        "title": "Parlamento Europeu assina empréstimo a Kiev de 90 mil milhões bloqueado pela Hungria - Jornal de Notícias",
+        "url": "https://www.jn.pt/mundo/artigo/parlamento-europeu-assina-emprestimo-a-kiev-de-90-mil-milhoes-bloqueado-pela-hungria/18055522",
+        "category": "Principal"
+      },
+      {
+        "title": "Adeus ao “Ok Google”? Samsung tem um novo comando para chamar a IA - Pplware",
+        "url": "https://pplware.sapo.pt/smartphones-tablets/android/adeus-ao-ok-google-samsung-tem-um-novo-comando-para-chamar-a-ia/",
+        "category": "Principal"
+      },
+      {
+        "title": "Da clínica de luxo na Suíça à escala no Dubai, que é feito de Sarah Ferguson? - Observador",
+        "url": "https://observador.pt/2026/02/24/da-clinica-de-luxo-na-suica-a-escala-no-dubai-que-e-feito-de-sarah-ferguson/",
+        "category": "Principal"
+      },
+      {
+        "title": "AIMA alerta que imigrantes devem informar endereço em Portugal à Segurança Social - Público",
+        "url": "https://www.publico.pt/2026/02/24/publico-brasil/noticia/aima-alerta-imigrantes-informar-endereco-portugal-seguranca-social-2165809",
+        "category": "Portugal"
+      },
+      {
+        "title": "Previsão mensal: o tempo em março em Portugal, de acordo com o modelo europeu - Meteored Portugal",
+        "url": "https://www.tempo.pt/noticias/previsao/previsao-mensal-o-tempo-em-marco-em-portugal-de-acordo-com-o-modelo-europeu.html",
+        "category": "Portugal"
+      },
+      {
+        "title": "Taça de Portugal: Quartos de Final definidos - Federação de Andebol de Portugal",
+        "url": "https://portal.fpa.pt/2026/02/taca-de-portugal-quartos-de-final-definidos-2/",
+        "category": "Portugal"
+      },
+      {
+        "title": "Poeiras do deserto 'aterram' em Portugal: os cuidados redobrados que teve tomar - SIC Notícias",
+        "url": "https://sicnoticias.pt/meteorologia/2026-02-24-video-poeiras-do-deserto-aterram-em-portugal-os-cuidados-redobrados-que-teve-tomar-e82a04af",
+        "category": "Portugal"
+      },
+      {
+        "title": "Poeiras do Saara chegam a Portugal: DGS recomenda cuidados especiais - Expresso",
+        "url": "https://expresso.pt/meteorologia/2026-02-24-video-poeiras-do-saara-chegam-a-portugal-dgs-recomenda-cuidados-especiais-6e24a5b0",
+        "category": "Portugal"
+      },
+      {
+        "title": "O Papa responde ao pedido desesperado de ajuda dos bispos ucranianos - Vatican News",
+        "url": "https://www.vaticannews.va/pt/papa/news/2026-02/ucrania-papa-leao-xiv-ajudas-bispos-medicamentos-frio-radiadores.html",
+        "category": "Mundo"
+      },
+      {
+        "title": "JITF-CC: a nova força dos EUA que ajudou a deter El Mencho - Observador",
+        "url": "https://observador.pt/2026/02/24/jitf-cc-a-forca-dos-eua-criada-em-janeiro-que-ajudou-a-capturar-el-mencho-um-dos-homens-mais-procurados-do-mexico/",
+        "category": "Mundo"
+      },
+      {
+        "title": "FedEx quer reembolso das tarifas pagas e avança com ação judicial - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/detalhe/fedex-quer-reembolso-das-tarifas-pagas-e-avanca-com-acao-judicial",
+        "category": "Mundo"
+      },
+      {
+        "title": "Irão lembra “linhas vermelhas” aos manifestantes após novos protestos estudantis - SAPO",
+        "url": "https://sapo.pt/artigo/irao-lembra-linhas-vermelhas-aos-manifestantes-apos-novos-protestos-estudantis-699dfe28777c07161696408b",
+        "category": "Mundo"
+      },
+      {
+        "title": "Gisèle recorda como filhos souberam verdade. \"Ouviu-se grito de angústia\" - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/mundo/2944288/gisele-recorda-como-filhos-souberam-verdade-ouviu-se-grito-de-angustia",
+        "category": "Mundo"
+      },
+      {
+        "title": "Impresa faz ultimato à CMVM. Dispensa de OPA tem de acontecer até 11 de março - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/media/detalhe/impresa-faz-ultimato-a-cmvm-dispensa-de-opa-tem-de-acontecer-ate-11-de-marco",
+        "category": "Negócios"
+      },
+      {
+        "title": "Meta investe 100 mil milhões em “chips” da AMD para impulsionar a IA | Negócios - Público",
+        "url": "https://www.publico.pt/2026/02/24/enter/noticia/meta-investe-100-mil-milhoes-chips-amd-impulsionar-ia-2165843",
+        "category": "Negócios"
+      },
+      {
+        "title": "BYD ATTO 2 DM-i e ATTO 2 Comfort 100% elétrico chegaram a Portugal: preço e detalhes - Pplware",
+        "url": "https://pplware.sapo.pt/motores/byd-atto-2-dm-i-e-atto-2-comfort-100-eletrico-chegaram-a-portugal-preco-e-detalhes/",
+        "category": "Negócios"
+      },
+      {
+        "title": "Estes são os candidatos ao prémio Carro do Ano em Portugal - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/auto/2944239/estes-sao-os-candidatos-a-carro-do-ano-em-portugal",
+        "category": "Negócios"
+      },
+      {
+        "title": "Já abriu a segunda loja da Mercadona em Lisboa - nit.pt",
+        "url": "https://www.nit.pt/comida/gourmet-e-vinhos/ja-abriu-a-segunda-loja-da-mercadona-em-lisboa",
+        "category": "Negócios"
+      },
+      {
+        "title": "Ataques com falsos CAPTCHA dispararam 563% em 2025. Saiba como funcionam - Pplware",
+        "url": "https://pplware.sapo.pt/internet/ataques-com-falsos-captcha-dispararam-563-em-2025-saiba-como-funcionam/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Consumidores escolhem o carro elétrico mais satisfatório de conduzir - Revistacarros",
+        "url": "https://www.revistacarros.pt/consumidores-escolhem-o-carro-eletrico-mais-satisfatorio-de-conduzir/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Aspiradores-robô: os melhores com estação de limpeza - DECO Proteste",
+        "url": "https://www.deco.proteste.pt/eletrodomesticos/aspiradores-robot/dicas/melhores-aspiradores-robot-estacao-limpeza",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Atenção: novas regras para acesso à Segurança Social - Pplware",
+        "url": "https://pplware.sapo.pt/internet/atencao-novas-regras-para-acesso-a-seguranca-social/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "“Software-Armageddon”. Novos medos atacam gigantes tecnológicas - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/software-armageddon-novos-medos-atacam-gigantes-tecnologicas",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Governo organizou um dia para pensar a ciência, mas dedicou-o sobretudo à economia - Público",
+        "url": "https://www.publico.pt/2026/02/24/ciencia/noticia/governo-organizou-dia-pensar-ciencia-dedicouo-sobretudo-economia-2165860",
+        "category": "Ciência"
+      },
+      {
+        "title": "\"Grand Canyon\" do Atlântico. Força oculta ao largo de Portugal abriu um desfiladeiro de 500 km - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/grand-kanyon-atlantico-portugal-729109",
+        "category": "Ciência"
+      },
+      {
+        "title": "Que nem uma múmia: o que aconteceria ao seu corpo se morresse na Lua - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/morte-lua-corpo-decomposicao-729208",
+        "category": "Ciência"
+      },
+      {
+        "title": "\"ShipGoo001\". Misteriosa gosma preta que cobria um navio era afinal uma nova forma de vida - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/shipgoo001-gosma-navio-729076",
+        "category": "Ciência"
+      },
+      {
+        "title": "Tartaruga das Galápagos: a reintrodução salvará a espécie? - Meteored Portugal",
+        "url": "https://www.tempo.pt/noticias/actualidade/tartaruga-das-galapagos-a-reintroducao-salvara-a-especie.html",
+        "category": "Ciência"
+      },
+      {
+        "title": "Lisboa lança rastreio gratuito ao cancro colorretal em 126 farmácias - HealthNews",
+        "url": "https://healthnews.pt/2026/02/24/lisboa-lanca-rastreio-gratuito-ao-cancro-colorretal-em-126-farmacias/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Barriga depois dos 50? A rotina de 5 minutos que pode fazer toda a diferença - SIC",
+        "url": "https://sic.pt/sic-mulher/saude-e-bem-estar/2026-02-24-barriga-depois-dos-50--a-rotina-de-5-minutos-que-pode-fazer-toda-a-diferenca-98fe9b59?utm_source=sic&utm_medium=root&utm_campaign=WEB&utm_content=/sic-mulher/saude-e-bem-estar/2026-02-24-barriga-depois-dos-50--a-rotina-de-5-minutos-que-pode-fazer-toda-a-diferenca-98fe9b59",
+        "category": "Saúde"
+      },
+      {
+        "title": "Como cuidar da saúde do coração após os 70 anos; veja 5 dicas - Estado de Minas",
+        "url": "https://www.em.com.br/trends/2026/02/7361451-como-cuidar-da-saude-do-coracao-apos-os-70-anos-veja-5-dicas.html",
+        "category": "Saúde"
+      },
+      {
+        "title": "Hábito de higiene pode reduzir risco de demência, dizem especialistas - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/lifestyle/2943764/habito-de-higiene-pode-reduzir-risco-de-demencia-dizem-especialistas",
+        "category": "Saúde"
+      },
+      {
+        "title": "Dormir menos de sete horas pode estar ligado a vida mais curta - boasaude.com.br",
+        "url": "https://www.boasaude.com.br/noticias/22064/dormir-menos-de-sete-horas-pode-estar-ligado-a-vida-mais-curta.html",
+        "category": "Saúde"
+      },
+      {
+        "title": "Nuno Homem de Sá: acusações de violência doméstica em julgamento à porta fechada - Jornal de Notícias",
+        "url": "https://www.jn.pt/pessoas/artigo/nuno-homem-de-sa-acusacoes-de-violencia-domestica-em-julgamento-a-porta-fechada/18055614",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "“Eu gostava que a Carolina tivesse estudado mais, mas a música chamou-a e ela entendeu assim. É minha filha, mas não é minha propriedade” - Expresso",
+        "url": "https://expresso.pt/blitz/2026-02-24-eu-gostava-que-a-carolina-tivesse-estudado-mais-mas-a-musica-chamou-a-e-ela-entendeu-assim.-e-minha-filha-mas-nao-e-minha-propriedade-a6af88d0",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Expulsão surpreende no Secret Story 10: decisão ficou marcada por percentagens renhidas - TVI",
+        "url": "https://tvi.iol.pt/secretstory/caio/casa-dos-segredos/expulsao-surpreende-no-secret-story-10-decisao-ficou-marcada-por-percentagens-renhidas",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Enquanto se levantam dúvidas sobre a gravidez de Luíza Abreu, eis que são conhecidas novidades importantes - Flash.pt",
+        "url": "https://www.flash.pt/celebridades/nacional/detalhe/enquanto-se-levantam-duvidas-sobre-a-gravidez-de-luiza-abreu-eis-que-sao-conhecidas-novidades-importantes",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Unhas azuis claras são uma aposta segura para a primavera. Inspire-se em 12 manicures (e veja 8 vernizes) - MAGG",
+        "url": "https://magg.sapo.pt/beleza/artigos/unhas-azuis-claras-sao-uma-aposta-segura-para-a-primavera-inspire-se-em-12-manicures-e-veja-8-vernizes",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Mbappé em dúvida para a receção do Real Madrid ao Benfica - SAPO",
+        "url": "https://sapo.pt/artigo/mbappe-em-duvida-para-a-rececao-do-real-madrid-ao-benfica-699debde74fd7edf92efaed8",
+        "category": "Desporto"
+      },
+      {
+        "title": "Telma Encarnação dispensada da Seleção Nacional - A Bola",
+        "url": "https://www.abola.pt/noticias/telma-encarnacao-dispensada-da-selecao-nacional-2026022421053175944",
+        "category": "Desporto"
+      },
+      {
+        "title": "Alexander Sorloth resolve eliminatória de loucos frente ao Club Brugge - zerozero.pt",
+        "url": "https://www.zerozero.pt/noticias/alexander-sorloth-resolve-eliminatoria-de-loucos-frente-ao-club-brugge/1061831",
+        "category": "Desporto"
+      },
+      {
+        "title": "Sporting faz queixa do Benfica à UEFA - SAPO",
+        "url": "https://sapo.pt/artigo/sporting-faz-queixa-do-benfica-a-uefa-699df30739be56b17d09c20c",
+        "category": "Desporto"
+      },
+      {
+        "title": "Champions: os apurados para os oitavos e quem está eliminado - Maisfutebol",
+        "url": "https://maisfutebol.iol.pt/liga-campeoes/playoff/champions-os-apurados-para-os-oitavos-e-quem-esta-eliminado",
+        "category": "Desporto"
+      }
+    ]
   }
 ]

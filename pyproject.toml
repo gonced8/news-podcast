@@ -9,11 +9,12 @@ description = "Daily 20-min podcast from previous day's news (Portugal edition),
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "notebooklm-py[browser]>=0.1.0",
-    "requests>=2.28.0",
     "feedparser>=6.0.0",
+    "googlenewsdecoder>=0.1.7",
     "internetarchive>=3.0.0",
+    "notebooklm-py[browser]>=0.1.0",
     "python-dotenv>=1.0.0",
+    "requests>=2.28.0",
 ]
 
 [project.optional-dependencies]

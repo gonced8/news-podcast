@@ -32,6 +32,7 @@ from news_podcast.audio import generate_episode, get_audio_length_from_env
 from news_podcast.feed import append_episode_and_save_feed
 from news_podcast.news import (
     build_news_document,
+    decode_article_urls,
     fetch_articles_for_date,
     get_max_articles_per_feed,
     get_previous_day_lisbon,
@@ -105,6 +106,13 @@ def run() -> None:
 
     length = mp3_path.stat().st_size if mp3_path.exists() else None
     docs_dir = out_dir / "docs"
+    articles_for_feed = [
+        {"title": a.title, "url": a.url, "category": a.source_feed} for a in articles
+    ]
+    logger.info(
+        "Decoding Google News URLs to publisher links (%d articles)...", len(articles_for_feed)
+    )
+    articles_for_feed = decode_article_urls(articles_for_feed, interval=0.5)
     append_episode_and_save_feed(
         docs_dir,
         episode_date=target_date,
@@ -112,6 +120,7 @@ def run() -> None:
         description=f"Resumo das principais notícias do dia {target_date.isoformat()} (edição Portugal).",
         url=url,
         length=length,
+        articles=articles_for_feed,
     )
     logger.info("Updated docs/feed.xml and docs/episodes.json")
     if os.environ.get("GITHUB_ACTIONS") and os.environ.get("GITHUB_TOKEN"):
