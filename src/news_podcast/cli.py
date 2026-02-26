@@ -4,7 +4,7 @@ CLI for news-podcast: run the daily pipeline or upload a local file to Archive.o
 Usage:
   news-podcast                    # run full pipeline (default)
   news-podcast run                # same
-  news-podcast upload FILE [options]   # upload local MP3 and add to feed
+  news-podcast upload FILE [options]   # upload local audio; filename used for remote name and default title
 """
 
 from __future__ import annotations
@@ -46,17 +46,16 @@ def cmd_upload(
     description: str,
     docs_dir: Path,
 ) -> None:
-    """Upload a local MP3 to Archive.org and append it to the feed and episodes list."""
+    """Upload a local audio file to Archive.org and append it to the feed and episodes list."""
     from news_podcast.archive_upload import upload_episode
     from news_podcast.feed import append_episode_and_save_feed
 
     if not file_path.exists():
         logger.error("File not found: %s", file_path)
         sys.exit(1)
-    if file_path.suffix.lower() != ".mp3":
-        logger.warning("File is not .mp3: %s", file_path)
-
-    object_key = f"episodes/{episode_date.isoformat()}.mp3"
+    # Remote name: episodes/YYYY-MM-DD-<filename stem><ext> (keeps your filename)
+    ext = file_path.suffix.lower() or ".mp3"
+    object_key = f"episodes/{episode_date.isoformat()}-{file_path.stem}{ext}"
     logger.info("Uploading %s to Archive.org (key=%s)", file_path, object_key)
     url = upload_episode(file_path, object_key)
     length = file_path.stat().st_size
@@ -86,12 +85,12 @@ def main() -> None:
     # upload
     upload_parser = subparsers.add_parser(
         "upload",
-        help="Upload a local MP3 to Archive.org and add it to the feed and episodes list",
+        help="Upload a local audio file to Archive.org and add it to the feed and episodes list",
     )
     upload_parser.add_argument(
         "file",
         type=Path,
-        help="Path to the local MP3 file",
+        help="Path to the local audio file; remote name is episodes/YYYY-MM-DD-<stem><ext>, default title is 'YYYY-MM-DD <stem with _ as spaces>'",
     )
     upload_parser.add_argument(
         "--date",
@@ -136,7 +135,7 @@ def main() -> None:
             episode_date = parsed if parsed is not None else date.today()
             if parsed is None:
                 logger.info("No YYYY-MM-DD in filename; using today as episode date: %s", episode_date)
-        title = args.title or f"Notícias de {episode_date.isoformat()}"
+        title = args.title or f"{episode_date.isoformat()} {file_path.stem.replace('_', ' ')}"
         description = args.description or (
             f"Resumo das principais notícias do dia {episode_date.isoformat()} (edição Portugal)."
         )
