@@ -53,7 +53,7 @@ FEED_LABELS = [
 FEED_ORDER = {label: i for i, label in enumerate(FEED_LABELS)}
 
 # Max articles per feed/topic after dedup. Override with NEWS_MAX_ARTICLES_PER_FEED env.
-DEFAULT_MAX_ARTICLES_PER_FEED = 10
+DEFAULT_MAX_ARTICLES_PER_FEED = 5
 
 
 def get_max_articles_per_feed() -> int:

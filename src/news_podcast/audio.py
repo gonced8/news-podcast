@@ -29,11 +29,11 @@ _AUDIO_LENGTH_MAP = {
 
 
 def get_audio_length_from_env() -> AudioLength:
-    """Return AudioLength from EPISODE_DURATION env var, or LONG if unset/invalid."""
+    """Return AudioLength from EPISODE_DURATION env var, or SHORT if unset/invalid."""
     raw = (os.environ.get(EPISODE_DURATION_ENV) or "").strip().lower()
     if not raw:
-        return AudioLength.LONG
-    return _AUDIO_LENGTH_MAP.get(raw, AudioLength.LONG)
+        return AudioLength.SHORT
+    return _AUDIO_LENGTH_MAP.get(raw, AudioLength.SHORT)
 
 
 async def _wait_for_audio_with_feedback(

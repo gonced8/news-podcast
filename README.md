@@ -18,13 +18,13 @@ Generates a ~20-minute daily podcast episode in European Portuguese (pt-PT) with
 | `ARCHIVE_SECRET_KEY`      | Yes      | Internet Archive S3 secret key. |
 | `ARCHIVE_ITEM_ID`        | No       | Archive.org item identifier for the podcast (default: `news-podcast-goncaloraposo`). One item = one show; each episode is a file. |
 | `FEED_EMAIL`             | No       | Email added to the RSS feed (e.g. for Spotify/Apple verification). Set if you plan to submit to Spotify. |
-| `EPISODE_DURATION`       | No       | NotebookLM episode length: `short` or `5` (~5 min), `default`/`medium`, `long` or `20` (~20 min, default). |
-| `NEWS_MAX_ARTICLES_PER_FEED` | No  | Max articles per topic after dedup (default: 10). Up to this many from each feed (Main, World, …). |
+| `EPISODE_DURATION`       | No       | NotebookLM episode length: `short` or `5` (~5 min, default), `default`/`medium`, `long` or `20` (~20 min). |
+| `NEWS_MAX_ARTICLES_PER_FEED` | No  | Max articles per topic after dedup (default: 5). Up to this many from each feed (Main, World, …). |
 | `GITHUB_TOKEN`           | Yes (CI) | Default workflow token; needs repo write to push `feed.xml` and `episodes.json`. |
 
 No GNews or other news API key is required; news comes from the public Google News RSS (Portugal edition).
 
-**Article count and order:** We pull from nine feeds (main + Portugal + seven topics), then deduplicate by URL. Articles are ordered **main news first, then topics**; within each feed we keep **Google’s RSS order** (relevance-based, not chronological — Google doesn’t document the exact algorithm). We cap at **10 articles per topic by default** (so up to 90 total); set `NEWS_MAX_ARTICLES_PER_FEED` to change the per-topic cap. The generated Markdown lists each article with its **topic** (e.g. **Tópico:** Main). Results are limited to **pubDate on the previous calendar day in Lisbon**.
+**Article count and order:** We pull from nine feeds (main + Portugal + seven topics), then deduplicate by URL. Articles are ordered **main news first, then topics**; within each feed we keep **Google’s RSS order** (relevance-based, not chronological — Google doesn’t document the exact algorithm). We cap at **5 articles per topic by default** (so up to 45 total); set `NEWS_MAX_ARTICLES_PER_FEED` to change the per-topic cap. The generated Markdown lists each article with its **topic** (e.g. **Tópico:** Main). Results are limited to **pubDate on the previous calendar day in Lisbon**.
 
 **Summaries:** Google News RSS often provides no real summary or only a list of related headlines. When the feed has no usable description we insert “(Resumo não disponível no feed.)”. For richer summaries you’d need a different source (e.g. a paid news API with full snippets).
 
