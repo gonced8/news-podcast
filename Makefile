@@ -4,7 +4,7 @@
 PYTHON := .venv/bin/python
 PIP := .venv/bin/pip
 
-.PHONY: install install-dev format format-py format-md format-json format-xml lint run clean help
+.PHONY: install install-dev format format-py format-md format-json format-xml lint run preview clean help
 
 help:
 	@echo "Targets:"
@@ -15,9 +15,10 @@ help:
 	@echo "  format-md   - mdformat on markdown files"
 	@echo "  format-json - normalize JSON formatting (indent=2, UTF-8)"
 	@echo "  format-xml  - pretty-print XML files"
-	@echo "  lint       - ruff check src/"
-	@echo "  run        - news-podcast run (full pipeline)"
-	@echo "  clean      - remove __pycache__, build, dist, *.egg-info"
+	@echo "  lint        - ruff check src/"
+	@echo "  run         - news-podcast run (full pipeline)"
+	@echo "  preview     - serve the docs/ site with Jekyll (http://localhost:4000)"
+	@echo "  clean       - remove __pycache__, build, dist, *.egg-info"
 
 install:
 	$(PIP) install -e .
@@ -45,6 +46,9 @@ lint:
 
 run:
 	.venv/bin/news-podcast run
+
+preview:
+	@cd docs && (bundle check >/dev/null 2>&1 || bundle install) && bundle exec jekyll serve
 
 clean:
 	find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true

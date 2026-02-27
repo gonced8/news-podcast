@@ -3,9 +3,6 @@ layout: default
 title: Notícias do Dia – Podcast
 ---
 
-<h1>Notícias do Dia</h1>
-<p class="intro">{{ site.description }} <a href="{{ '/feed.xml' | relative_url }}">Subscrever (RSS)</a></p>
-
 <h2 class="episodes-title">Episódios</h2>
 
 {% assign sorted_episodes = site.data.episodes | sort: "pub_date" | reverse %}
@@ -33,6 +30,21 @@ title: Notícias do Dia – Podcast
       </p>
       {% if ep.description and ep.description != "" %}
         <p class="episode-desc">{{ ep.description | escape }}</p>
+      {% endif %}
+      {% if ep.articles and ep.articles.size > 0 %}
+        <section class="articles-section" aria-label="Notícias deste episódio">
+          <p class="articles-title">Notícias deste episódio</p>
+          <ul class="articles-list">
+            {% for art in ep.articles %}
+              <li>
+                {% if art.category and art.category != "" %}
+                  <span class="article-category">{{ art.category | escape }}</span>
+                {% endif %}
+                <a href="{{ art.url | escape }}" rel="noopener noreferrer">{{ art.title | escape }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
       {% endif %}
     </article>
   {% endfor %}
