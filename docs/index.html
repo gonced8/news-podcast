@@ -20,7 +20,7 @@ title: Notícias do Dia – Podcast
       </h2>
       <p class="episode-meta">
         {% if ep.pub_date %}
-          <span>{{ ep.pub_date | date: "%-d %B %Y" }}</span>
+          <span class="episode-date" data-date="{{ ep.pub_date }}">{{ ep.pub_date | date: "%Y-%m-%d" }}</span>
         {% endif %}
         {% if ep.duration_seconds %}
           {% assign mins = ep.duration_seconds | divided_by: 60 %}
@@ -33,17 +33,20 @@ title: Notícias do Dia – Podcast
       {% endif %}
       {% if ep.articles and ep.articles.size > 0 %}
         <section class="articles-section" aria-label="Notícias deste episódio">
-          <p class="articles-title">Notícias deste episódio</p>
-          <ul class="articles-list">
-            {% for art in ep.articles %}
-              <li>
-                {% if art.category and art.category != "" %}
-                  <span class="article-category">{{ art.category | escape }}</span>
+          <details class="articles-details">
+            <summary class="articles-summary">Ver notícias ({{ ep.articles.size }})</summary>
+            <ul class="articles-list">
+              {% assign prev_cat = "" %}
+              {% for art in ep.articles %}
+                {% assign cat = art.category | strip %}
+                {% if cat != "" and cat != prev_cat %}
+                  <li class="category-heading">{{ cat | escape }}</li>
+                  {% assign prev_cat = cat %}
                 {% endif %}
-                <a href="{{ art.url | escape }}" rel="noopener noreferrer">{{ art.title | escape }}</a>
-              </li>
-            {% endfor %}
-          </ul>
+                <li><a href="{{ art.url | escape }}" rel="noopener noreferrer">{{ art.title | escape }}</a></li>
+              {% endfor %}
+            </ul>
+          </details>
         </section>
       {% endif %}
     </article>
