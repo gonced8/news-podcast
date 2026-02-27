@@ -2,8 +2,6 @@
 Daily news podcast pipeline: fetch news → generate audio (NotebookLM) → upload to Archive.org → update RSS.
 
 Run with: python -m news_podcast.main
-
-Optional env: DATE_OVERRIDE=YYYY-MM-DD to use a specific "previous day" (for testing).
 """
 
 from __future__ import annotations
@@ -64,15 +62,8 @@ def _log_configuration(target_date: date) -> None:
             else "storage (~/.notebooklm)"
         ),
     )
-    if os.environ.get("DATE_OVERRIDE"):
-        logger.info("Configuration: DATE_OVERRIDE=%s", os.environ.get("DATE_OVERRIDE"))
-
-
 def _get_target_date() -> date:
-    """Previous day in Lisbon, or DATE_OVERRIDE if set."""
-    override = os.environ.get("DATE_OVERRIDE")
-    if override:
-        return date.fromisoformat(override)
+    """Previous day in Lisbon."""
     return get_previous_day_lisbon()
 
 
@@ -126,10 +117,10 @@ def collect_news_for_date(
     return (md_path, articles_path)
 
 
-def run() -> None:
+def run(*, target_date_override: date | None = None) -> None:
     """Run the full pipeline (collect → audio → upload → add-episode)."""
     logger.info("Starting pipeline (news → NotebookLM → Archive.org → RSS)")
-    target_date = _get_target_date()
+    target_date = target_date_override or _get_target_date()
     _log_configuration(target_date)
     out_dir = Path(__file__).resolve().parent.parent.parent
     episodes_dir = out_dir / "episodes"

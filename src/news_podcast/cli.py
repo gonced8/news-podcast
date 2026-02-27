@@ -95,7 +95,7 @@ def _default_docs_dir() -> Path:
 
 
 def _get_target_date(date_str: str | None) -> date:
-    """Previous day in Lisbon, or DATE_OVERRIDE, or date_str."""
+    """Previous day in Lisbon, or date_str if provided."""
     if date_str:
         return date.fromisoformat(date_str)
     from news_podcast.news import get_previous_day_lisbon
@@ -328,6 +328,12 @@ def main() -> None:
         "run",
         help="Run the full pipeline (collect → audio → upload → add-episode)",
     )
+    run_parser.add_argument(
+        "--date",
+        type=str,
+        metavar="YYYY-MM-DD",
+        help="Target episode date (default: previous day in Lisbon)",
+    )
     run_parser.set_defaults(command="run")
 
     # collect
@@ -493,7 +499,8 @@ def main() -> None:
     if args.command == "run":
         from news_podcast.main import run
 
-        run()
+        target_date = date.fromisoformat(args.date) if getattr(args, "date", None) else None
+        run(target_date_override=target_date)
         return
 
     if args.command == "collect":
