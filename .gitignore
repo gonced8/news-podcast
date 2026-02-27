@@ -1,4 +1,5 @@
 # Local episode output (MP3s are uploaded to Archive.org)
+audios/
 episodes/
 
 # Byte-compiled / optimized / DLL files

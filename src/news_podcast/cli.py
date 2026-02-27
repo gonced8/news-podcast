@@ -1,15 +1,19 @@
 """
-CLI for news-podcast: run the daily pipeline or upload a local file to Archive.org and the feed.
+CLI for news-podcast: run the full pipeline or individual steps.
 
-Usage:
-  news-podcast                    # run full pipeline (default)
-  news-podcast run                # same
-  news-podcast upload FILE [options]   # upload local audio; filename used for remote name and default title
+Commands:
+  run                 Full pipeline (collect → audio → upload → add-episode).
+  collect             Fetch news, decode links, write markdown and articles JSON.
+  audio               Generate audio from a markdown file (NotebookLM).
+  upload              Upload a local audio file to Archive.org and add/update the episode in the feed.
+  add-episode         Add an episode to the list only (no upload). Omit --url to add a placeholder; run upload later to set URL.
+  backfill-durations  Fill duration_seconds for episodes that have a URL but no duration, using local files in audios dir.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import re
 import sys
@@ -33,6 +37,33 @@ for _logger_name in ("notebooklm", "httpx", "httpcore"):
 logger = logging.getLogger(__name__)
 
 
+def _parse_duration_to_seconds(value: str) -> int | None:
+    """Parse duration from seconds (e.g. 300) or MM:SS / H:MM:SS (e.g. 5:30, 1:05:30). Returns None if invalid."""
+    value = (value or "").strip()
+    if not value:
+        return None
+    if value.isdigit():
+        return int(value)
+    parts = value.split(":")
+    if len(parts) == 2:
+        try:
+            m, s = int(parts[0]), int(parts[1])
+            if m < 0 or s < 0 or s >= 60:
+                return None
+            return m * 60 + s
+        except ValueError:
+            return None
+    if len(parts) == 3:
+        try:
+            h, m, s = int(parts[0]), int(parts[1]), int(parts[2])
+            if h < 0 or m < 0 or m >= 60 or s < 0 or s >= 60:
+                return None
+            return h * 3600 + m * 60 + s
+        except ValueError:
+            return None
+    return None
+
+
 def _parse_date_from_filename(path: Path) -> date | None:
     """If path looks like YYYY-MM-DD.mp3, return that date."""
     stem = path.stem
@@ -42,87 +73,334 @@ def _parse_date_from_filename(path: Path) -> date | None:
     return None
 
 
+def _default_episodes_dir() -> Path:
+    return _REPO_ROOT / "episodes"
+
+
+def _default_docs_dir() -> Path:
+    return _REPO_ROOT / "docs"
+
+
+def _get_target_date(date_str: str | None) -> date:
+    """Previous day in Lisbon, or DATE_OVERRIDE, or date_str."""
+    if date_str:
+        return date.fromisoformat(date_str)
+    from news_podcast.news import get_previous_day_lisbon
+
+    return get_previous_day_lisbon()
+
+
+# --- collect ---------------------------------------------------------------
+
+
+def cmd_collect(episode_date: date, episodes_dir: Path) -> None:
+    """Fetch news, decode links, write markdown and articles JSON."""
+    from news_podcast.main import collect_news_for_date
+
+    md_path, articles_path = collect_news_for_date(episode_date, episodes_dir)
+    if md_path is None or articles_path is None:
+        logger.error("No articles found for %s.", episode_date)
+        sys.exit(1)
+    logger.info("Wrote %s and %s", md_path, articles_path)
+
+
+# --- audio -----------------------------------------------------------------
+
+
+def cmd_audio(
+    input_path: Path | None,
+    output_path: Path | None,
+    episode_date: date | None,
+    episodes_dir: Path,
+) -> None:
+    """Generate audio from a markdown file using NotebookLM."""
+    from news_podcast.audio import generate_episode
+
+    if episode_date is not None:
+        in_path = input_path or (episodes_dir / f"news-{episode_date.isoformat()}.md")
+        out_path = output_path or (episodes_dir / f"{episode_date.isoformat()}.mp3")
+    else:
+        if not input_path or not input_path.exists():
+            logger.error("Need --input PATH or --date YYYY-MM-DD.")
+            sys.exit(1)
+        in_path = input_path
+        out_path = output_path or (episodes_dir / f"{in_path.stem.replace('news-', '')}.mp3")
+
+    if not in_path.exists():
+        logger.error("Input file not found: %s", in_path)
+        sys.exit(1)
+    doc = in_path.read_text(encoding="utf-8")
+    title = f"Notícias de {in_path.stem.replace('news-', '')}"
+    logger.info("Generating audio from %s -> %s", in_path, out_path)
+    generate_episode(doc, out_path, title=title)
+    logger.info("Saved %s (%.2f MB)", out_path, out_path.stat().st_size / (1024 * 1024))
+
+
+# --- upload (upload to Archive.org and add/update episode in feed) ----------
+
+
 def cmd_upload(
     file_path: Path,
     episode_date: date,
-    title: str,
-    description: str,
+    object_key_override: str | None,
     docs_dir: Path,
 ) -> None:
-    """Upload a local audio file to Archive.org and append it to the feed and episodes list."""
+    """Upload a local audio file to Archive.org and add or update the episode in the feed."""
     from news_podcast.archive_upload import upload_episode
-    from news_podcast.feed import append_episode_and_save_feed
+    from news_podcast.audio import get_audio_duration_seconds
+    from news_podcast.feed import append_episode_and_save_feed, update_episode_url
 
     if not file_path.exists():
         logger.error("File not found: %s", file_path)
         sys.exit(1)
-    # Remote name: episodes/YYYY-MM-DD-<filename stem><ext> (keeps your filename)
+    duration_seconds = get_audio_duration_seconds(file_path)
     ext = file_path.suffix.lower() or ".mp3"
-    object_key = f"episodes/{episode_date.isoformat()}-{file_path.stem}{ext}"
+    if object_key_override:
+        object_key = object_key_override
+    else:
+        object_key = f"episodes/{episode_date.isoformat()}-{file_path.stem}{ext}"
     logger.info("Uploading %s to Archive.org (key=%s)", file_path, object_key)
     url = upload_episode(file_path, object_key)
     length = file_path.stat().st_size
+    logger.info("URL: %s", url)
+    updated = update_episode_url(
+        docs_dir, episode_date, url, length, duration_seconds=duration_seconds
+    )
+    if not updated:
+        title = f"{episode_date.isoformat()} {file_path.stem.replace('_', ' ')}"
+        description = (
+            f"Resumo das principais notícias do dia {episode_date.isoformat()} (edição Portugal)."
+        )
+        append_episode_and_save_feed(
+            docs_dir,
+            episode_date=episode_date,
+            title=title,
+            description=description,
+            url=url,
+            length=length,
+            duration_seconds=duration_seconds,
+        )
+        logger.info("Episode added to feed: %s", url)
 
+
+# --- add-episode (only add to list; no upload) -----------------------------
+
+
+def cmd_add_episode(
+    file_path: Path | None,
+    url: str | None,
+    episode_date: date,
+    title: str,
+    description: str,
+    length: int | None,
+    duration_str: str | None,
+    articles_json_path: Path | None,
+    docs_dir: Path,
+) -> None:
+    """Add an episode to episodes.json and feed.xml. Does not upload; use upload command to set URL later if omitted."""
+    from news_podcast.audio import get_audio_duration_seconds
+    from news_podcast.feed import append_episode_and_save_feed
+
+    duration_seconds: int | None = None
+    if file_path and file_path.exists():
+        duration_seconds = get_audio_duration_seconds(file_path)
+    elif duration_str:
+        duration_seconds = _parse_duration_to_seconds(duration_str)
+        if duration_seconds is None:
+            logger.warning("Invalid --duration %r; ignoring.", duration_str)
+
+    articles: list[dict] | None = None
+    if articles_json_path and articles_json_path.exists():
+        articles = json.loads(articles_json_path.read_text(encoding="utf-8"))
+        if not isinstance(articles, list):
+            articles = None
     append_episode_and_save_feed(
         docs_dir,
         episode_date=episode_date,
         title=title,
         description=description,
-        url=url,
+        url=url or None,
         length=length,
+        duration_seconds=duration_seconds,
+        articles=articles,
     )
-    logger.info("Done. Episode added to feed: %s", url)
+    if url:
+        logger.info("Episode added to feed: %s", url)
+    else:
+        logger.info("Episode added (no URL yet); run upload to set URL later.")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="news-podcast",
-        description="Daily news podcast: run pipeline or upload a local file to Archive.org and the feed.",
+        description="Daily news podcast: run full pipeline or individual steps (collect, audio, upload, add-episode).",
     )
     subparsers = parser.add_subparsers(dest="command", help="Command")
 
     # run (default)
     run_parser = subparsers.add_parser(
-        "run", help="Run the full pipeline (fetch news → NotebookLM → upload → RSS)"
+        "run",
+        help="Run the full pipeline (collect → audio → upload → add-episode)",
     )
     run_parser.set_defaults(command="run")
 
-    # upload
+    # collect
+    collect_parser = subparsers.add_parser(
+        "collect",
+        help="Fetch news, decode Google News links, write markdown and articles JSON",
+    )
+    collect_parser.add_argument(
+        "--date",
+        type=str,
+        metavar="YYYY-MM-DD",
+        help="Date for news (default: previous day in Lisbon)",
+    )
+    collect_parser.add_argument(
+        "--episodes-dir",
+        type=Path,
+        default=None,
+        help="Output directory for news-{date}.md and news-{date}-articles.json (default: repo episodes/)",
+    )
+
+    # audio
+    audio_parser = subparsers.add_parser(
+        "audio",
+        help="Generate audio from a markdown file (NotebookLM)",
+    )
+    audio_parser.add_argument(
+        "--input",
+        type=Path,
+        metavar="PATH",
+        help="Path to news markdown (default: episodes/news-{date}.md when --date given)",
+    )
+    audio_parser.add_argument(
+        "--output",
+        type=Path,
+        metavar="PATH",
+        help="Path for output audio (default: episodes/{date}.mp3)",
+    )
+    audio_parser.add_argument(
+        "--date",
+        type=str,
+        metavar="YYYY-MM-DD",
+        help="Episode date to derive input/output paths from episodes dir",
+    )
+    audio_parser.add_argument(
+        "--episodes-dir",
+        type=Path,
+        default=None,
+        help="Episodes directory (default: repo episodes/)",
+    )
+
+    # upload (upload to Archive.org and add/update episode in feed)
     upload_parser = subparsers.add_parser(
         "upload",
-        help="Upload a local audio file to Archive.org and add it to the feed and episodes list",
+        help="Upload a local audio file to Archive.org and add or update the episode in the feed",
     )
     upload_parser.add_argument(
         "file",
         type=Path,
-        help="Path to the local audio file; remote name is episodes/YYYY-MM-DD-<stem><ext>, default title is 'YYYY-MM-DD <stem with _ as spaces>'",
+        help="Path to the local audio file",
     )
     upload_parser.add_argument(
         "--date",
         type=str,
         metavar="YYYY-MM-DD",
-        help="Episode date (default: from filename if YYYY-MM-DD, else previous day)",
+        help="Episode date for remote path and feed (default: from filename or previous day)",
     )
     upload_parser.add_argument(
-        "--title",
+        "--object-key",
         type=str,
-        help="Episode title (default: Notícias de YYYY-MM-DD)",
-    )
-    upload_parser.add_argument(
-        "--description",
-        type=str,
-        help="Episode description (default: Resumo das principais notícias do dia ...)",
+        metavar="KEY",
+        help="Override full Archive.org object key (e.g. episodes/2026-02-26.mp3)",
     )
     upload_parser.add_argument(
         "--docs-dir",
         type=Path,
-        default=_REPO_ROOT / "docs",
+        default=None,
         help="Directory containing feed.xml and episodes.json (default: repo docs/)",
+    )
+
+    # add-episode (only add to list; no upload; optional url)
+    add_ep_parser = subparsers.add_parser(
+        "add-episode",
+        help="Add an episode to the list (no upload). Use file to derive name/date, or --url to add with URL; omit URL to add a placeholder and run upload later.",
+    )
+    add_ep_parser.add_argument(
+        "file",
+        type=Path,
+        nargs="?",
+        default=None,
+        help="Path to audio file (used only to derive title/date; not uploaded)",
+    )
+    add_ep_parser.add_argument(
+        "--url",
+        type=str,
+        help="Enclosure URL (optional; omit to add placeholder and set URL later with upload)",
+    )
+    add_ep_parser.add_argument(
+        "--date",
+        type=str,
+        metavar="YYYY-MM-DD",
+        help="Episode date (default: from filename if YYYY-MM-DD, else previous day when file given; required when no file)",
+    )
+    add_ep_parser.add_argument(
+        "--title",
+        type=str,
+        help="Episode title (default: YYYY-MM-DD <filename stem> when file given; required when no file)",
+    )
+    add_ep_parser.add_argument(
+        "--description",
+        type=str,
+        default=None,
+        help="Episode description (default: Resumo das principais notícias do dia YYYY-MM-DD (edição Portugal).)",
+    )
+    add_ep_parser.add_argument(
+        "--length",
+        type=int,
+        metavar="BYTES",
+        help="Enclosure length in bytes (optional when --url is set)",
+    )
+    add_ep_parser.add_argument(
+        "--duration",
+        type=str,
+        metavar="SECONDS|MM:SS|H:MM:SS",
+        help="Episode duration in seconds or MM:SS / H:MM:SS (for URL-only adds; derived from file when file given)",
+    )
+    add_ep_parser.add_argument(
+        "--articles-json",
+        type=Path,
+        metavar="PATH",
+        help="Path to articles JSON from collect (for rich description)",
+    )
+    add_ep_parser.add_argument(
+        "--docs-dir",
+        type=Path,
+        default=None,
+        help="Directory containing feed.xml and episodes.json (default: repo docs/)",
+    )
+
+    # backfill-durations
+    backfill_parser = subparsers.add_parser(
+        "backfill-durations",
+        help="Fill duration_seconds for episodes that have URL but no duration, using local audio files",
+    )
+    backfill_parser.add_argument(
+        "--audios-dir",
+        type=Path,
+        default=None,
+        help="Directory containing local audio files (default: repo audios/)",
+    )
+    backfill_parser.add_argument(
+        "--docs-dir",
+        type=Path,
+        default=None,
+        help="Directory containing episodes.json and feed.xml (default: repo docs/)",
     )
 
     args = parser.parse_args()
 
-    # Default to "run" when no subcommand given (backward compatibility)
+    # Default to "run" when no subcommand given
     if args.command is None:
         args.command = "run"
 
@@ -132,6 +410,20 @@ def main() -> None:
         run()
         return
 
+    if args.command == "collect":
+        episode_date = _get_target_date(getattr(args, "date", None))
+        episodes_dir = getattr(args, "episodes_dir", None) or _default_episodes_dir()
+        cmd_collect(episode_date, episodes_dir.resolve())
+        return
+
+    if args.command == "audio":
+        episode_date = date.fromisoformat(args.date) if getattr(args, "date", None) else None
+        episodes_dir = (getattr(args, "episodes_dir", None) or _default_episodes_dir()).resolve()
+        in_path = args.input.resolve() if getattr(args, "input", None) else None
+        out_path = args.output.resolve() if getattr(args, "output", None) else None
+        cmd_audio(in_path, out_path, episode_date, episodes_dir)
+        return
+
     if args.command == "upload":
         file_path = args.file.resolve()
         if args.date:
@@ -139,17 +431,50 @@ def main() -> None:
         else:
             parsed = _parse_date_from_filename(file_path)
             episode_date = parsed if parsed is not None else (date.today() - timedelta(days=1))
-            if parsed is None:
-                logger.info(
-                    "No YYYY-MM-DD in filename; using previous day as episode date: %s",
-                    episode_date,
-                )
-        title = args.title or f"{episode_date.isoformat()} {file_path.stem.replace('_', ' ')}"
+        object_key = getattr(args, "object_key", None)
+        docs_dir = (getattr(args, "docs_dir", None) or _default_docs_dir()).resolve()
+        cmd_upload(file_path, episode_date, object_key, docs_dir)
+        return
+
+    if args.command == "add-episode":
+        file_path = args.file.resolve() if args.file else None
+        url = getattr(args, "url", None)
+        if file_path is not None:
+            if args.date:
+                ep_date = date.fromisoformat(args.date)
+            else:
+                parsed = _parse_date_from_filename(file_path)
+                ep_date = parsed if parsed is not None else (date.today() - timedelta(days=1))
+            title = args.title or f"{ep_date.isoformat()} {file_path.stem.replace('_', ' ')}"
+        else:
+            if not args.date or not args.title:
+                logger.error("When no file is given, both --date and --title are required.")
+                sys.exit(1)
+            ep_date = date.fromisoformat(args.date)
+            title = args.title
         description = args.description or (
-            f"Resumo das principais notícias do dia {episode_date.isoformat()} (edição Portugal)."
+            f"Resumo das principais notícias do dia {ep_date.isoformat()} (edição Portugal)."
         )
-        docs_dir = args.docs_dir.resolve()
-        cmd_upload(file_path, episode_date, title, description, docs_dir)
+        docs_dir = (args.docs_dir or _default_docs_dir()).resolve()
+        articles_path = getattr(args, "articles_json", None)
+        duration_str = getattr(args, "duration", None)
+        cmd_add_episode(
+            file_path=file_path,
+            url=url,
+            episode_date=ep_date,
+            title=title,
+            description=description,
+            length=getattr(args, "length", None),
+            duration_str=duration_str,
+            articles_json_path=Path(articles_path).resolve() if articles_path else None,
+            docs_dir=docs_dir,
+        )
+        return
+
+    if args.command == "backfill-durations":
+        audios_dir = (getattr(args, "audios_dir", None) or _REPO_ROOT / "audios").resolve()
+        docs_dir = (getattr(args, "docs_dir", None) or _default_docs_dir()).resolve()
+        cmd_backfill_durations(audios_dir, docs_dir)
         return
 
     parser.print_help()
