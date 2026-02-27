@@ -1,0 +1,4 @@
+# Jekyll for local preview (make preview). Requires Ruby 3.0+.
+source "https://rubygems.org"
+gem "jekyll", "~> 4.3"
+gem "webrick"
