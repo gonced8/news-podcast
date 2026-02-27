@@ -25,7 +25,7 @@ Generates a ~20-minute daily podcast episode in European Portuguese (pt-PT) with
 | `FEED_URL` | No | Canonical feed URL for atom:link (default: `FEED_LINK/feed.xml`). |
 | `EPISODE_DURATION` | No | NotebookLM episode length: `short` or `5` (~5 min, default), `default`/`medium`, `long` or `20` (~20 min). |
 | `NEWS_MAX_ARTICLES_PER_FEED` | No | Max articles per topic after dedup (default: 5). Up to this many from each feed (Main, World, …). |
-| `GITHUB_TOKEN` | Yes (CI) | Default workflow token; needs repo write to push `feed.xml` and `episodes.json`. |
+| `GITHUB_TOKEN` | Yes (CI) | Default workflow token; needs repo write to push `feed.xml` and `docs/_data/episodes.json`. |
 
 No GNews or other news API key is required; news comes from the public Google News RSS (Portugal edition).
 
@@ -85,7 +85,7 @@ The project uses **pip + setuptools** (no Poetry). Create a virtual environment 
    news-podcast run
    ```
 
-   With `.env` in place, the app loads it automatically. It runs the full pipeline: **collect** → **audio** → **upload** → **add-episode**. In GitHub Actions, a separate workflow step commits and pushes `docs/feed.xml` and `docs/episodes.json`.
+   With `.env` in place, the app loads it automatically. It runs the full pipeline: **collect** → **audio** → **upload** → **add-episode**. In GitHub Actions, a separate workflow step commits and pushes `docs/feed.xml` and `docs/_data/episodes.json`.
 
 ## Formatting
 
@@ -175,7 +175,7 @@ Requires `ARCHIVE_ACCESS_KEY` and `ARCHIVE_SECRET_KEY` (e.g. in `.env`) when upl
 - The podcast RSS feed is at **<https://news-podcast.goncaloraposo.com/feed.xml>** (or the path you set in `docs/`). The feed is aligned with the **Spotify Podcast Delivery Specification** and Apple Podcasts requirements (itunes:category, itunes:explicit, itunes:duration, itunes:episodeType, atom:link self, XML declaration).
 - **Artwork:** Use a square image (e.g. `artwork.png`) at **1400×1400–3000×3000 px** (JPEG or PNG, HTTPS) for best compatibility with Spotify and Apple.
 - Article links in episode descriptions are decoded from Google News redirect URLs to the original publisher URLs using [googlenewsdecoder](https://github.com/SSujitX/google-news-url-decoder).
-- GitHub Pages is enabled from the `docs/` folder. The custom domain `news-podcast.goncaloraposo.com` is set in repo Settings → Pages; add a CNAME record in your DNS pointing to `goncaloraposo.github.io`. A `CNAME` file in `docs/` keeps the domain across builds.
+- GitHub Pages is enabled from the `docs/` folder. The site uses **Jekyll**: `docs/_config.yml`, `docs/_layouts/default.html`, and `docs/index.html` (Liquid) render the episode list from `site.data.episodes`. The app writes episodes to `docs/_data/episodes.json`; Jekyll reads that same file as `site.data.episodes`. The custom domain `news-podcast.goncaloraposo.com` is set in repo Settings → Pages; add a CNAME record in your DNS pointing to `goncaloraposo.github.io`. A `CNAME` file in `docs/` keeps the domain across builds.
 
 ## Spotify
 

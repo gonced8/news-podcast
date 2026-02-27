@@ -1,14 +1,39 @@
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-  <meta charset="utf-8">
-  <title>Notícias do Dia – Podcast</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="alternate" type="application/rss+xml" title="Notícias do Dia" href="https://news-podcast.goncaloraposo.com/feed.xml">
-</head>
-<body>
-  <h1>Notícias do Dia</h1>
-  <p>Resumo diário das principais notícias (edição Portugal), em formato podcast.</p>
-  <p><a href="feed.xml">Subscrever (RSS)</a></p>
-</body>
-</html>
+---
+layout: default
+title: Notícias do Dia – Podcast
+---
+
+<h1>Notícias do Dia</h1>
+<p class="intro">{{ site.description }} <a href="{{ '/feed.xml' | relative_url }}">Subscrever (RSS)</a></p>
+
+<h2 class="episodes-title">Episódios</h2>
+
+{% assign sorted_episodes = site.data.episodes | sort: "pub_date" | reverse %}
+{% if sorted_episodes.size == 0 %}
+  <p>Nenhum episódio disponível.</p>
+{% else %}
+  {% for ep in sorted_episodes %}
+    <article class="episode">
+      <h2>
+        {% if ep.url %}
+          <a href="{{ ep.url }}">{{ ep.title | escape }}</a>
+        {% else %}
+          {{ ep.title | escape }}
+        {% endif %}
+      </h2>
+      <p class="episode-meta">
+        {% if ep.pub_date %}
+          <span>{{ ep.pub_date | date: "%-d %B %Y" }}</span>
+        {% endif %}
+        {% if ep.duration_seconds %}
+          {% assign mins = ep.duration_seconds | divided_by: 60 %}
+          {% assign secs = ep.duration_seconds | modulo: 60 %}
+          <span>{{ mins }} min{% if secs > 0 %} {{ secs }} s{% endif %}</span>
+        {% endif %}
+      </p>
+      {% if ep.description and ep.description != "" %}
+        <p class="episode-desc">{{ ep.description | escape }}</p>
+      {% endif %}
+    </article>
+  {% endfor %}
+{% endif %}

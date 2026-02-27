@@ -241,7 +241,7 @@ def update_episode_url(
     Find an episode with the given date and no URL; set its url, length, and optional duration, then rebuild feed.
     Returns True if an episode was updated, False otherwise.
     """
-    episodes_path = docs_dir / "episodes.json"
+    episodes_path = docs_dir / "_data" / "episodes.json"
     episodes = load_episodes_json(episodes_path)
     date_str = episode_date.isoformat()
     for ep in episodes:
@@ -281,7 +281,7 @@ def append_episode_and_save_feed(
     If articles is provided, each dict should have title, url, and category;
     the episode description in the feed will include them grouped by category.
     """
-    episodes_path = docs_dir / "episodes.json"
+    episodes_path = docs_dir / "_data" / "episodes.json"
     episodes = load_episodes_json(episodes_path)
     logger.info("Loaded %d existing episodes from %s", len(episodes), episodes_path)
     pub_date = datetime(

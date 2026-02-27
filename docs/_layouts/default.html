@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'pt' }}">
+<head>
+  <meta charset="utf-8">
+  <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }} – Podcast{% endif %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
+  <style>
+    :root { --bg: #0f0f0f; --fg: #e8e6e3; --muted: #8b8685; --accent: #7ba3c9; --card: #1a1a1a; }
+    body { font-family: "Georgia", "Times New Roman", serif; max-width: 42rem; margin: 0 auto; padding: 1.5rem; background: var(--bg); color: var(--fg); line-height: 1.6; }
+    h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .intro { color: var(--muted); margin-bottom: 2rem; }
+    .intro a { color: var(--accent); }
+    .episodes-title { font-size: 1.25rem; margin: 2rem 0 1rem; }
+    .episode { background: var(--card); border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem; border-left: 3px solid var(--accent); }
+    .episode h2 { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem; line-height: 1.35; }
+    .episode-meta { font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .episode-meta span + span::before { content: " · "; }
+    .episode-desc { font-size: 0.95rem; color: var(--fg); margin: 0; }
+    .episode a { color: var(--accent); text-decoration: none; }
+    .episode a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  {{ content }}
+</body>
+</html>
