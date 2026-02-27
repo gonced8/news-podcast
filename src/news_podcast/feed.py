@@ -7,7 +7,7 @@ import json
 import logging
 import os
 from collections import defaultdict
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -75,6 +75,17 @@ def _enclosure_type_from_url(url: str) -> str:
     return "audio/mpeg"
 
 
+def _format_rfc822_datetime(dt: datetime) -> str:
+    """Format datetime for RSS pubDate (RFC 822): e.g. 'Thu, 20 Dec 2018 15:00:40 GMT' or '... +0200'."""
+    time_part = dt.strftime("%a, %d %b %Y %H:%M:%S")
+    if dt.tzinfo is not None:
+        offset = dt.strftime("%z")  # e.g. +0000, +0200
+        tz_str = "GMT" if offset == "+0000" else offset
+    else:
+        tz_str = "GMT"  # treat naive as UTC
+    return f"{time_part} {tz_str}"
+
+
 def build_rss_item(
     title: str,
     description: str,
@@ -87,7 +98,7 @@ def build_rss_item(
     item = ET.Element("item")
     ET.SubElement(item, "title").text = title
     ET.SubElement(item, "description").text = description
-    ET.SubElement(item, "pubDate").text = pub_date.strftime("%a, %d %b %Y %H:%M:%S %z")
+    ET.SubElement(item, "pubDate").text = _format_rfc822_datetime(pub_date)
     enc_type = _enclosure_type_from_url(enclosure_url)
     enc = ET.SubElement(item, "enclosure", attrib={"url": enclosure_url, "type": enc_type})
     if enclosure_length is not None:
@@ -123,8 +134,8 @@ def build_feed_xml(episodes: list[dict]) -> str:
         owner = ET.SubElement(channel, "itunes:owner")
         ET.SubElement(owner, "itunes:name").text = feed_author
         ET.SubElement(owner, "itunes:email").text = feed_email
-    ET.SubElement(channel, "lastBuildDate").text = datetime.utcnow().strftime(
-        "%a, %d %b %Y %H:%M:%S +0000"
+    ET.SubElement(channel, "lastBuildDate").text = _format_rfc822_datetime(
+        datetime.now(timezone.utc)
     )
     for ep in episodes:
         pub = ep.get("pub_date")
@@ -188,7 +199,9 @@ def append_episode_and_save_feed(
     episodes_path = docs_dir / "episodes.json"
     episodes = load_episodes_json(episodes_path)
     logger.info("Loaded %d existing episodes from %s", len(episodes), episodes_path)
-    pub_date = datetime(episode_date.year, episode_date.month, episode_date.day, 1, 0, 0)
+    pub_date = datetime(
+        episode_date.year, episode_date.month, episode_date.day, 1, 0, 0, tzinfo=timezone.utc
+    )
     new_ep = {
         "title": title,
         "description": description,
