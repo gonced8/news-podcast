@@ -75,6 +75,10 @@ instance/
 # Sphinx documentation
 docs/_build/
 
+# Jekyll build output (make preview / jekyll serve)
+_site/
+docs/_site/
+
 # PyBuilder
 .pybuilder/
 target/

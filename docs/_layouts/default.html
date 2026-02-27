@@ -46,13 +46,14 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
     h1, .episodes-title { font-family: "DM Serif Display", Georgia, serif; }
-    h1 { font-size: 1.85rem; font-weight: 400; margin-bottom: 0.35rem; letter-spacing: -0.02em; }
-    .intro { color: var(--fg-muted); font-size: 0.95rem; margin-bottom: 2rem; }
+    h1 { font-size: 1.85rem; font-weight: 400; margin: 0 0 0.35rem; letter-spacing: -0.02em; }
+    .intro { color: var(--fg-muted); font-size: 0.95rem; margin: 0 0 2rem; }
     .intro a { color: var(--accent); text-decoration: none; }
     .intro a:hover { color: var(--accent-hover); text-decoration: underline; }
     .header-wrap { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .header-brand { display: flex; align-items: flex-start; gap: 1rem; min-width: 0; flex: 1; }
     .site-artwork { width: 100px; height: 100px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }
-    .header-text { flex: 1; min-width: 0; }
+    .header-text { min-width: 0; }
     .theme-toggle {
       flex-shrink: 0;
       display: inline-flex;
@@ -86,28 +87,39 @@
     .episode-meta span + span::before { content: " · "; }
     .episode-desc { font-size: 0.92rem; color: var(--fg-muted); margin: 0 0 1rem; }
     .episode .articles-section { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
-    .episode .articles-title { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--fg-muted); margin-bottom: 0.65rem; }
-    .episode .article-category { font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--pill-fg); background: var(--pill-bg); padding: 0.2rem 0.5rem; border-radius: 4px; margin-right: 0.5rem; }
+    .episode .articles-summary { font-size: 0.9rem; color: var(--accent); cursor: pointer; list-style: none; padding: 0; margin: 0; user-select: none; }
+    .episode .articles-summary:hover { text-decoration: underline; }
+    .episode .articles-details[open] .articles-summary { margin-bottom: 0.75rem; }
     .episode .articles-list { list-style: none; padding: 0; margin: 0; }
-    .episode .articles-list li { margin-bottom: 0.5rem; padding-left: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 0; }
+    .episode .articles-list li { margin-bottom: 0.4rem; padding-left: 0; }
+    .episode .articles-list li.category-heading { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--fg-muted); margin-top: 0.75rem; margin-bottom: 0.35rem; list-style: none; }
+    .episode .articles-list li.category-heading:first-child { margin-top: 0; }
     .episode .articles-list a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
     .episode .articles-list a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="header-wrap">
-    <img class="site-artwork" src="{{ '/artwork.png' | relative_url }}" alt="" width="100" height="100">
-    <header class="header-text">
-      <h1>Notícias do Dia</h1>
-      <p class="intro">{{ site.description }} <a href="{{ '/feed.xml' | relative_url }}">Subscrever (RSS)</a></p>
-    </header>
+    <div class="header-brand">
+      <img class="site-artwork" src="{{ '/artwork.png' | relative_url }}" alt="" width="100" height="100">
+      <header class="header-text">
+        <h1>Notícias do Dia</h1>
+        <p class="intro">{{ site.description }} <a href="{{ '/feed.xml' | relative_url }}">Subscrever (RSS)</a></p>
+      </header>
+    </div>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro">
-      <span id="theme-icon" aria-hidden="true">☀️</span>
-      <span id="theme-label">Claro</span>
+      <span id="theme-icon" aria-hidden="true">🌙</span>
+      <span id="theme-label">Escuro</span>
     </button>
   </div>
   {{ content }}
   <script>
+    (function() {
+      document.querySelectorAll('.episode-date').forEach(function(el) {
+        var d = new Date(el.getAttribute('data-date'));
+        if (!isNaN(d.getTime())) el.textContent = d.toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
+      });
+    })();
     (function() {
       var STORAGE_KEY = 'news-podcast-theme';
       var toggle = document.getElementById('theme-toggle');
@@ -117,15 +129,16 @@
         try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
       }
       function setTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme || 'dark');
+        theme = theme || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
         if (theme === 'light') {
-          icon.textContent = '🌙';
-          label.textContent = 'Escuro';
-        } else {
           icon.textContent = '☀️';
           label.textContent = 'Claro';
+        } else {
+          icon.textContent = '🌙';
+          label.textContent = 'Escuro';
         }
-        try { localStorage.setItem(STORAGE_KEY, theme || 'dark'); } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY, theme); } catch (e) {}
       }
       var saved = getPreferred();
       if (saved === 'light' || saved === 'dark') setTheme(saved);
