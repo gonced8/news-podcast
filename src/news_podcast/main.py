@@ -161,7 +161,7 @@ def run(*, target_date_override: date | None = None) -> None:
         duration_seconds=duration_seconds,
         articles=articles_for_feed,
     )
-    logger.info("Updated docs/feed.xml and docs/episodes.json")
+    logger.info("Updated docs/feed.xml and docs/_data/episodes.json")
     if os.environ.get("GITHUB_ACTIONS") and os.environ.get("GITHUB_TOKEN"):
         logger.info("CI: commit and push will be done by the workflow step")
     logger.info("Pipeline complete")

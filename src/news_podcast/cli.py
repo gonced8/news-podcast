@@ -281,7 +281,7 @@ def cmd_add_episode(
     episodes_dir: Path,
     docs_dir: Path,
 ) -> None:
-    """Add an episode to episodes.json and feed.xml. Does not upload; use upload command to set URL later if omitted."""
+    """Add an episode to docs/_data/episodes.json and feed.xml. Does not upload; use upload command to set URL later if omitted."""
     from news_podcast.audio import get_audio_duration_seconds
     from news_podcast.feed import append_episode_and_save_feed
 
@@ -410,7 +410,7 @@ def main() -> None:
         "--docs-dir",
         type=Path,
         default=None,
-        help="Directory containing feed.xml and episodes.json (default: repo docs/)",
+        help="Directory containing feed.xml and _data/episodes.json (default: repo docs/)",
     )
 
     # add-episode (only add to list; no upload; optional url)
@@ -469,7 +469,7 @@ def main() -> None:
         "--docs-dir",
         type=Path,
         default=None,
-        help="Directory containing feed.xml and episodes.json (default: repo docs/)",
+        help="Directory containing feed.xml and _data/episodes.json (default: repo docs/)",
     )
 
     # backfill-durations
@@ -487,7 +487,7 @@ def main() -> None:
         "--docs-dir",
         type=Path,
         default=None,
-        help="Directory containing episodes.json and feed.xml (default: repo docs/)",
+        help="Directory containing _data/episodes.json and feed.xml (default: repo docs/)",
     )
 
     args = parser.parse_args()
