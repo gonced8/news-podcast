@@ -8,6 +8,7 @@ Optional env: DATE_OVERRIDE=YYYY-MM-DD to use a specific "previous day" (for tes
 
 from __future__ import annotations
 
+import json
 import logging
 import os
 import sys
@@ -31,7 +32,11 @@ if _load_env.exists():
     load_dotenv(_load_env)
 
 from news_podcast.archive_upload import get_item_id, upload_episode
-from news_podcast.audio import generate_episode, get_audio_length_from_env
+from news_podcast.audio import (
+    generate_episode,
+    get_audio_duration_seconds,
+    get_audio_length_from_env,
+)
 from news_podcast.feed import append_episode_and_save_feed
 from news_podcast.news import (
     Article,
@@ -71,19 +76,19 @@ def _get_target_date() -> date:
     return get_previous_day_lisbon()
 
 
-def run() -> None:
-    """Run the full pipeline."""
-    logger.info("Starting pipeline (news → NotebookLM → Archive.org → RSS)")
-    target_date = _get_target_date()
-    _log_configuration(target_date)
-
+def collect_news_for_date(
+    target_date: date,
+    episodes_dir: Path,
+) -> tuple[Path | None, Path | None]:
+    """
+    Fetch news for target_date, decode Google News URLs, build the markdown document,
+    and write episodes/news-{date}.md and episodes/news-{date}-articles.json.
+    Returns (markdown_path, articles_json_path), or (None, None) if no articles.
+    """
     articles = fetch_articles_for_date(target_date)
     if not articles:
-        logger.error("No articles found for %s. Exiting.", target_date)
-        sys.exit(1)
-    logger.info("Total unique articles for feed document: %d", len(articles))
+        return (None, None)
 
-    # Decode Google News URLs to publisher links once; use for both markdown and feed
     articles_for_feed = [
         {"title": a.title, "url": a.url, "category": a.source_feed} for a in articles
     ]
@@ -103,14 +108,39 @@ def run() -> None:
     ]
 
     doc = build_news_document(articles_with_decoded_urls, target_date)
-    out_dir = Path(__file__).resolve().parent.parent.parent  # repo root (src/news_podcast -> repo)
-    episodes_dir = out_dir / "episodes"
+    episodes_dir = Path(episodes_dir)
     episodes_dir.mkdir(parents=True, exist_ok=True)
+    md_path = episodes_dir / f"news-{target_date.isoformat()}.md"
+    articles_path = episodes_dir / f"news-{target_date.isoformat()}-articles.json"
+    md_path.write_text(doc, encoding="utf-8")
+    articles_path.write_text(
+        json.dumps(articles_for_feed, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    logger.info(
+        "Wrote %s (%d chars) and %s (%d articles)",
+        md_path,
+        len(doc),
+        articles_path,
+        len(articles_for_feed),
+    )
+    return (md_path, articles_path)
 
-    # Write the news document to a temp file for inspection (same content fed to NotebookLM)
-    news_md_path = episodes_dir / f"news-{target_date.isoformat()}.md"
-    news_md_path.write_text(doc, encoding="utf-8")
-    logger.info("News document written to %s (%d chars)", news_md_path, len(doc))
+
+def run() -> None:
+    """Run the full pipeline (collect → audio → upload → add-episode)."""
+    logger.info("Starting pipeline (news → NotebookLM → Archive.org → RSS)")
+    target_date = _get_target_date()
+    _log_configuration(target_date)
+    out_dir = Path(__file__).resolve().parent.parent.parent
+    episodes_dir = out_dir / "episodes"
+
+    md_path, articles_path = collect_news_for_date(target_date, episodes_dir)
+    if md_path is None or articles_path is None:
+        logger.error("No articles found for %s. Exiting.", target_date)
+        sys.exit(1)
+
+    doc = md_path.read_text(encoding="utf-8")
+    articles_for_feed = json.loads(articles_path.read_text(encoding="utf-8"))
 
     mp3_path = episodes_dir / f"{target_date.isoformat()}.mp3"
     logger.info("Starting audio generation (NotebookLM)")
@@ -128,6 +158,7 @@ def run() -> None:
     logger.info("Episode uploaded: %s", url)
 
     length = mp3_path.stat().st_size if mp3_path.exists() else None
+    duration_seconds = get_audio_duration_seconds(mp3_path) if mp3_path.exists() else None
     docs_dir = out_dir / "docs"
     append_episode_and_save_feed(
         docs_dir,
@@ -136,6 +167,7 @@ def run() -> None:
         description=f"Resumo das principais notícias do dia {target_date.isoformat()} (edição Portugal).",
         url=url,
         length=length,
+        duration_seconds=duration_seconds,
         articles=articles_for_feed,
     )
     logger.info("Updated docs/feed.xml and docs/episodes.json")

@@ -4,13 +4,17 @@
 PYTHON := .venv/bin/python
 PIP := .venv/bin/pip
 
-.PHONY: install install-dev format lint run clean help
+.PHONY: install install-dev format format-py format-md format-json format-xml lint run clean help
 
 help:
 	@echo "Targets:"
 	@echo "  install     - pip install -e . (runtime deps only)"
-	@echo "  install-dev - pip install -e .[dev] (adds black, isort, ruff)"
-	@echo "  format     - isort + black on src/"
+	@echo "  install-dev - pip install -e .[dev] (adds black, isort, ruff, mdformat)"
+	@echo "  format      - run all formatters (py + markdown + json + xml)"
+	@echo "  format-py   - isort + black on src/"
+	@echo "  format-md   - mdformat on markdown files"
+	@echo "  format-json - normalize JSON formatting (indent=2, UTF-8)"
+	@echo "  format-xml  - pretty-print XML files"
 	@echo "  lint       - ruff check src/"
 	@echo "  run        - news-podcast run (full pipeline)"
 	@echo "  clean      - remove __pycache__, build, dist, *.egg-info"
@@ -21,9 +25,20 @@ install:
 install-dev:
 	$(PIP) install -e ".[dev]"
 
-format:
+format: format-py format-md format-json format-xml
+
+format-py:
 	.venv/bin/isort src/
 	.venv/bin/black src/
+
+format-md:
+	$(PYTHON) -c "from pathlib import Path; import subprocess, sys; files=[str(p) for p in Path('.').glob('**/*.md') if '.venv' not in p.parts]; subprocess.check_call([sys.executable, '-m', 'mdformat', *files]) if files else None"
+
+format-json:
+	$(PYTHON) -c "from pathlib import Path; import json; [p.write_text(json.dumps(json.loads(p.read_text(encoding='utf-8')), indent=2, ensure_ascii=False) + '\n', encoding='utf-8') for p in Path('.').glob('**/*.json') if '.venv' not in p.parts]"
+
+format-xml:
+	$(PYTHON) -c "from pathlib import Path; import xml.etree.ElementTree as ET; [ (lambda tree, p: (ET.indent(tree, space='  '), tree.write(p, encoding='utf-8', xml_declaration=True)))(ET.parse(str(p)), str(p)) for p in Path('.').glob('**/*.xml') if '.venv' not in p.parts]"
 
 lint:
 	.venv/bin/ruff check src/

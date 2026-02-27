@@ -1,17 +1,21 @@
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:ns0="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:ns1="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Notícias do Dia</title>
     <description>Resumo diário das principais notícias (edição Portugal), em formato podcast com dois apresentadores.</description>
     <link>https://news-podcast.goncaloraposo.com</link>
     <language>pt-pt</language>
-    <itunes:image href="https://news-podcast.goncaloraposo.com/artwork.png" />
-    <itunes:author>Gonçalo Raposo</itunes:author>
+    <ns0:image href="https://news-podcast.goncaloraposo.com/artwork.png" />
+    <ns0:author>Gonçalo Raposo</ns0:author>
     <managingEditor>gonced8@gmail.com</managingEditor>
-    <itunes:owner>
-      <itunes:name>Gonçalo Raposo</itunes:name>
-      <itunes:email>gonced8@gmail.com</itunes:email>
-    </itunes:owner>
-    <lastBuildDate>Fri, 27 Feb 2026 15:23:00 GMT</lastBuildDate>
+    <ns0:owner>
+      <ns0:name>Gonçalo Raposo</ns0:name>
+      <ns0:email>gonced8@gmail.com</ns0:email>
+    </ns0:owner>
+    <ns0:category text="News" />
+    <ns0:explicit>false</ns0:explicit>
+    <ns1:link href="https://news-podcast.goncaloraposo.com/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 27 Feb 2026 17:30:42 GMT</lastBuildDate>
     <item>
       <title>2026-02-24 Desfiladeiro português e a aposta da Meta</title>
       <description>&lt;p&gt;Resumo das principais notícias do dia 2026-02-24 (edição Portugal).&lt;/p&gt;
@@ -90,6 +94,9 @@
       <pubDate>Wed, 25 Feb 2026 01:00:00 GMT</pubDate>
       <enclosure url="https://archive.org/download/news-podcast-gonced8/2026-02-24-Desfiladeiro_português_e_a_aposta_da_Meta.m4a" type="audio/mp4" length="13110824" />
       <guid isPermaLink="true">https://archive.org/download/news-podcast-gonced8/2026-02-24-Desfiladeiro_português_e_a_aposta_da_Meta.m4a</guid>
+      <ns0:duration>6:47</ns0:duration>
+      <ns0:explicit>false</ns0:explicit>
+      <ns0:episodeType>full</ns0:episodeType>
     </item>
   </channel>
 </rss>

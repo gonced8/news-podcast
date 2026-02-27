@@ -86,6 +86,15 @@ def _format_rfc822_datetime(dt: datetime) -> str:
     return f"{time_part} {tz_str}"
 
 
+def _seconds_to_hhmmss(seconds: int) -> str:
+    """Convert duration in seconds to HH:MM:SS for itunes:duration (H optional if < 1 hour)."""
+    h, remainder = divmod(seconds, 3600)
+    m, s = divmod(remainder, 60)
+    if h > 0:
+        return f"{h}:{m:02d}:{s:02d}"
+    return f"{m}:{s:02d}"
+
+
 def build_rss_item(
     title: str,
     description: str,
@@ -93,6 +102,9 @@ def build_rss_item(
     enclosure_url: str,
     enclosure_length: int | None = None,
     guid: str | None = None,
+    duration_seconds: int | None = None,
+    explicit: bool = False,
+    episode_type: str = "full",
 ) -> ET.Element:
     """Build a single <item> for the RSS channel."""
     item = ET.Element("item")
@@ -107,18 +119,23 @@ def build_rss_item(
     ET.SubElement(item, "guid", attrib={"isPermaLink": "true"}).text = (
         guid if guid is not None else enclosure_url
     )
+    if duration_seconds is not None:
+        ET.SubElement(item, "itunes:duration").text = _seconds_to_hhmmss(duration_seconds)
+    ET.SubElement(item, "itunes:explicit").text = "true" if explicit else "false"
+    ET.SubElement(item, "itunes:episodeType").text = episode_type
     return item
 
 
 def build_feed_xml(episodes: list[dict]) -> str:
     """
-    Build RSS 2.0 / iTunes-compatible feed XML.
+    Build RSS 2.0 / iTunes-compatible feed XML (Spotify Podcast Delivery Specification).
 
-    Each episode dict should have: title, description, pub_date (datetime or ISO str), url, length (optional).
-    guid in RSS is derived from url when not present (so clients can deduplicate episodes).
+    Each episode dict may have: title, description, pub_date, url, length, duration_seconds,
+    explicit (optional), episode_type (optional). guid is derived from url when not present.
     """
     root = ET.Element("rss", attrib={"version": "2.0"})
     root.set("xmlns:itunes", "http://www.itunes.com/dtds/podcast-1.0.dtd")
+    root.set("xmlns:atom", "http://www.w3.org/2005/Atom")
     channel = ET.SubElement(root, "channel")
     ET.SubElement(channel, "title").text = FEED_TITLE
     ET.SubElement(channel, "description").text = FEED_DESCRIPTION
@@ -134,33 +151,66 @@ def build_feed_xml(episodes: list[dict]) -> str:
         owner = ET.SubElement(channel, "itunes:owner")
         ET.SubElement(owner, "itunes:name").text = feed_author
         ET.SubElement(owner, "itunes:email").text = feed_email
+    # Channel-level itunes:category (required by Spotify/Apple)
+    feed_category = os.environ.get("FEED_CATEGORY", "News").strip() or "News"
+    cat_elem = ET.SubElement(channel, "itunes:category", attrib={"text": feed_category})
+    feed_category_sub = os.environ.get("FEED_CATEGORY_SUB", "").strip()
+    if feed_category_sub:
+        ET.SubElement(cat_elem, "itunes:category", attrib={"text": feed_category_sub})
+    # Channel-level itunes:explicit
+    feed_explicit = os.environ.get("FEED_EXPLICIT", "false").strip().lower() == "true"
+    ET.SubElement(channel, "itunes:explicit").text = "true" if feed_explicit else "false"
+    # atom:link self for discovery
+    feed_url = os.environ.get("FEED_URL", "").strip() or f"{FEED_LINK}/feed.xml"
+    ET.SubElement(
+        channel,
+        "atom:link",
+        attrib={
+            "href": feed_url,
+            "rel": "self",
+            "type": "application/rss+xml",
+        },
+    )
     ET.SubElement(channel, "lastBuildDate").text = _format_rfc822_datetime(
         datetime.now(timezone.utc)
     )
     for ep in episodes:
+        enclosure_url = (ep.get("url") or "").strip()
+        if not enclosure_url:
+            continue  # skip placeholders (no URL yet); they stay in episodes.json until upload
         pub = ep.get("pub_date")
         if isinstance(pub, str):
             pub = datetime.fromisoformat(pub.replace("Z", "+00:00"))
         description = ep.get("description", "")
         if ep.get("articles"):
             description = build_episode_description_html(description, ep["articles"])
+        ep_explicit = ep.get("explicit")
+        if ep_explicit is None:
+            ep_explicit = feed_explicit
+        else:
+            ep_explicit = bool(ep_explicit)
+        episode_type = ep.get("episode_type") or "full"
         item = build_rss_item(
             title=ep["title"],
             description=description,
             pub_date=pub,
-            enclosure_url=ep["url"],
+            enclosure_url=enclosure_url,
             enclosure_length=ep.get("length"),
             guid=ep.get("guid"),
+            duration_seconds=ep.get("duration_seconds"),
+            explicit=ep_explicit,
+            episode_type=episode_type,
         )
         channel.append(item)
     tree = ET.ElementTree(root)
     ET.indent(tree, space="  ")
-    return ET.tostring(
+    xml_str = ET.tostring(
         root,
         encoding="unicode",
         default_namespace="",
         method="xml",
     )
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + xml_str
 
 
 def load_episodes_json(path: Path) -> list[dict]:
@@ -180,19 +230,54 @@ def save_episodes_json(path: Path, episodes: list[dict]) -> None:
     path.write_text(json.dumps(episodes, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+def update_episode_url(
+    docs_dir: Path,
+    episode_date: date,
+    url: str,
+    length: int | None = None,
+    duration_seconds: int | None = None,
+) -> bool:
+    """
+    Find an episode with the given date and no URL; set its url, length, and optional duration, then rebuild feed.
+    Returns True if an episode was updated, False otherwise.
+    """
+    episodes_path = docs_dir / "episodes.json"
+    episodes = load_episodes_json(episodes_path)
+    date_str = episode_date.isoformat()
+    for ep in episodes:
+        if ep.get("date") == date_str and not (ep.get("url") or "").strip():
+            ep["url"] = url
+            if length is not None:
+                ep["length"] = length
+            if duration_seconds is not None:
+                ep["duration_seconds"] = duration_seconds
+            save_episodes_json(episodes_path, episodes)
+            feed_xml = build_feed_xml(episodes)
+            (docs_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
+            logger.info("Updated episode %s with URL", date_str)
+            return True
+    return False
+
+
 def append_episode_and_save_feed(
     docs_dir: Path,
     *,
     episode_date: date,
     title: str,
     description: str,
-    url: str,
+    url: str | None = None,
     length: int | None = None,
+    duration_seconds: int | None = None,
+    explicit: bool | None = None,
+    episode_type: str = "full",
     articles: list[dict] | None = None,
 ) -> None:
     """
     Append a new episode to episodes.json and write feed.xml in docs_dir.
 
+    url is optional: if omitted or empty, the episode is a placeholder (not included in feed
+    until updated via update_episode_url, e.g. after running upload).
+    duration_seconds, explicit, and episode_type are optional (feed uses channel default for explicit).
     If articles is provided, each dict should have title, url, and category;
     the episode description in the feed will include them grouped by category.
     """
@@ -206,10 +291,16 @@ def append_episode_and_save_feed(
         "title": title,
         "description": description,
         "pub_date": pub_date.isoformat(),
-        "url": url,
+        "url": (url or "").strip() or "",
         "length": length,
         "date": episode_date.isoformat(),
     }
+    if duration_seconds is not None:
+        new_ep["duration_seconds"] = duration_seconds
+    if explicit is not None:
+        new_ep["explicit"] = explicit
+    if episode_type:
+        new_ep["episode_type"] = episode_type
     if articles:
         new_ep["articles"] = [
             {

@@ -7,6 +7,7 @@ import logging
 import os
 from pathlib import Path
 
+from mutagen import File as MutagenFile
 from notebooklm import (
     AudioFormat,
     AudioLength,
@@ -133,6 +134,26 @@ def generate_episode(
 ) -> Path:
     """Synchronous wrapper for generate_episode_async."""
     return asyncio.run(generate_episode_async(news_document, output_path, **kwargs))
+
+
+def get_audio_duration_seconds(path: Path) -> int | None:
+    """
+    Return the duration of an audio file in seconds, or None if unreadable/unsupported.
+
+    Supports MP3 and M4A (and other formats supported by mutagen).
+    """
+    if not path.exists():
+        return None
+    try:
+        audio = MutagenFile(path)
+        if audio is None:
+            return None
+        length = audio.info.length
+        if length is None or length < 0:
+            return None
+        return int(round(length))
+    except Exception:
+        return None
 
 
 def get_client_auth_path() -> str | None:
