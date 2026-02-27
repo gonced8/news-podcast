@@ -1,21 +1,185 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:ns0="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:ns1="http://www.w3.org/2005/Atom" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
   <channel>
     <title>Notícias do Dia</title>
     <description>Resumo diário das principais notícias (edição Portugal), em formato podcast com dois apresentadores.</description>
     <link>https://news-podcast.goncaloraposo.com</link>
     <language>pt-pt</language>
-    <ns0:image href="https://news-podcast.goncaloraposo.com/artwork.png" />
-    <ns0:author>Gonçalo Raposo</ns0:author>
+    <itunes:image href="https://news-podcast.goncaloraposo.com/artwork.png" />
+    <itunes:author>Gonçalo Raposo</itunes:author>
     <managingEditor>gonced8@gmail.com</managingEditor>
-    <ns0:owner>
-      <ns0:name>Gonçalo Raposo</ns0:name>
-      <ns0:email>gonced8@gmail.com</ns0:email>
-    </ns0:owner>
-    <ns0:category text="News" />
-    <ns0:explicit>false</ns0:explicit>
-    <ns1:link href="https://news-podcast.goncaloraposo.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 27 Feb 2026 17:30:42 GMT</lastBuildDate>
+    <itunes:owner>
+      <itunes:name>Gonçalo Raposo</itunes:name>
+      <itunes:email>gonced8@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:category text="News" />
+    <itunes:explicit>false</itunes:explicit>
+    <atom:link href="https://news-podcast.goncaloraposo.com/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 27 Feb 2026 18:03:43 GMT</lastBuildDate>
+    <item>
+      <title>2026-02-26 Biomassa, Seguro e o crash da Nvidia</title>
+      <description>&lt;p&gt;Resumo das principais notícias do dia 2026-02-26 (edição Portugal).&lt;/p&gt;
+&lt;h3&gt;Principal&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.publico.pt/2026/02/26/azul/fotogaleria/devastacao-arvores-derrubadas-cheias-vista-ceu-415165"&gt;A devastação das tempestades vista do ar - Público&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://expresso.pt/presidencia-republica/2026-02-26-seguro-prepara-posse-com-simbolismo-b68b81e4"&gt;Seguro prepara posse com simbolismo - Expresso&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.dn.pt/pol%C3%ADtica/mai-afirma-que-no-vai-tolerar-comportamentos-desviantes-dos-polcias"&gt;Novo MAI afirma que não vai tolerar comportamentos desviantes dos polícias - Diário de Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.rtp.pt/noticias/pais/recondicionar-territorios-liga-dos-bombeiros-quer-plano-de-emergencia-para-prevencao-de-incendios_n1721676"&gt;&amp;quot;Recondicionar territórios&amp;quot;. Liga dos Bombeiros quer plano de emergência para prevenção de incêndios - RTP&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sapo.pt/artigo/ucrania-e-eua-discutem-plano-de-recuperacao-pos-guerra-ainda-sem-paz-a-vista-69a09f800b36bc0128df2a05"&gt;Ucrânia e EUA discutem plano de recuperação pós-guerra ainda sem paz à vista - SAPO&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Portugal&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://observador.pt/2026/02/26/sis-acompanha-presenca-de-proximos-de-putin-em-portugal-mp-congelou-25-milhoes-e-abriu-26-inqueritos/"&gt;SIS &amp;quot;acompanha&amp;quot; presença de próximos de Putin em Portugal. MP congelou 25 milhões e abriu 26 inquéritos - Observador&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.abola.pt/noticias/ranking-uefa-portugal-pode-garantir-ja-hoje-as-tres-equipas-na-champions-202728-2026022610523728593"&gt;Ranking UEFA: Portugal pode garantir já hoje as três equipas na Champions 2027/28 - A Bola&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sapo.pt/artigo/sexto-lugar-de-portugal-no-ranking-tem-de-esperar-69a0c1030b36bc0128e76e3c"&gt;Sexto lugar de Portugal no ranking tem de esperar - SAPO&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://maisfutebol.iol.pt/internacional/uefa/estudo-da-uefa-portugal-faturou-como-nunca-mas-desequilibrios-sao-notorios"&gt;Estudo da UEFA: Portugal faturou como nunca, mas desequilíbrios são notórios - Maisfutebol&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.rallydeportugal.pt/content.aspx?menuid=2&amp;amp;eid=15695"&gt;Vodafone Rally de Portugal com 23 especiais para 2026 - Rally de Portugal&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Mundo&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://cnnportugal.iol.pt/guerra/medio-oriente/a-arrogancia-dos-eua-pode-levar-a-uma-catastrofe-no-irao/20260226/69a0a07cd34e28842c812042"&gt;A arrogância dos EUA pode levar a uma catástrofe no Irão - CNN Portugal&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.noticiasaominuto.com/mundo/2946142/audicao-de-hillary-clinton-foi-suspensa-apos-divulgacao-de-foto-da-sessao"&gt;Audição de Hillary Clinton foi suspensa após divulgação de foto da sessão - Notícias ao Minuto&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sicnoticias.pt/pais/2026-02-26-duas-cidades-portuguesas-no-top-10-de-melhores-destinos-da-europa-em-2026-516d52ea"&gt;Duas cidades portuguesas no top 10 de melhores destinos da Europa em 2026 - SIC Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://expresso.pt/eua/2026-02-26-justica-americana-reabre-analise-de-documentos-de-epstein-apos-denuncias-de-encobrimento-de-acusacoes-contra-trump-af2c811e"&gt;Documentos de Epstein serão reexaminados após acusações contra Trump - Expresso&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pt.euronews.com/2026/02/26/o-caca-mais-mortifero-chega-ao-medio-oriente-o-que-sabemos-sobre-o-f-22-e-as-suas-capacida"&gt;O caça mais mortífero aterrou no Médio Oriente - Euronews.com&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Negócios&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/nvidia-arrasta-fabricantes-de-chips-e-atira-wall-street-para-o-vermelho"&gt;Nvidia arrasta fabricantes de &amp;quot;chips&amp;quot; e atira Wall Street para o vermelho - Jornal de Negócios&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.jornaldenegocios.pt/empresas/automovel/detalhe/salvador-caetano-vai-vender-carros-eletricos-chineses-de-luxo-em-portugal-e-espanha"&gt;Salvador Caetano traz carros elétricos chineses de luxo para Portugal e Espanha - Jornal de Negócios&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://cnnportugal.iol.pt/svetlana-dali/voar-sem-bilhete/conseguiu-outra-vez-russa-que-embarcou-sem-bilhete-para-paris-apanhada-em-caso-igual-desta-vez-foi-de-newark-para-milao/20260226/69a0afd40cf27f6588a63088"&gt;Conseguiu outra vez: russa que embarcou sem bilhete para Paris apanhada em caso igual - desta vez foi de Newark para Milão - CNN Portugal&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://economiafinancas.com/2026/quanto-recebo-pelos-certificados-de-aforro-ao-longo-dos-15-anos-marco-2026/"&gt;Quanto recebo pelos certificados de aforro ao longo dos 15 anos – Março 2026 - Economia e Finanças&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://eco.sapo.pt/2026/02/26/tap-ja-exerceu-opcao-de-venda-da-antiga-groundforce/"&gt;TAP já exerceu opção de venda da antiga Groundforce - ECO&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Tecnologia&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://borjaonstocks.com/us/sezzle-sobe-27-e-luta-com-resistencia-nos-8135/"&gt;Sezzle sobe 27% e luta com resistência nos $81,35 - Borja On Stocks&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sapo.pt/artigo/nas-redes-sociais-meninos-nao-entram-ai-entram-entram-69a05d0d193466e8056fcdeb"&gt;Nas redes sociais, meninos não entram? Ai, entram, entram! - SAPO&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pplware.sapo.pt/software/samsung-copiou-a-apple-para-o-seu-novo-botao-de-pesquisa-ate-lhe-chamou-finder/"&gt;Samsung copiou a Apple para o seu novo botão de pesquisa? Até lhe chamou “Finder”… - Pplware&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.jornaldenegocios.pt/empresas/tecnologias/detalhe/sonae-investe-numa-ronda-de-51-milhoes-da-anglo-americana-encord"&gt;Sonae investe numa ronda de 51 milhões da anglo-americana Encord - Jornal de Negócios&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.cmjornal.pt/mundo/detalhe/romenia-mobiliza-cacas-apos-detetar-drone-no-espaco-aereo"&gt;Roménia mobiliza caças após detetar drone no espaço aéreo - cmjornal.pt&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Ciência&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://expresso.pt/justica/2026-02-26-tabuaco-corpo-de-mulher-encontrado-em-avancado-estado-de-decomposicao-pj-esta-a-investigar-ae8f157e"&gt;Tabuaço: corpo de mulher encontrado em avançado estado de decomposição, PJ está a investigar - Expresso&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.publico.pt/2026/02/26/ciencia/noticia/bocejos-fetos-saudaveis-utero-associados-menor-peso-nascer-2166034"&gt;Bocejos de fetos saudáveis no útero associados a menor peso ao nascer - Público&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.jn.pt/mundo/artigo/nova-superterra-descoberta-em-sistema-planetario-a-91-anos-luz-da-terra/18056107"&gt;Nova superterra descoberta em sistema planetário a 91 anos-luz da Terra - Jornal de Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.nationalgeographic.pt/ciencia/6-planetas-dancam-por-sol-efemero-desfile-cosmico-que-iluminara-ceu-no-final-fevereiro_6905"&gt;6 planetas dançam ao pôr do Sol: o efémero desfile cósmico que iluminará o céu no final de Fevereiro - National Geographic Portugal&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pt.euronews.com/2026/02/26/sete-mortos-em-ataque-ucraniano-a-fabrica-de-produtos-quimicos-na-regiao-de-smolensk"&gt;Sete mortos em ataque ucraniano a fábrica russa em Smolensk - Euronews.com&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Saúde&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.publico.pt/2026/02/26/impar/noticia/microhabitos-saudaveis-transformar-bemestar-apenas-dois-minutos-2165862"&gt;Micro-hábitos saudáveis: como transformar o bem-estar em apenas dois minutos - Público&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://healthnews.pt/2026/02/26/inquerito-revela-que-78-dos-doentes-cronicos-temem-impacto-da-zona/"&gt;Inquérito revela que 78% dos doentes crónicos temem impacto da zona - HealthNews&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://noticias.up.pt/2026/02/26/melhor-jovem-investigador-em-quimica-medicinal-e-biologica-e-da-fcup/"&gt;Melhor Jovem Investigador em Química Medicinal e Biológica é da FCUP - Notícias U.Porto&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.noticiasaominuto.com/pais/2946232/depois-das-cheias-atencao-aos-mosquitos-os-conselhos-das-autoridades"&gt;&amp;quot;Depois das cheias, atenção aos mosquitos&amp;quot;. Os conselhos das autoridades - Notícias ao Minuto&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://maisalgarve.pt/2026/02/26/gastrenterologistas-reforcam-importancia-do-rastreio-para-o-cancro-colorretal-aos-45-anos/"&gt;Gastrenterologistas reforçam importância do rastreio para o cancro colorretal aos 45 anos - Mais Algarve&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Entretenimento&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://sapo.pt/artigo/netflix-desiste-de-comprar-a-warner-bros-deixando-a-via-livre-para-a-paramount-69a0dca6193466e8058e1732"&gt;Netflix desiste de comprar a Warner Bros, deixando a via livre para a Paramount - SAPO&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.cmjornal.pt/cmtv/videos/detalhe/policia-revela-imagens-do-acidente-de-carro-do-ex-presidente-da-wwe-vince-mcmahon"&gt;Polícia revela imagens do acidente de carro do ex-presidente da WWE Vince McMahon - cmjornal.pt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sapo.pt/artigo/sharam-diniz-anuncia-separacao-de-c4-pedro-no-fim-da-gravidez-ha-poucos-dias-surgiram-apaixonados-foto-69a09ba6193466e8057f59e1"&gt;Sharam Diniz anuncia separação de C4 Pedro no fim da gravidez! Há poucos dias surgiram apaixonados [Foto] - SAPO&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://selfie.iol.pt/famosos/secret-story-casa-dos-segredos-8/ruben-silvestre-e-ana-soares-choram-morte-demos-com-ela-assim/20260226/69a0b42ad34edcee7c613fd2"&gt;Ruben Silvestre e Ana Soares choram morte: &amp;quot;Demos com ela assim&amp;quot; - SELFIE&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.noticiasaominuto.com/fama/2945825/nuno-janeiro-recorda-irma-que-morreu-aos-32-anos-num-acidente"&gt;Nuno Janeiro recorda irmã que morreu aos 32 anos num acidente - Notícias ao Minuto&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Desporto&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.record.pt/modalidades/hoquei-em-patins/detalhe/benfica-sporting-4-3-aguias-levantam-voo-rumo-a-final-8-da-liga-dos-campeoes-de-hoquei-em-patins"&gt;Benfica-Sporting, 4-3: águias levantam voo rumo à Final-8 da Liga dos Campeões de hóquei em patins - Record&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sapo.pt/artigo/parabens-uefa-as-reacoes-a-derrota-que-atira-o-benfica-para-fora-da-champions-699ff990f91c55619aa02aa5"&gt;«Parabéns, UEFA»: as reações à derrota que &amp;#x27;atira&amp;#x27; o Benfica para fora da Champions - SAPO&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.rtp.pt/noticias/benfica/classico-entre-benfica-e-fc-porto-marcado-para-o-dia-08-de-marco_d1721869"&gt;Clássico entre Benfica e FC Porto marcado para o dia 08 de março - RTP&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://maisfutebol.iol.pt/liga-campeoes/sorteio/sorteio-da-champions-sporting-entre-o-lado-prateado-e-o-lado-azul"&gt;Sorteio da Champions: Sporting entre o lado prateado e o lado azul - Maisfutebol&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://observador.pt/2026/02/26/ferencvaros-como-brinde-estugarda-como-fava-os-possiveis-adversarios-de-fc-porto-e-sp-braga-nos-oitavos-da-liga-europa/"&gt;Um &amp;quot;brinde&amp;quot;, uma fava: os cenários de FC Porto e Sp. Braga - Observador&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</description>
+      <pubDate>Thu, 26 Feb 2026 01:00:00 GMT</pubDate>
+      <enclosure url="https://archive.org/download/news-podcast-gonced8/2026-02-26_Biomassa%2C_Seguro_e_o_crash_da_Nvidia.m4a" type="audio/mp4" length="6724312" />
+      <guid isPermaLink="true">https://archive.org/download/news-podcast-gonced8/2026-02-26_Biomassa%2C_Seguro_e_o_crash_da_Nvidia.m4a</guid>
+      <itunes:duration>3:29</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>2026-02-25 Trump, ficheiros Epstein e aspiradores pirateados</title>
+      <description>&lt;p&gt;Resumo das principais notícias do dia 2026-02-25 (edição Portugal).&lt;/p&gt;
+&lt;h3&gt;Principal&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://expresso.pt/eua/2026-02-25-trump-faz-o-que-quer-e-esta-noite-quis-relancar-a-presidencia-ainda-nao-viram-nada-173fcb45"&gt;Trump “faz o que quer” e esta noite quis relançar a presidência: “Ainda não viram nada” - Expresso&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://expresso.pt/eua/2026-02-25-se-nao-sao-informacoes-comprometedoras-porque-estao-a-ser-suprimidas--ficheiros-epstein-abalam-londres-e-colocam-washington-sob-pressao-e18e75c4"&gt;“Se não são informações comprometedoras, porque estão a ser suprimidas?”: ficheiros Epstein abalam Londres e colocam Washington sob pressão - Expresso&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.flash.pt/celebridades/nacional/detalhe/empresario-portugues-no-centro-da-violencia-e-do-caos-apos-captura-de-el-mencho-no-mexico"&gt;Empresário português no centro da violência e do caos após captura de &amp;quot;El Mencho&amp;quot; no México - Flash.pt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.publico.pt/2026/02/25/fugas/noticia/btl-portas-abertas-feira-viagens-brutalmente-maior-2165900"&gt;BTL de portas abertas: a feira de viagens é, “brutalmente, a maior de sempre” | Lisboa - Público&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.publico.pt/2026/02/25/mundo/noticia/ucrania-parem-chamar-resilientes-precisamos-ajuda-ganhar-2165866"&gt;Ucrânia: “Parem de nos chamar resilientes. Nós precisamos de ajuda para ganhar” - Público&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Portugal&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.publico.pt/2026/02/25/impar/noticia/louis-vuitton-ja-assume-designacao-made-in-portugal-marroquinaria-couro-2165953"&gt;Louis Vuitton já assume a designação “made in Portugal” na marroquinaria em couro | Moda - Público&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.cmjornal.pt/sociedade/detalhe/poeiras-do-saara-estao-a-chegar-a-portugal-o-que-sao-como-se-formam-e-que-riscos-trazem"&gt;Poeiras do Saara estão a chegar a Portugal: o que são, como se formam e que riscos trazem - cmjornal.pt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.publico.pt/2026/02/25/azul/noticia/poeiras-sara-permanecer-portugal-proximos-dias-2166077"&gt;Poeiras do Sara devem permanecer em Portugal nos próximos dias | Poluição atmosférica - Público&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://expresso.pt/economia/sistema-bancario/banco-de-portugal/2026-02-25-banco-de-portugal-vai-apertar-regras-de-conflito-de-interesses-de-ex-administradores-81596e58"&gt;Banco de Portugal vai apertar regras de conflito de interesses de ex-administradores - Expresso&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://eco.sapo.pt/2026/02/25/santander-portugal-anuncia-novo-administrador/"&gt;Santander Portugal anuncia novo administrador - ECO&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Mundo&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.rtp.pt/noticias/mundo/grandes-mentiras-irao-rejeita-acusacoes-de-trump-sobre-programa-nuclear_n1721425"&gt;&amp;quot;Grandes mentiras&amp;quot;. Irão rejeita acusações de Trump sobre programa nuclear - RTP&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.jn.pt/mundo/artigo/estado-da-uniao-exageros-e-mentiras-de-trump-no-discurso-mais-longo-de-sempre/18056017"&gt;Estado da União: exageros e mentiras de Trump no discurso mais longo de sempre - Jornal de Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://observador.pt/especiais/a-emboscada-romantica-a-el-mencho-e-o-fim-dos-abracos-aos-carteis-9-respostas-para-entender-o-que-se-passa-no-mexico/"&gt;Emboscada a El Mencho e cartéis: o que se passa no México? - Observador&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.jornaldenegocios.pt/economia/mundo/americas/detalhe/guarda-costeira-cubana-abate-quatro-pessoas-numa-lancha-dos-eua"&gt;Guarda Costeira cubana abate quatro pessoas numa lancha dos EUA - Jornal de Negócios&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.jn.pt/mundo/artigo/supremo-brasileiro-condena-acusados-da-morte-de-marielle-franco/18055968"&gt;Irmãos condenados a 76 anos de prisão por ordenarem morte de Marielle Franco - Jornal de Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Negócios&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.coimbra.pt/2026/02/ikea-abre-nova-loja-em-coimbra-e-reforca-investimento-na-regiao-centro/"&gt;IKEA abre nova loja em Coimbra e reforça investimento na região Centro - coimbra.pt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.rtp.pt/noticias/economia/bcp-com-lucros-historicos-de-10186-milhoes_n1721570"&gt;BCP com lucros históricos de 1.018,6 milhões - RTP&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.noticiasaominuto.com/economia/2945239/mercadona-sobe-salarios-em-2-2-em-portugal-e-da-semana-de-ferias-extra"&gt;Mercadona sobe salários em 2,2% em Portugal e dá semana de férias extra - Notícias ao Minuto&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.jornaldenegocios.pt/economia/funcao-publica/detalhe/reestruturacoes-fazem-cair-cerca-de-330-dirigentes-so-no-iefp"&gt;Reestruturações fazem cair cerca de 330 dirigentes só no IEFP - Jornal de Negócios&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.jornaldenegocios.pt/empresas/detalhe/o-mercado-nao-e-elastico-preco-das-casas-vai-abrandar-diz-patricia-barao"&gt;“O mercado não é elástico”: preço das casas vai abrandar, diz Patrícia Barão - Jornal de Negócios&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Tecnologia&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://tek.sapo.pt/noticias/computadores/artigos/tecnologia-vai-identificar-quem-esta-a-ver-televisao-e-transforma-os-smartphones-em-comandos-automaticos"&gt;Tecnologia vai identificar quem está a ver televisão e transforma os smartphones em comandos automáticos - Tek Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.seg-social.pt/ptss/pssd/noticias/ativacao-dois-fatores%C2%A0"&gt;Ativação da Autenticação de Dois Fatores (2FA) no Portal da Segurança Social - Segurança Social Direta&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.jn.pt/justica/artigo/burlas-com-criptomoedas-rendem-mais-de-dois-milhoes-a-mulheres-de-valongo-e-avintes/18055787"&gt;Burlas com criptomoedas rendem mais de dois milhões a mulheres de Valongo e Avintes - Jornal de Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.publico.pt/2026/02/25/enter/noticia/nick-land-filosofo-apocalipse-favorito-silicon-valley-2165956"&gt;Quem é Nick Land, o “filósofo do apocalipse favorito de Silicon Valley”? - Público&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pplware.sapo.pt/gadgets/como-um-utilizador-conseguiu-controlar-quase-7000-robos-aspiradores-da-dji/"&gt;Como um utilizador conseguiu controlar quase 7000 robôs aspiradores da DJI - Pplware&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Ciência&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.tempo.pt/noticias/ciencia/stephen-hawking-preve-colapso-da-terra-ate-2600-e-defende-colonizacao-espacial.html"&gt;Stephen Hawking prevê colapso da Terra até 2600 e defende colonização espacial - Meteored Portugal&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.tempo.pt/noticias/ciencia/picos-anomalos-na-vibracao-da-terra-sao-detetados-e-podem-afetar-a-saude-humana.html"&gt;Picos anómalos na vibração da Terra são detetados e podem afetar a saúde humana - Meteored Portugal&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://zap.aeiou.pt/mil-milhoes-anos-ausentes-historia-terra-729232"&gt;Havia mil milhões de anos ausentes da História da Terra. Mistério finalmente resolvido - ZAP Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://jornalinside.com/desanimado-este-e-o-tipo-de-programa-mais-poderoso-para-impulsionar-sua-felicidade-segundo-a-ciencia/"&gt;Desanimado? Este é o tipo de programa mais poderoso para impulsionar sua felicidade, segundo a ciência - Jornal Inside&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.tempo.pt/noticias/ciencia/cientistas-da-universidade-de-kyoto-descobrem-uma-relacao-surpreendente-entre-tempestades-solares-e-terramotos.html"&gt;Cientistas da Universidade de Kyoto descobrem uma relação surpreendente entre tempestades solares e terramotos - Meteored Portugal&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Saúde&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://sapo.pt/artigo/dia-mundial-da-obesidade-2026-por-um-portugal-menos-obeso-699f458d193466e80529f72c"&gt;Dia Mundial da Obesidade 2026: por um Portugal menos obeso - SAPO&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://noticias.up.pt/2026/02/25/familia-e-exercicio-fisico-favorecem-saude-mental-de-presidiarios/"&gt;Família e exercício físico favorecem saúde mental de presidiários - Notícias U.Porto&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.cm-amadora.pt/pt/10267-rastreios-em-marco-projeto-rastrear-para-prevenir.html"&gt;Rastreios em março | Projeto &amp;quot;Rastrear para Prevenir&amp;quot; - cm-amadora.pt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sic.pt/sic-mulher/2026-02-25-o-inverno-e-as-licoes-da-natureza-9-formas-de-cuidar-de-corpo-e-mente-bc1d3e7e"&gt;O inverno e as lições da natureza: 9 formas de cuidar de corpo e mente - SIC&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sapo.pt/artigo/depois-das-cheias-atencao-aos-mosquitos-a-agua-acumulada-pode-ser-um-terreno-699ee47d777c071616d44b30"&gt;Depois das cheias, atenção aos mosquitos! A água acumulada pode ser um terreno… - SAPO&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Entretenimento&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://tvi.iol.pt/secretstory/ricardo-joao/25-02-2026/segredo-revelado-ricardo-joao-entrega-o-proprio-segredo-de-bandeja-e-acaba-com-uma-sancao"&gt;Segredo revelado: Ricardo João &amp;quot;entrega&amp;quot; o próprio segredo de bandeja e acaba com uma sanção - TVI&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.cmjornal.pt/vidas/ultimas/detalhe/ivete-sangalo-da-entrada-nas-urgencias-com-ferimentos-na-cara"&gt;Ivete Sangalo dá entrada nas urgências com ferimentos na cara - cmjornal.pt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.cmjornal.pt/portugal/detalhe/ex-de-nuno-homem-de-sa-chora-ao-recordar-violencia-em-tribunal"&gt;‘Ex’ de Nuno Homem de Sá chora ao recordar violência em tribunal - cmjornal.pt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.flash.pt/celebridades/nacional/detalhe/tumor-cirurgia-de-urgencia-e-menopausa-precoce-a-luta-silenciosa-de-sofia-alves"&gt;Tumor, cirurgia de urgência e menopausa precoce: a luta silenciosa de Sofia Alves - Flash.pt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.noticiasaominuto.com/fama/2945132/noelia-explica-desmaio-apos-sair-da-1-companhia-estava-na-sanita"&gt;Noélia explica desmaio após sair da &amp;quot;1.ª Companhia&amp;quot;: &amp;quot;Estava na sanita&amp;quot; - Notícias ao Minuto&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Desporto&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.rtp.pt/noticias/mundo/uefa-rejeita-recurso-do-benfica-prestianni-nao-vai-a-jogo-frente-ao-real-madrid_d1721525"&gt;UEFA rejeita recurso do Benfica. Prestianni não vai a jogo frente ao Real Madrid - RTP&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.slbenfica.pt/pt-pt/agora/noticias/2026/02/25/hoquei-em-patins-benfica-sporting-antevisao-jogo-7-jornada-grupo-b-wse-champions-league"&gt;Bancadas como catalisador para novo sucesso - Site Oficial do Sport Lisboa e Benfica&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sapo.pt/artigo/sporting-com-bodo-glimt-ou-real-madrid-o-emparelhamento-para-os-oitavos-da-champions-699f7116664d67855222e889"&gt;Sporting com Bodo/Glimt ou Real Madrid: o emparelhamento para os &amp;#x27;oitavos&amp;#x27; da Champions - SAPO&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.noticiasaominuto.com/desporto/2945534/o-valor-que-o-benfica-arrecadou-na-edicao-202526-da-liga-dos-campeoes"&gt;O valor que o Benfica arrecadou na edição 2025/26 da Liga dos Campeões - Notícias ao Minuto&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://ominho.pt/oficial-eis-as-etapas-do-rali-de-portugal-que-acelera-em-fafe-vieira-do-minho-e-cabeceiras-de-basto/"&gt;Oficial: Eis as etapas do Rali de Portugal que tem &amp;quot;superdomingo&amp;quot; no Minho - O Minho&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</description>
+      <pubDate>Wed, 25 Feb 2026 01:00:00 GMT</pubDate>
+      <enclosure url="https://archive.org/download/news-podcast-gonced8/2026-02-25_Trump%2C_ficheiros_Epstein_e_aspiradores_pirateados.m4a" type="audio/mp4" length="12391941" />
+      <guid isPermaLink="true">https://archive.org/download/news-podcast-gonced8/2026-02-25_Trump%2C_ficheiros_Epstein_e_aspiradores_pirateados.m4a</guid>
+      <itunes:duration>6:25</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>2026-02-24 Desfiladeiro português e a aposta da Meta</title>
       <description>&lt;p&gt;Resumo das principais notícias do dia 2026-02-24 (edição Portugal).&lt;/p&gt;
@@ -94,9 +258,9 @@
       <pubDate>Wed, 25 Feb 2026 01:00:00 GMT</pubDate>
       <enclosure url="https://archive.org/download/news-podcast-gonced8/2026-02-24-Desfiladeiro_português_e_a_aposta_da_Meta.m4a" type="audio/mp4" length="13110824" />
       <guid isPermaLink="true">https://archive.org/download/news-podcast-gonced8/2026-02-24-Desfiladeiro_português_e_a_aposta_da_Meta.m4a</guid>
-      <ns0:duration>6:47</ns0:duration>
-      <ns0:explicit>false</ns0:explicit>
-      <ns0:episodeType>full</ns0:episodeType>
+      <itunes:duration>6:47</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
     </item>
   </channel>
 </rss>
