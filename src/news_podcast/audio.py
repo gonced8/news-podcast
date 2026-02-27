@@ -42,7 +42,7 @@ async def _wait_for_audio_with_feedback(
     client: NotebookLMClient,
     notebook_id: str,
     task_id: str,
-    timeout: float = 600.0,
+    timeout: float = 1800.0,
     initial_interval: float = 5.0,
     max_interval: float = 15.0,
 ) -> None:
@@ -114,13 +114,14 @@ async def generate_episode_async(
             audio_length=audio_length,
         )
         logger.info(
-            "Waiting for audio generation (task_id=%s, timeout=600s)", status.task_id[:16] + "..."
+            "Waiting for audio generation (task_id=%s, timeout=1800s)",
+            status.task_id[:16] + "...",
         )
         await _wait_for_audio_with_feedback(
             client,
             nb.id,
             status.task_id,
-            timeout=600.0,
+            timeout=1800.0,
         )
         logger.info("Downloading MP3 to %s", path)
         await client.artifacts.download_audio(nb.id, str(path))
