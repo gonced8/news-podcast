@@ -38,7 +38,7 @@ format-json:
 	$(PYTHON) -c "from pathlib import Path; import json; [p.write_text(json.dumps(json.loads(p.read_text(encoding='utf-8')), indent=2, ensure_ascii=False) + '\n', encoding='utf-8') for p in Path('.').glob('**/*.json') if '.venv' not in p.parts]"
 
 format-xml:
-	$(PYTHON) -c "from pathlib import Path; import xml.etree.ElementTree as ET; [ (lambda tree, p: (ET.indent(tree, space='  '), tree.write(p, encoding='utf-8', xml_declaration=True)))(ET.parse(str(p)), str(p)) for p in Path('.').glob('**/*.xml') if '.venv' not in p.parts]"
+	$(PYTHON) -c "from pathlib import Path; import xml.etree.ElementTree as ET; ET.register_namespace('itunes', 'http://www.itunes.com/dtds/podcast-1.0.dtd'); ET.register_namespace('atom', 'http://www.w3.org/2005/Atom'); [ (lambda tree, p: (ET.indent(tree, space='  '), tree.write(p, encoding='utf-8', xml_declaration=True)))(ET.parse(str(p)), str(p)) for p in Path('.').glob('**/*.xml') if '.venv' not in p.parts]"
 
 lint:
 	.venv/bin/ruff check src/

@@ -65,12 +65,25 @@ def _parse_duration_to_seconds(value: str) -> int | None:
 
 
 def _parse_date_from_filename(path: Path) -> date | None:
-    """If path looks like YYYY-MM-DD.mp3, return that date."""
+    """Return date from filename prefix (YYYY-MM-DD) when present."""
     stem = path.stem
-    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", stem)
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})(?:$|[-_ ])", stem)
     if m:
         return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
     return None
+
+
+def _stem_without_date_prefix(stem: str) -> str:
+    """Remove leading YYYY-MM-DD separator from a stem, if present."""
+    return re.sub(r"^\d{4}-\d{2}-\d{2}[-_ ]*", "", stem).strip()
+
+
+def _default_file_token(episode_date: date, file_path: Path) -> str:
+    """Build canonical filename token: YYYY-MM-DD_title (underscore separator)."""
+    stem_tail = _stem_without_date_prefix(file_path.stem)
+    if stem_tail:
+        return f"{episode_date.isoformat()}_{stem_tail}"
+    return episode_date.isoformat()
 
 
 def _default_episodes_dir() -> Path:
@@ -88,6 +101,71 @@ def _get_target_date(date_str: str | None) -> date:
     from news_podcast.news import get_previous_day_lisbon
 
     return get_previous_day_lisbon()
+
+
+def _load_episode_articles(
+    episode_date: date,
+    episodes_dir: Path,
+    articles_json_path: Path | None = None,
+) -> list[dict] | None:
+    """
+    Load rich-episode article metadata from episodes/news-YYYY-MM-DD.md.
+
+    Priority:
+    1) episodes/news-YYYY-MM-DD.md
+    2) explicit --articles-json path (legacy fallback)
+    """
+    md_path = episodes_dir / f"news-{episode_date.isoformat()}.md"
+    if md_path.exists():
+        text = md_path.read_text(encoding="utf-8")
+        lines = text.splitlines()
+        articles: list[dict] = []
+        i = 0
+        while i < len(lines):
+            line = lines[i].strip()
+            if not line.startswith("## "):
+                i += 1
+                continue
+            raw_title = line[3:].strip()
+            title = re.sub(r"^\d+\.\s+", "", raw_title).strip()
+            category = ""
+            url = ""
+            j = i + 1
+            while j < len(lines):
+                probe = lines[j].strip()
+                if probe.startswith("## "):
+                    break
+                if probe.startswith("**Tópico:**"):
+                    category = probe.replace("**Tópico:**", "", 1).strip()
+                elif probe.startswith("Fonte:"):
+                    url = probe.replace("Fonte:", "", 1).strip()
+                j += 1
+            if title:
+                articles.append(
+                    {
+                        "title": title,
+                        "url": url,
+                        "category": category,
+                    }
+                )
+            i = j
+        if articles:
+            logger.info("Loaded rich description articles from %s", md_path)
+            return articles
+
+    # Legacy fallback for old workflows
+    if articles_json_path and articles_json_path.exists():
+        try:
+            articles = json.loads(articles_json_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            logger.warning("Invalid articles JSON: %s", articles_json_path)
+            return None
+        if not isinstance(articles, list):
+            logger.warning("Articles JSON is not a list: %s", articles_json_path)
+            return None
+        logger.info("Loaded rich description articles from %s", articles_json_path)
+        return articles
+    return None
 
 
 # --- collect ---------------------------------------------------------------
@@ -158,7 +236,7 @@ def cmd_upload(
     if object_key_override:
         object_key = object_key_override
     else:
-        object_key = f"episodes/{episode_date.isoformat()}-{file_path.stem}{ext}"
+        object_key = f"episodes/{_default_file_token(episode_date, file_path)}{ext}"
     logger.info("Uploading %s to Archive.org (key=%s)", file_path, object_key)
     url = upload_episode(file_path, object_key)
     length = file_path.stat().st_size
@@ -167,7 +245,12 @@ def cmd_upload(
         docs_dir, episode_date, url, length, duration_seconds=duration_seconds
     )
     if not updated:
-        title = f"{episode_date.isoformat()} {file_path.stem.replace('_', ' ')}"
+        display_tail = _stem_without_date_prefix(file_path.stem).replace("_", " ").strip()
+        title = (
+            f"{episode_date.isoformat()} {display_tail}"
+            if display_tail
+            else episode_date.isoformat()
+        )
         description = (
             f"Resumo das principais notícias do dia {episode_date.isoformat()} (edição Portugal)."
         )
@@ -195,6 +278,7 @@ def cmd_add_episode(
     length: int | None,
     duration_str: str | None,
     articles_json_path: Path | None,
+    episodes_dir: Path,
     docs_dir: Path,
 ) -> None:
     """Add an episode to episodes.json and feed.xml. Does not upload; use upload command to set URL later if omitted."""
@@ -204,16 +288,18 @@ def cmd_add_episode(
     duration_seconds: int | None = None
     if file_path and file_path.exists():
         duration_seconds = get_audio_duration_seconds(file_path)
+        if length is None:
+            length = file_path.stat().st_size
     elif duration_str:
         duration_seconds = _parse_duration_to_seconds(duration_str)
         if duration_seconds is None:
             logger.warning("Invalid --duration %r; ignoring.", duration_str)
 
-    articles: list[dict] | None = None
-    if articles_json_path and articles_json_path.exists():
-        articles = json.loads(articles_json_path.read_text(encoding="utf-8"))
-        if not isinstance(articles, list):
-            articles = None
+    articles = _load_episode_articles(
+        episode_date=episode_date,
+        episodes_dir=episodes_dir,
+        articles_json_path=articles_json_path,
+    )
     append_episode_and_save_feed(
         docs_dir,
         episode_date=episode_date,
@@ -371,7 +457,7 @@ def main() -> None:
         "--articles-json",
         type=Path,
         metavar="PATH",
-        help="Path to articles JSON from collect (for rich description)",
+        help="Legacy fallback path to articles JSON (optional; rich description is loaded from episodes/news-YYYY-MM-DD.md by default)",
     )
     add_ep_parser.add_argument(
         "--docs-dir",
@@ -445,7 +531,10 @@ def main() -> None:
             else:
                 parsed = _parse_date_from_filename(file_path)
                 ep_date = parsed if parsed is not None else (date.today() - timedelta(days=1))
-            title = args.title or f"{ep_date.isoformat()} {file_path.stem.replace('_', ' ')}"
+            display_tail = _stem_without_date_prefix(file_path.stem).replace("_", " ").strip()
+            title = args.title or (
+                f"{ep_date.isoformat()} {display_tail}" if display_tail else ep_date.isoformat()
+            )
         else:
             if not args.date or not args.title:
                 logger.error("When no file is given, both --date and --title are required.")
@@ -456,6 +545,7 @@ def main() -> None:
             f"Resumo das principais notícias do dia {ep_date.isoformat()} (edição Portugal)."
         )
         docs_dir = (args.docs_dir or _default_docs_dir()).resolve()
+        episodes_dir = _default_episodes_dir().resolve()
         articles_path = getattr(args, "articles_json", None)
         duration_str = getattr(args, "duration", None)
         cmd_add_episode(
@@ -467,6 +557,7 @@ def main() -> None:
             length=getattr(args, "length", None),
             duration_str=duration_str,
             articles_json_path=Path(articles_path).resolve() if articles_path else None,
+            episodes_dir=episodes_dir,
             docs_dir=docs_dir,
         )
         return

@@ -5,9 +5,10 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+import shutil
+import subprocess
 from pathlib import Path
 
-from mutagen import File as MutagenFile
 from notebooklm import (
     AudioFormat,
     AudioLength,
@@ -138,22 +139,42 @@ def generate_episode(
 
 def get_audio_duration_seconds(path: Path) -> int | None:
     """
-    Return the duration of an audio file in seconds, or None if unreadable/unsupported.
+    Return the duration of an audio file in seconds using ffprobe.
 
-    Supports MP3 and M4A (and other formats supported by mutagen).
+    Requires ffprobe to be available in PATH.
     """
     if not path.exists():
         return None
+
+    if not shutil.which("ffprobe"):
+        logger.warning("ffprobe not found in PATH; cannot extract duration for %s", path)
+        return None
+
     try:
-        audio = MutagenFile(path)
-        if audio is None:
-            return None
-        length = audio.info.length
-        if length is None or length < 0:
-            return None
-        return int(round(length))
+        proc = subprocess.run(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "default=nokey=1:noprint_wrappers=1",
+                str(path),
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        value = (proc.stdout or "").strip()
+        if value:
+            seconds = int(round(float(value)))
+            if seconds > 0:
+                return seconds
     except Exception:
         return None
+
+    return None
 
 
 def get_client_auth_path() -> str | None:

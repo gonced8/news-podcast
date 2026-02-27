@@ -1,5 +1,479 @@
 [
   {
+    "title": "2026-02-26 Biomassa, Seguro e o crash da Nvidia",
+    "description": "Resumo das principais notícias do dia 2026-02-26 (edição Portugal).",
+    "pub_date": "2026-02-26T01:00:00+00:00",
+    "url": "https://archive.org/download/news-podcast-gonced8/2026-02-26_Biomassa%2C_Seguro_e_o_crash_da_Nvidia.m4a",
+    "length": 6724312,
+    "date": "2026-02-26",
+    "duration_seconds": 209,
+    "episode_type": "full",
+    "articles": [
+      {
+        "title": "A devastação das tempestades vista do ar - Público",
+        "url": "https://www.publico.pt/2026/02/26/azul/fotogaleria/devastacao-arvores-derrubadas-cheias-vista-ceu-415165",
+        "category": "Principal"
+      },
+      {
+        "title": "Seguro prepara posse com simbolismo - Expresso",
+        "url": "https://expresso.pt/presidencia-republica/2026-02-26-seguro-prepara-posse-com-simbolismo-b68b81e4",
+        "category": "Principal"
+      },
+      {
+        "title": "Novo MAI afirma que não vai tolerar comportamentos desviantes dos polícias - Diário de Notícias",
+        "url": "https://www.dn.pt/pol%C3%ADtica/mai-afirma-que-no-vai-tolerar-comportamentos-desviantes-dos-polcias",
+        "category": "Principal"
+      },
+      {
+        "title": "\"Recondicionar territórios\". Liga dos Bombeiros quer plano de emergência para prevenção de incêndios - RTP",
+        "url": "https://www.rtp.pt/noticias/pais/recondicionar-territorios-liga-dos-bombeiros-quer-plano-de-emergencia-para-prevencao-de-incendios_n1721676",
+        "category": "Principal"
+      },
+      {
+        "title": "Ucrânia e EUA discutem plano de recuperação pós-guerra ainda sem paz à vista - SAPO",
+        "url": "https://sapo.pt/artigo/ucrania-e-eua-discutem-plano-de-recuperacao-pos-guerra-ainda-sem-paz-a-vista-69a09f800b36bc0128df2a05",
+        "category": "Principal"
+      },
+      {
+        "title": "SIS \"acompanha\" presença de próximos de Putin em Portugal. MP congelou 25 milhões e abriu 26 inquéritos - Observador",
+        "url": "https://observador.pt/2026/02/26/sis-acompanha-presenca-de-proximos-de-putin-em-portugal-mp-congelou-25-milhoes-e-abriu-26-inqueritos/",
+        "category": "Portugal"
+      },
+      {
+        "title": "Ranking UEFA: Portugal pode garantir já hoje as três equipas na Champions 2027/28 - A Bola",
+        "url": "https://www.abola.pt/noticias/ranking-uefa-portugal-pode-garantir-ja-hoje-as-tres-equipas-na-champions-202728-2026022610523728593",
+        "category": "Portugal"
+      },
+      {
+        "title": "Sexto lugar de Portugal no ranking tem de esperar - SAPO",
+        "url": "https://sapo.pt/artigo/sexto-lugar-de-portugal-no-ranking-tem-de-esperar-69a0c1030b36bc0128e76e3c",
+        "category": "Portugal"
+      },
+      {
+        "title": "Estudo da UEFA: Portugal faturou como nunca, mas desequilíbrios são notórios - Maisfutebol",
+        "url": "https://maisfutebol.iol.pt/internacional/uefa/estudo-da-uefa-portugal-faturou-como-nunca-mas-desequilibrios-sao-notorios",
+        "category": "Portugal"
+      },
+      {
+        "title": "Vodafone Rally de Portugal com 23 especiais para 2026 - Rally de Portugal",
+        "url": "https://www.rallydeportugal.pt/content.aspx?menuid=2&eid=15695",
+        "category": "Portugal"
+      },
+      {
+        "title": "A arrogância dos EUA pode levar a uma catástrofe no Irão - CNN Portugal",
+        "url": "https://cnnportugal.iol.pt/guerra/medio-oriente/a-arrogancia-dos-eua-pode-levar-a-uma-catastrofe-no-irao/20260226/69a0a07cd34e28842c812042",
+        "category": "Mundo"
+      },
+      {
+        "title": "Audição de Hillary Clinton foi suspensa após divulgação de foto da sessão - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/mundo/2946142/audicao-de-hillary-clinton-foi-suspensa-apos-divulgacao-de-foto-da-sessao",
+        "category": "Mundo"
+      },
+      {
+        "title": "Duas cidades portuguesas no top 10 de melhores destinos da Europa em 2026 - SIC Notícias",
+        "url": "https://sicnoticias.pt/pais/2026-02-26-duas-cidades-portuguesas-no-top-10-de-melhores-destinos-da-europa-em-2026-516d52ea",
+        "category": "Mundo"
+      },
+      {
+        "title": "Documentos de Epstein serão reexaminados após acusações contra Trump - Expresso",
+        "url": "https://expresso.pt/eua/2026-02-26-justica-americana-reabre-analise-de-documentos-de-epstein-apos-denuncias-de-encobrimento-de-acusacoes-contra-trump-af2c811e",
+        "category": "Mundo"
+      },
+      {
+        "title": "O caça mais mortífero aterrou no Médio Oriente - Euronews.com",
+        "url": "https://pt.euronews.com/2026/02/26/o-caca-mais-mortifero-chega-ao-medio-oriente-o-que-sabemos-sobre-o-f-22-e-as-suas-capacida",
+        "category": "Mundo"
+      },
+      {
+        "title": "Nvidia arrasta fabricantes de \"chips\" e atira Wall Street para o vermelho - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/nvidia-arrasta-fabricantes-de-chips-e-atira-wall-street-para-o-vermelho",
+        "category": "Negócios"
+      },
+      {
+        "title": "Salvador Caetano traz carros elétricos chineses de luxo para Portugal e Espanha - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/automovel/detalhe/salvador-caetano-vai-vender-carros-eletricos-chineses-de-luxo-em-portugal-e-espanha",
+        "category": "Negócios"
+      },
+      {
+        "title": "Conseguiu outra vez: russa que embarcou sem bilhete para Paris apanhada em caso igual - desta vez foi de Newark para Milão - CNN Portugal",
+        "url": "https://cnnportugal.iol.pt/svetlana-dali/voar-sem-bilhete/conseguiu-outra-vez-russa-que-embarcou-sem-bilhete-para-paris-apanhada-em-caso-igual-desta-vez-foi-de-newark-para-milao/20260226/69a0afd40cf27f6588a63088",
+        "category": "Negócios"
+      },
+      {
+        "title": "Quanto recebo pelos certificados de aforro ao longo dos 15 anos – Março 2026 - Economia e Finanças",
+        "url": "https://economiafinancas.com/2026/quanto-recebo-pelos-certificados-de-aforro-ao-longo-dos-15-anos-marco-2026/",
+        "category": "Negócios"
+      },
+      {
+        "title": "TAP já exerceu opção de venda da antiga Groundforce - ECO",
+        "url": "https://eco.sapo.pt/2026/02/26/tap-ja-exerceu-opcao-de-venda-da-antiga-groundforce/",
+        "category": "Negócios"
+      },
+      {
+        "title": "Sezzle sobe 27% e luta com resistência nos $81,35 - Borja On Stocks",
+        "url": "https://borjaonstocks.com/us/sezzle-sobe-27-e-luta-com-resistencia-nos-8135/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Nas redes sociais, meninos não entram? Ai, entram, entram! - SAPO",
+        "url": "https://sapo.pt/artigo/nas-redes-sociais-meninos-nao-entram-ai-entram-entram-69a05d0d193466e8056fcdeb",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Samsung copiou a Apple para o seu novo botão de pesquisa? Até lhe chamou “Finder”… - Pplware",
+        "url": "https://pplware.sapo.pt/software/samsung-copiou-a-apple-para-o-seu-novo-botao-de-pesquisa-ate-lhe-chamou-finder/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Sonae investe numa ronda de 51 milhões da anglo-americana Encord - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/tecnologias/detalhe/sonae-investe-numa-ronda-de-51-milhoes-da-anglo-americana-encord",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Roménia mobiliza caças após detetar drone no espaço aéreo - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/mundo/detalhe/romenia-mobiliza-cacas-apos-detetar-drone-no-espaco-aereo",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Tabuaço: corpo de mulher encontrado em avançado estado de decomposição, PJ está a investigar - Expresso",
+        "url": "https://expresso.pt/justica/2026-02-26-tabuaco-corpo-de-mulher-encontrado-em-avancado-estado-de-decomposicao-pj-esta-a-investigar-ae8f157e",
+        "category": "Ciência"
+      },
+      {
+        "title": "Bocejos de fetos saudáveis no útero associados a menor peso ao nascer - Público",
+        "url": "https://www.publico.pt/2026/02/26/ciencia/noticia/bocejos-fetos-saudaveis-utero-associados-menor-peso-nascer-2166034",
+        "category": "Ciência"
+      },
+      {
+        "title": "Nova superterra descoberta em sistema planetário a 91 anos-luz da Terra - Jornal de Notícias",
+        "url": "https://www.jn.pt/mundo/artigo/nova-superterra-descoberta-em-sistema-planetario-a-91-anos-luz-da-terra/18056107",
+        "category": "Ciência"
+      },
+      {
+        "title": "6 planetas dançam ao pôr do Sol: o efémero desfile cósmico que iluminará o céu no final de Fevereiro - National Geographic Portugal",
+        "url": "https://www.nationalgeographic.pt/ciencia/6-planetas-dancam-por-sol-efemero-desfile-cosmico-que-iluminara-ceu-no-final-fevereiro_6905",
+        "category": "Ciência"
+      },
+      {
+        "title": "Sete mortos em ataque ucraniano a fábrica russa em Smolensk - Euronews.com",
+        "url": "https://pt.euronews.com/2026/02/26/sete-mortos-em-ataque-ucraniano-a-fabrica-de-produtos-quimicos-na-regiao-de-smolensk",
+        "category": "Ciência"
+      },
+      {
+        "title": "Micro-hábitos saudáveis: como transformar o bem-estar em apenas dois minutos - Público",
+        "url": "https://www.publico.pt/2026/02/26/impar/noticia/microhabitos-saudaveis-transformar-bemestar-apenas-dois-minutos-2165862",
+        "category": "Saúde"
+      },
+      {
+        "title": "Inquérito revela que 78% dos doentes crónicos temem impacto da zona - HealthNews",
+        "url": "https://healthnews.pt/2026/02/26/inquerito-revela-que-78-dos-doentes-cronicos-temem-impacto-da-zona/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Melhor Jovem Investigador em Química Medicinal e Biológica é da FCUP - Notícias U.Porto",
+        "url": "https://noticias.up.pt/2026/02/26/melhor-jovem-investigador-em-quimica-medicinal-e-biologica-e-da-fcup/",
+        "category": "Saúde"
+      },
+      {
+        "title": "\"Depois das cheias, atenção aos mosquitos\". Os conselhos das autoridades - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/pais/2946232/depois-das-cheias-atencao-aos-mosquitos-os-conselhos-das-autoridades",
+        "category": "Saúde"
+      },
+      {
+        "title": "Gastrenterologistas reforçam importância do rastreio para o cancro colorretal aos 45 anos - Mais Algarve",
+        "url": "https://maisalgarve.pt/2026/02/26/gastrenterologistas-reforcam-importancia-do-rastreio-para-o-cancro-colorretal-aos-45-anos/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Netflix desiste de comprar a Warner Bros, deixando a via livre para a Paramount - SAPO",
+        "url": "https://sapo.pt/artigo/netflix-desiste-de-comprar-a-warner-bros-deixando-a-via-livre-para-a-paramount-69a0dca6193466e8058e1732",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Polícia revela imagens do acidente de carro do ex-presidente da WWE Vince McMahon - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/cmtv/videos/detalhe/policia-revela-imagens-do-acidente-de-carro-do-ex-presidente-da-wwe-vince-mcmahon",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Sharam Diniz anuncia separação de C4 Pedro no fim da gravidez! Há poucos dias surgiram apaixonados [Foto] - SAPO",
+        "url": "https://sapo.pt/artigo/sharam-diniz-anuncia-separacao-de-c4-pedro-no-fim-da-gravidez-ha-poucos-dias-surgiram-apaixonados-foto-69a09ba6193466e8057f59e1",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Ruben Silvestre e Ana Soares choram morte: \"Demos com ela assim\" - SELFIE",
+        "url": "https://selfie.iol.pt/famosos/secret-story-casa-dos-segredos-8/ruben-silvestre-e-ana-soares-choram-morte-demos-com-ela-assim/20260226/69a0b42ad34edcee7c613fd2",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Nuno Janeiro recorda irmã que morreu aos 32 anos num acidente - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/fama/2945825/nuno-janeiro-recorda-irma-que-morreu-aos-32-anos-num-acidente",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Benfica-Sporting, 4-3: águias levantam voo rumo à Final-8 da Liga dos Campeões de hóquei em patins - Record",
+        "url": "https://www.record.pt/modalidades/hoquei-em-patins/detalhe/benfica-sporting-4-3-aguias-levantam-voo-rumo-a-final-8-da-liga-dos-campeoes-de-hoquei-em-patins",
+        "category": "Desporto"
+      },
+      {
+        "title": "«Parabéns, UEFA»: as reações à derrota que 'atira' o Benfica para fora da Champions - SAPO",
+        "url": "https://sapo.pt/artigo/parabens-uefa-as-reacoes-a-derrota-que-atira-o-benfica-para-fora-da-champions-699ff990f91c55619aa02aa5",
+        "category": "Desporto"
+      },
+      {
+        "title": "Clássico entre Benfica e FC Porto marcado para o dia 08 de março - RTP",
+        "url": "https://www.rtp.pt/noticias/benfica/classico-entre-benfica-e-fc-porto-marcado-para-o-dia-08-de-marco_d1721869",
+        "category": "Desporto"
+      },
+      {
+        "title": "Sorteio da Champions: Sporting entre o lado prateado e o lado azul - Maisfutebol",
+        "url": "https://maisfutebol.iol.pt/liga-campeoes/sorteio/sorteio-da-champions-sporting-entre-o-lado-prateado-e-o-lado-azul",
+        "category": "Desporto"
+      },
+      {
+        "title": "Um \"brinde\", uma fava: os cenários de FC Porto e Sp. Braga - Observador",
+        "url": "https://observador.pt/2026/02/26/ferencvaros-como-brinde-estugarda-como-fava-os-possiveis-adversarios-de-fc-porto-e-sp-braga-nos-oitavos-da-liga-europa/",
+        "category": "Desporto"
+      }
+    ]
+  },
+  {
+    "title": "2026-02-25 Trump, ficheiros Epstein e aspiradores pirateados",
+    "description": "Resumo das principais notícias do dia 2026-02-25 (edição Portugal).",
+    "pub_date": "2026-02-25T01:00:00+00:00",
+    "url": "https://archive.org/download/news-podcast-gonced8/2026-02-25_Trump%2C_ficheiros_Epstein_e_aspiradores_pirateados.m4a",
+    "length": 12391941,
+    "date": "2026-02-25",
+    "duration_seconds": 385,
+    "episode_type": "full",
+    "articles": [
+      {
+        "title": "Trump “faz o que quer” e esta noite quis relançar a presidência: “Ainda não viram nada” - Expresso",
+        "url": "https://expresso.pt/eua/2026-02-25-trump-faz-o-que-quer-e-esta-noite-quis-relancar-a-presidencia-ainda-nao-viram-nada-173fcb45",
+        "category": "Principal"
+      },
+      {
+        "title": "“Se não são informações comprometedoras, porque estão a ser suprimidas?”: ficheiros Epstein abalam Londres e colocam Washington sob pressão - Expresso",
+        "url": "https://expresso.pt/eua/2026-02-25-se-nao-sao-informacoes-comprometedoras-porque-estao-a-ser-suprimidas--ficheiros-epstein-abalam-londres-e-colocam-washington-sob-pressao-e18e75c4",
+        "category": "Principal"
+      },
+      {
+        "title": "Empresário português no centro da violência e do caos após captura de \"El Mencho\" no México - Flash.pt",
+        "url": "https://www.flash.pt/celebridades/nacional/detalhe/empresario-portugues-no-centro-da-violencia-e-do-caos-apos-captura-de-el-mencho-no-mexico",
+        "category": "Principal"
+      },
+      {
+        "title": "BTL de portas abertas: a feira de viagens é, “brutalmente, a maior de sempre” | Lisboa - Público",
+        "url": "https://www.publico.pt/2026/02/25/fugas/noticia/btl-portas-abertas-feira-viagens-brutalmente-maior-2165900",
+        "category": "Principal"
+      },
+      {
+        "title": "Ucrânia: “Parem de nos chamar resilientes. Nós precisamos de ajuda para ganhar” - Público",
+        "url": "https://www.publico.pt/2026/02/25/mundo/noticia/ucrania-parem-chamar-resilientes-precisamos-ajuda-ganhar-2165866",
+        "category": "Principal"
+      },
+      {
+        "title": "Louis Vuitton já assume a designação “made in Portugal” na marroquinaria em couro | Moda - Público",
+        "url": "https://www.publico.pt/2026/02/25/impar/noticia/louis-vuitton-ja-assume-designacao-made-in-portugal-marroquinaria-couro-2165953",
+        "category": "Portugal"
+      },
+      {
+        "title": "Poeiras do Saara estão a chegar a Portugal: o que são, como se formam e que riscos trazem - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/sociedade/detalhe/poeiras-do-saara-estao-a-chegar-a-portugal-o-que-sao-como-se-formam-e-que-riscos-trazem",
+        "category": "Portugal"
+      },
+      {
+        "title": "Poeiras do Sara devem permanecer em Portugal nos próximos dias | Poluição atmosférica - Público",
+        "url": "https://www.publico.pt/2026/02/25/azul/noticia/poeiras-sara-permanecer-portugal-proximos-dias-2166077",
+        "category": "Portugal"
+      },
+      {
+        "title": "Banco de Portugal vai apertar regras de conflito de interesses de ex-administradores - Expresso",
+        "url": "https://expresso.pt/economia/sistema-bancario/banco-de-portugal/2026-02-25-banco-de-portugal-vai-apertar-regras-de-conflito-de-interesses-de-ex-administradores-81596e58",
+        "category": "Portugal"
+      },
+      {
+        "title": "Santander Portugal anuncia novo administrador - ECO",
+        "url": "https://eco.sapo.pt/2026/02/25/santander-portugal-anuncia-novo-administrador/",
+        "category": "Portugal"
+      },
+      {
+        "title": "\"Grandes mentiras\". Irão rejeita acusações de Trump sobre programa nuclear - RTP",
+        "url": "https://www.rtp.pt/noticias/mundo/grandes-mentiras-irao-rejeita-acusacoes-de-trump-sobre-programa-nuclear_n1721425",
+        "category": "Mundo"
+      },
+      {
+        "title": "Estado da União: exageros e mentiras de Trump no discurso mais longo de sempre - Jornal de Notícias",
+        "url": "https://www.jn.pt/mundo/artigo/estado-da-uniao-exageros-e-mentiras-de-trump-no-discurso-mais-longo-de-sempre/18056017",
+        "category": "Mundo"
+      },
+      {
+        "title": "Emboscada a El Mencho e cartéis: o que se passa no México? - Observador",
+        "url": "https://observador.pt/especiais/a-emboscada-romantica-a-el-mencho-e-o-fim-dos-abracos-aos-carteis-9-respostas-para-entender-o-que-se-passa-no-mexico/",
+        "category": "Mundo"
+      },
+      {
+        "title": "Guarda Costeira cubana abate quatro pessoas numa lancha dos EUA - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/economia/mundo/americas/detalhe/guarda-costeira-cubana-abate-quatro-pessoas-numa-lancha-dos-eua",
+        "category": "Mundo"
+      },
+      {
+        "title": "Irmãos condenados a 76 anos de prisão por ordenarem morte de Marielle Franco - Jornal de Notícias",
+        "url": "https://www.jn.pt/mundo/artigo/supremo-brasileiro-condena-acusados-da-morte-de-marielle-franco/18055968",
+        "category": "Mundo"
+      },
+      {
+        "title": "IKEA abre nova loja em Coimbra e reforça investimento na região Centro - coimbra.pt",
+        "url": "https://www.coimbra.pt/2026/02/ikea-abre-nova-loja-em-coimbra-e-reforca-investimento-na-regiao-centro/",
+        "category": "Negócios"
+      },
+      {
+        "title": "BCP com lucros históricos de 1.018,6 milhões - RTP",
+        "url": "https://www.rtp.pt/noticias/economia/bcp-com-lucros-historicos-de-10186-milhoes_n1721570",
+        "category": "Negócios"
+      },
+      {
+        "title": "Mercadona sobe salários em 2,2% em Portugal e dá semana de férias extra - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/economia/2945239/mercadona-sobe-salarios-em-2-2-em-portugal-e-da-semana-de-ferias-extra",
+        "category": "Negócios"
+      },
+      {
+        "title": "Reestruturações fazem cair cerca de 330 dirigentes só no IEFP - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/economia/funcao-publica/detalhe/reestruturacoes-fazem-cair-cerca-de-330-dirigentes-so-no-iefp",
+        "category": "Negócios"
+      },
+      {
+        "title": "“O mercado não é elástico”: preço das casas vai abrandar, diz Patrícia Barão - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/detalhe/o-mercado-nao-e-elastico-preco-das-casas-vai-abrandar-diz-patricia-barao",
+        "category": "Negócios"
+      },
+      {
+        "title": "Tecnologia vai identificar quem está a ver televisão e transforma os smartphones em comandos automáticos - Tek Notícias",
+        "url": "https://tek.sapo.pt/noticias/computadores/artigos/tecnologia-vai-identificar-quem-esta-a-ver-televisao-e-transforma-os-smartphones-em-comandos-automaticos",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Ativação da Autenticação de Dois Fatores (2FA) no Portal da Segurança Social - Segurança Social Direta",
+        "url": "https://www.seg-social.pt/ptss/pssd/noticias/ativacao-dois-fatores%C2%A0",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Burlas com criptomoedas rendem mais de dois milhões a mulheres de Valongo e Avintes - Jornal de Notícias",
+        "url": "https://www.jn.pt/justica/artigo/burlas-com-criptomoedas-rendem-mais-de-dois-milhoes-a-mulheres-de-valongo-e-avintes/18055787",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Quem é Nick Land, o “filósofo do apocalipse favorito de Silicon Valley”? - Público",
+        "url": "https://www.publico.pt/2026/02/25/enter/noticia/nick-land-filosofo-apocalipse-favorito-silicon-valley-2165956",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Como um utilizador conseguiu controlar quase 7000 robôs aspiradores da DJI - Pplware",
+        "url": "https://pplware.sapo.pt/gadgets/como-um-utilizador-conseguiu-controlar-quase-7000-robos-aspiradores-da-dji/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Stephen Hawking prevê colapso da Terra até 2600 e defende colonização espacial - Meteored Portugal",
+        "url": "https://www.tempo.pt/noticias/ciencia/stephen-hawking-preve-colapso-da-terra-ate-2600-e-defende-colonizacao-espacial.html",
+        "category": "Ciência"
+      },
+      {
+        "title": "Picos anómalos na vibração da Terra são detetados e podem afetar a saúde humana - Meteored Portugal",
+        "url": "https://www.tempo.pt/noticias/ciencia/picos-anomalos-na-vibracao-da-terra-sao-detetados-e-podem-afetar-a-saude-humana.html",
+        "category": "Ciência"
+      },
+      {
+        "title": "Havia mil milhões de anos ausentes da História da Terra. Mistério finalmente resolvido - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/mil-milhoes-anos-ausentes-historia-terra-729232",
+        "category": "Ciência"
+      },
+      {
+        "title": "Desanimado? Este é o tipo de programa mais poderoso para impulsionar sua felicidade, segundo a ciência - Jornal Inside",
+        "url": "https://jornalinside.com/desanimado-este-e-o-tipo-de-programa-mais-poderoso-para-impulsionar-sua-felicidade-segundo-a-ciencia/",
+        "category": "Ciência"
+      },
+      {
+        "title": "Cientistas da Universidade de Kyoto descobrem uma relação surpreendente entre tempestades solares e terramotos - Meteored Portugal",
+        "url": "https://www.tempo.pt/noticias/ciencia/cientistas-da-universidade-de-kyoto-descobrem-uma-relacao-surpreendente-entre-tempestades-solares-e-terramotos.html",
+        "category": "Ciência"
+      },
+      {
+        "title": "Dia Mundial da Obesidade 2026: por um Portugal menos obeso - SAPO",
+        "url": "https://sapo.pt/artigo/dia-mundial-da-obesidade-2026-por-um-portugal-menos-obeso-699f458d193466e80529f72c",
+        "category": "Saúde"
+      },
+      {
+        "title": "Família e exercício físico favorecem saúde mental de presidiários - Notícias U.Porto",
+        "url": "https://noticias.up.pt/2026/02/25/familia-e-exercicio-fisico-favorecem-saude-mental-de-presidiarios/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Rastreios em março | Projeto \"Rastrear para Prevenir\" - cm-amadora.pt",
+        "url": "https://www.cm-amadora.pt/pt/10267-rastreios-em-marco-projeto-rastrear-para-prevenir.html",
+        "category": "Saúde"
+      },
+      {
+        "title": "O inverno e as lições da natureza: 9 formas de cuidar de corpo e mente - SIC",
+        "url": "https://sic.pt/sic-mulher/2026-02-25-o-inverno-e-as-licoes-da-natureza-9-formas-de-cuidar-de-corpo-e-mente-bc1d3e7e",
+        "category": "Saúde"
+      },
+      {
+        "title": "Depois das cheias, atenção aos mosquitos! A água acumulada pode ser um terreno… - SAPO",
+        "url": "https://sapo.pt/artigo/depois-das-cheias-atencao-aos-mosquitos-a-agua-acumulada-pode-ser-um-terreno-699ee47d777c071616d44b30",
+        "category": "Saúde"
+      },
+      {
+        "title": "Segredo revelado: Ricardo João \"entrega\" o próprio segredo de bandeja e acaba com uma sanção - TVI",
+        "url": "https://tvi.iol.pt/secretstory/ricardo-joao/25-02-2026/segredo-revelado-ricardo-joao-entrega-o-proprio-segredo-de-bandeja-e-acaba-com-uma-sancao",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Ivete Sangalo dá entrada nas urgências com ferimentos na cara - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/vidas/ultimas/detalhe/ivete-sangalo-da-entrada-nas-urgencias-com-ferimentos-na-cara",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "‘Ex’ de Nuno Homem de Sá chora ao recordar violência em tribunal - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/portugal/detalhe/ex-de-nuno-homem-de-sa-chora-ao-recordar-violencia-em-tribunal",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Tumor, cirurgia de urgência e menopausa precoce: a luta silenciosa de Sofia Alves - Flash.pt",
+        "url": "https://www.flash.pt/celebridades/nacional/detalhe/tumor-cirurgia-de-urgencia-e-menopausa-precoce-a-luta-silenciosa-de-sofia-alves",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Noélia explica desmaio após sair da \"1.ª Companhia\": \"Estava na sanita\" - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/fama/2945132/noelia-explica-desmaio-apos-sair-da-1-companhia-estava-na-sanita",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "UEFA rejeita recurso do Benfica. Prestianni não vai a jogo frente ao Real Madrid - RTP",
+        "url": "https://www.rtp.pt/noticias/mundo/uefa-rejeita-recurso-do-benfica-prestianni-nao-vai-a-jogo-frente-ao-real-madrid_d1721525",
+        "category": "Desporto"
+      },
+      {
+        "title": "Bancadas como catalisador para novo sucesso - Site Oficial do Sport Lisboa e Benfica",
+        "url": "https://www.slbenfica.pt/pt-pt/agora/noticias/2026/02/25/hoquei-em-patins-benfica-sporting-antevisao-jogo-7-jornada-grupo-b-wse-champions-league",
+        "category": "Desporto"
+      },
+      {
+        "title": "Sporting com Bodo/Glimt ou Real Madrid: o emparelhamento para os 'oitavos' da Champions - SAPO",
+        "url": "https://sapo.pt/artigo/sporting-com-bodo-glimt-ou-real-madrid-o-emparelhamento-para-os-oitavos-da-champions-699f7116664d67855222e889",
+        "category": "Desporto"
+      },
+      {
+        "title": "O valor que o Benfica arrecadou na edição 2025/26 da Liga dos Campeões - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/desporto/2945534/o-valor-que-o-benfica-arrecadou-na-edicao-202526-da-liga-dos-campeoes",
+        "category": "Desporto"
+      },
+      {
+        "title": "Oficial: Eis as etapas do Rali de Portugal que tem \"superdomingo\" no Minho - O Minho",
+        "url": "https://ominho.pt/oficial-eis-as-etapas-do-rali-de-portugal-que-acelera-em-fafe-vieira-do-minho-e-cabeceiras-de-basto/",
+        "category": "Desporto"
+      }
+    ]
+  },
+  {
     "title": "2026-02-24 Desfiladeiro português e a aposta da Meta",
     "description": "Resumo das principais notícias do dia 2026-02-24 (edição Portugal).",
     "pub_date": "2026-02-25T01:00:00",
