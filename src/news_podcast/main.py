@@ -70,11 +70,12 @@ def _get_target_date() -> date:
 def collect_news_for_date(
     target_date: date,
     episodes_dir: Path,
-) -> tuple[Path | None, Path | None]:
+) -> tuple[Path | None, list[dict] | None]:
     """
     Fetch news for target_date, decode Google News URLs, build the markdown document,
-    and write episodes/news-{date}.md and episodes/news-{date}-articles.json.
-    Returns (markdown_path, articles_json_path), or (None, None) if no articles.
+    and write episodes/news-{date}.md.
+    Returns (markdown_path, articles_for_feed) or (None, None) if no articles.
+    Article list has {"title", "url", "category"} per item (for the feed).
     """
     articles = fetch_articles_for_date(target_date)
     if not articles:
@@ -102,19 +103,9 @@ def collect_news_for_date(
     episodes_dir = Path(episodes_dir)
     episodes_dir.mkdir(parents=True, exist_ok=True)
     md_path = episodes_dir / f"news-{target_date.isoformat()}.md"
-    articles_path = episodes_dir / f"news-{target_date.isoformat()}-articles.json"
     md_path.write_text(doc, encoding="utf-8")
-    articles_path.write_text(
-        json.dumps(articles_for_feed, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
-    logger.info(
-        "Wrote %s (%d chars) and %s (%d articles)",
-        md_path,
-        len(doc),
-        articles_path,
-        len(articles_for_feed),
-    )
-    return (md_path, articles_path)
+    logger.info("Wrote %s (%d chars, %d articles)", md_path, len(doc), len(articles_for_feed))
+    return (md_path, articles_for_feed)
 
 
 def run(*, target_date_override: date | None = None) -> None:
@@ -125,31 +116,30 @@ def run(*, target_date_override: date | None = None) -> None:
     out_dir = Path(__file__).resolve().parent.parent.parent
     episodes_dir = out_dir / "episodes"
 
-    md_path, articles_path = collect_news_for_date(target_date, episodes_dir)
-    if md_path is None or articles_path is None:
+    md_path, articles_for_feed = collect_news_for_date(target_date, episodes_dir)
+    if md_path is None or articles_for_feed is None:
         logger.error("No articles found for %s. Exiting.", target_date)
         sys.exit(1)
 
     doc = md_path.read_text(encoding="utf-8")
-    articles_for_feed = json.loads(articles_path.read_text(encoding="utf-8"))
 
-    mp3_path = episodes_dir / f"{target_date.isoformat()}.mp3"
+    audio_path = episodes_dir / f"{target_date.isoformat()}.m4a"
     logger.info("Starting audio generation (NotebookLM)")
     generate_episode(
         doc,
-        mp3_path,
+        audio_path,
         title=f"Notícias de {target_date.isoformat()}",
     )
-    size_mb = mp3_path.stat().st_size / (1024 * 1024) if mp3_path.exists() else 0
-    logger.info("Audio saved to %s (%.2f MB)", mp3_path, size_mb)
+    size_mb = audio_path.stat().st_size / (1024 * 1024) if audio_path.exists() else 0
+    logger.info("Audio saved to %s (%.2f MB)", audio_path, size_mb)
 
-    object_key = f"episodes/{target_date.isoformat()}.mp3"
+    object_key = f"episodes/{target_date.isoformat()}.m4a"
     logger.info("Uploading episode to Archive.org (item: %s)", object_key)
-    url = upload_episode(mp3_path, object_key)
+    url = upload_episode(audio_path, object_key)
     logger.info("Episode uploaded: %s", url)
 
-    length = mp3_path.stat().st_size if mp3_path.exists() else None
-    duration_seconds = get_audio_duration_seconds(mp3_path) if mp3_path.exists() else None
+    length = audio_path.stat().st_size if audio_path.exists() else None
+    duration_seconds = get_audio_duration_seconds(audio_path) if audio_path.exists() else None
     docs_dir = out_dir / "docs"
     append_episode_and_save_feed(
         docs_dir,
