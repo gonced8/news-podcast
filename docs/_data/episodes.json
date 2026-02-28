@@ -1,5 +1,242 @@
 [
   {
+    "title": "Notícias de 2026-02-27",
+    "description": "Resumo das principais notícias do dia 2026-02-27 (edição Portugal).",
+    "pub_date": "2026-02-28T01:00:00+00:00",
+    "url": "https://archive.org/download/news-podcast-goncaloraposo/2026-02-27.m4a",
+    "length": 10637314,
+    "date": "2026-02-27",
+    "duration_seconds": 330,
+    "episode_type": "full",
+    "articles": [
+      {
+        "title": "“O Minho é o sítio do planeta onde há uma maior diversidade concentrada\" - O Minho",
+        "url": "https://ominho.pt/o-minho-e-o-sitio-do-planeta-onde-ha-uma-maior-diversidade-concentrada/",
+        "category": "Principal"
+      },
+      {
+        "title": "Circulação na A1 já foi reposta na totalidade após confirmação das condições de segurança - RTP",
+        "url": "https://www.rtp.pt/noticias/pais/circulacao-na-a1-ja-foi-reposta-na-totalidade-apos-confirmacao-das-condicoes-de-seguranca_n1722080",
+        "category": "Principal"
+      },
+      {
+        "title": "Acordo comercial suspenso. Saiba o que pode mudar na relação comercial com os EUA - Jornal de Notícias",
+        "url": "https://www.jn.pt/economia/artigo/acordo-comercial-suspenso-saiba-o-que-pode-mudar-na-relacao-comercial-com-os-eua/18056440",
+        "category": "Principal"
+      },
+      {
+        "title": "Mais de uma dezena de aviões-tanque dos EUA chega ao mesmo tempo ao principal aeroporto israelense - AEROIN",
+        "url": "https://aeroin.net/mais-de-uma-dezena-de-avioes-tanque-dos-eua-chega-ao-mesmo-tempo-ao-principal-aeroporto-israelense/",
+        "category": "Principal"
+      },
+      {
+        "title": "Preço dos combustíveis na próxima semana (2 a 8 de março) - Contas Poupança",
+        "url": "https://contaspoupanca.pt/carro/combustiveis/2026-02-27-preco-dos-combustiveis-na-proxima-semana--2-a-8-de-marco--17d74e42",
+        "category": "Principal"
+      },
+      {
+        "title": "Autoridades investigam 14 grupos radicais de extrema-direita ativos em Portugal - SIC Notícias",
+        "url": "https://sicnoticias.pt/pais/2026-02-27-video-autoridades-investigam-14-grupos-de-extrema-direita-radical-ativos-em-portugal-a462d2be",
+        "category": "Portugal"
+      },
+      {
+        "title": "A utilização da base das Lajes é um incómodo político em Portugal | Podcast P24 - Público",
+        "url": "https://www.publico.pt/2026/02/27/politica/noticia/utilizacao-base-lages-incomodo-politico-portugal-2166190",
+        "category": "Portugal"
+      },
+      {
+        "title": "S&P mantém rating de Portugal mas melhora perspectiva - Público",
+        "url": "https://www.publico.pt/2026/02/27/economia/noticia/sp-mantem-rating-portugal-melhora-perspectiva-2166360",
+        "category": "Portugal"
+      },
+      {
+        "title": "Força Aérea Portuguesa - Força Aérea Portuguesa",
+        "url": "https://www.emfa.pt/noticia-5546-Voo%20entre%20Mo%C3%A7ambique%20e%20Portugal%20faz%20hist%C3%B3ria",
+        "category": "Portugal"
+      },
+      {
+        "title": "Portugal vence Roménia e lidera Grupo B na corrida ao Mundial de basquetebol - Diário de Notícias",
+        "url": "https://www.dn.pt/desporto/portugal-vence-romnia-e-lidera-grupo-b-na-corrida-ao-mundial-de-basquetebol",
+        "category": "Portugal"
+      },
+      {
+        "title": "Trump \"não está entusiasmado\" com negociações EUA-Irão e pondera ação militar - Euronews.com",
+        "url": "https://pt.euronews.com/2026/02/27/trump-nao-esta-entusiasmado-com-negociacoes-eua-irao-e-pondera-acao-militar",
+        "category": "Mundo"
+      },
+      {
+        "title": "\"Pior está para vir\" na guerra entre o Paquistão e talibãs - Observador",
+        "url": "https://observador.pt/especiais/de-amigos-a-inimigos-a-guerra-aberta-entre-o-paquistao-e-os-taliba-o-pior-ainda-esta-para-vir/",
+        "category": "Mundo"
+      },
+      {
+        "title": "Dois mortos e dezenas de feridos em descarrilamento de elétrico em Milão - Diário de Notícias",
+        "url": "https://www.dn.pt/internacional/um-morto-e-mais-de-30-feridos-em-descarrilamento-de-eltrico-em-milo",
+        "category": "Mundo"
+      },
+      {
+        "title": "Exercícios espirituais, o Papa: experiência profunda, senti-me convidado a refletir - Vatican News",
+        "url": "https://www.vaticannews.va/pt/papa/news/2026-02/exercicios-espirituais-papa-experiencia-profunda.html",
+        "category": "Mundo"
+      },
+      {
+        "title": "Obrigação de trabalhar para beneficiários de prestações sociais já está em vigor nestes países da UE - Euronews.com",
+        "url": "https://pt.euronews.com/2026/02/27/obrigacao-de-trabalhar-para-beneficiarios-de-prestacoes-sociais-ja-esta-em-vigor-nestes-pa",
+        "category": "Mundo"
+      },
+      {
+        "title": "Um 2.º prémio do Euromilhões veio para Portugal - dnoticias.pt",
+        "url": "https://www.dnoticias.pt/2026/2/27/482969-um-2o-premio-do-euromilhoes-veio-para-portugal/",
+        "category": "Negócios"
+      },
+      {
+        "title": "Carros com defeitos de fabrico não reparados chumbam na inspeção a partir de março - Jornal de Notícias",
+        "url": "https://www.jn.pt/economia/artigo/carros-com-defeitos-de-fabrico-nao-reparados-chumbam-na-inspecao-a-partir-de-marco/18056783",
+        "category": "Negócios"
+      },
+      {
+        "title": "Carros elétricos mais acessíveis em 2026 - Deco Proteste",
+        "url": "https://www.deco.proteste.pt/auto/carros-eletricos/noticias/carros-eletricos-acessiveis-2026-kia-ev2-vw-id-polo-id-1-cupra-raval-leapmotor-b05-prometem-precos-mais-baixos",
+        "category": "Negócios"
+      },
+      {
+        "title": "Juros dos Certificados de Aforro descem em março mas continuam a bater (quase) todos os depósitos - jornaleconomico.sapo.pt",
+        "url": "https://jornaleconomico.sapo.pt/noticias/juros-dos-certificados-de-aforro-descem-em-marco-mas-continuam-a-bater-quase-todos-os-depositos/",
+        "category": "Negócios"
+      },
+      {
+        "title": "EM DIRETO: a leitura de Rui Borges sobre o jogo com o Estoril - A Bola",
+        "url": "https://www.abola.pt/noticias/em-direto-a-leitura-de-rui-borges-sobre-o-jogo-com-o-estoril-2026022719180720696",
+        "category": "Negócios"
+      },
+      {
+        "title": "Grande empresa norte-americana vai despedir 40% dos funcionários. O motivo: Inteligência Artificial - CNN Portugal",
+        "url": "https://cnnportugal.iol.pt/block/jack-dorsey/grande-empresa-norte-americana-vai-despedir-40-dos-funcionarios-o-motivo-inteligencia-artificial/20260227/69a0df1bd34e28842c8123e6",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Investigação confirma: drone neutralizado perto do porta-aviões francês Charles de Gaulle é russo - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/mundo/detalhe/investigacao-confirma-drone-neutralizado-perto-do-porta-avioes-frances-charles-de-gaulle-e-russo",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Anthropic não cede ao Pentágono e prepara-se para uma batalha judicial - Público",
+        "url": "https://www.publico.pt/2026/02/27/enter/noticia/anthropic-recusase-ceder-pentagono-preparase-batalha-judicial-2166259",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Há novidades da Microsoft que tem mesmo de testar no Windows 11 - Pplware",
+        "url": "https://pplware.sapo.pt/microsoft/windows/ha-novidades-da-microsoft-que-tem-mesmo-de-testar-no-windows-11/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Medidas do iPhone dobrável divulgadas, após a Apple submeter pedido para iniciar a produção - Pplware",
+        "url": "https://pplware.sapo.pt/smartphones-tablets/ios/medidas-do-iphone-dobravel-divulgadas-apos-a-apple-submeter-pedido-para-iniciar-a-producao/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Olhe para o céu esta noite. Há um fenómeno raro que só voltará a ver em 2040 - Jornal de Notícias",
+        "url": "https://www.jn.pt/nacional/artigo/olhe-para-o-ceu-esta-noite-ha-um-fenomeno-raro-que-so-voltara-a-ver-em-2040/18056742",
+        "category": "Ciência"
+      },
+      {
+        "title": "Os homens de Neandertal eram os Romeus do mundo pré-histórico? - National Geographic Portugal",
+        "url": "https://www.nationalgeographic.pt/historia/homens-neandertal-eram-romeus-mundo-pre-historico_6911",
+        "category": "Ciência"
+      },
+      {
+        "title": "Penafiel cria florestas nativas com método Miyawaki para recuperação ecológica e envolvimento comunitário - SAPO",
+        "url": "https://sapo.pt/artigo/penafiel-cria-florestas-nativas-com-metodo-miyawaki-para-recuperacao-ecologica-e-envolvimento-comunitario-69a20e300b36bc012839d955",
+        "category": "Ciência"
+      },
+      {
+        "title": "Novo estudo diz que a consciência humana não está nos neurónios — é uma onda - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/consciencia-onda-729715",
+        "category": "Ciência"
+      },
+      {
+        "title": "Miranda Sarmento teve um AIT – o que é esse acidente isquémico - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/miranda-sarmento-ait-729592",
+        "category": "Ciência"
+      },
+      {
+        "title": "Dia Mundial da Obesidade: O impacto do excesso de peso na saúde da coluna - Jornal de Cá – Cartaxo",
+        "url": "https://jornaldeca.pt/dia-mundial-da-obesidade-o-impacto-do-excesso-de-peso-na-saude-da-coluna/",
+        "category": "Saúde"
+      },
+      {
+        "title": "OMS prepara vacina da gripe 2026-2027 e anuncia preocupação com gripe aviária - SIC Notícias",
+        "url": "https://sicnoticias.pt/saude-e-bem-estar/doencas/2026-02-27-oms-prepara-vacina-da-gripe-2026-2027-e-anuncia-preocupacao-com-gripe-aviaria-23f7a995",
+        "category": "Saúde"
+      },
+      {
+        "title": "Mosquitos Anopheles alimentam-se de sangue humano há quase 2 milhões de anos - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/mundo/2946258/mosquitos-anopheles-alimentam-se-de-sangue-humano-ha-quase-2-milhoes-de-anos",
+        "category": "Saúde"
+      },
+      {
+        "title": "DGS alerta para este perigo que pode surgir após as cheias - Rádio Vale do Minho",
+        "url": "https://www.radiovaledominho.com/dgs-alerta-para-este-perigo-que-pode-surgir-apos-as-cheias/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Dormir 5 minutos a mais pode impactar sua longevidade - R7",
+        "url": "https://noticias.r7.com/fala-ciencia/dormir-5-minutos-a-mais-pode-impactar-sua-longevidade-27022026/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Lourenço Ódin revela o montante que Pedro necessita para a cirurgia de mudança de sexo - TVI",
+        "url": "https://tvi.iol.pt/secretstory/pedro/secrt-story-10/lourenco-odin-revela-o-montante-que-pedro-necessita-para-a-cirurgia-de-mudanca-de-sexo",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "O que é um Cisne Negro — e quais são os que ameaçam hoje o nosso Mundo - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/o-que-e-um-cisne-negro-e-quais-sao-os-que-ameacam-hoje-o-nosso-mundo-729587",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Sobre o comentário de Joana Amaral Dias no caso Sócrates: “Não faz ideia do que se passa numa sala de julgamentos”, diz Inês Rogeiro - Expresso",
+        "url": "https://expresso.pt/podcasts/irritacoes/2026-02-27-sobre-o-comentario-de-joana-amaral-dias-no-caso-socrates-nao-faz-ideia-do-que-se-passa-numa-sala-de-julgamentos-diz-ines-rogeiro-7bb5fc32",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Cláudio Ramos: Finalmente! Descoberto destino paradisíaco das férias do apresentador da TVI - SAPO",
+        "url": "https://sapo.pt/artigo/claudio-ramos-finalmente-descoberto-destino-paradisiaco-das-ferias-do-apresentador-da-tvi-69a22866983f234be8343718",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "\"Ser conhecida é luz e também sombra. Há aplausos mas tantos julgamentos\" - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/fama/2946891/ser-conhecida-e-luz-e-tambem-sombra-ha-aplausos-mas-tantos-julgamentos",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Diogo Brito bombardeia Roménia - A Bola",
+        "url": "https://www.abola.pt/noticias/diogo-brito-bombardeia-romenia-2026022720592447616",
+        "category": "Desporto"
+      },
+      {
+        "title": "Sporting bate Estoril com bis de Luis Suárez e não deixa o FC Porto fugir - SAPO",
+        "url": "https://sapo.pt/artigo/sporting-bate-estoril-com-bis-de-luis-suarez-e-nao-deixa-o-fc-porto-fugir-69a220d2664d678552cf74eb",
+        "category": "Desporto"
+      },
+      {
+        "title": "Sydney Sweeney viu o Sporting-Estoril em Alvalade, ganhou camisola com o seu nome e até jogou no relvado - Record",
+        "url": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/sporting/detalhe/sydney-sweeney-viu-o-sporting-estoril-em-alvalade-fez-as-delicias-dos-adeptos-e-ate-jogou-no-relvado",
+        "category": "Desporto"
+      },
+      {
+        "title": "Penálti aos 90+1 minutos abre caminho à vitória do F. C. Porto sobre o Arouca - Jornal de Notícias",
+        "url": "https://www.jn.pt/desporto/artigo/penalti-aos-901-minutos-abre-caminho-a-vitoria-do-f-c-porto-sobre-o-arouca/18056857",
+        "category": "Desporto"
+      },
+      {
+        "title": "Liga Europa: FC Porto e Sp. Braga já sabem quando jogam nos «oitavos» - Maisfutebol",
+        "url": "https://maisfutebol.iol.pt/liga-europa/oitavos-de-final/liga-europa-fc-porto-e-sp-braga-ja-sabem-quando-jogam-nos-oitavos",
+        "category": "Desporto"
+      }
+    ]
+  },
+  {
     "title": "2026-02-26 Biomassa, Seguro e o crash da Nvidia",
     "description": "Resumo das principais notícias do dia 2026-02-26 (edição Portugal).",
     "pub_date": "2026-02-26T01:00:00+00:00",

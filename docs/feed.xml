@@ -1,21 +1,98 @@
-<?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Notícias do Dia</title>
     <description>Resumo diário das principais notícias (edição Portugal), em formato podcast com dois apresentadores.</description>
     <link>https://news-podcast.goncaloraposo.com</link>
     <language>pt-pt</language>
     <itunes:image href="https://news-podcast.goncaloraposo.com/artwork.png" />
-    <itunes:author>Gonçalo Raposo</itunes:author>
-    <managingEditor>gonced8@gmail.com</managingEditor>
-    <itunes:owner>
-      <itunes:name>Gonçalo Raposo</itunes:name>
-      <itunes:email>gonced8@gmail.com</itunes:email>
-    </itunes:owner>
+    <itunes:author>Notícias do Dia</itunes:author>
     <itunes:category text="News" />
     <itunes:explicit>false</itunes:explicit>
     <atom:link href="https://news-podcast.goncaloraposo.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 27 Feb 2026 18:03:43 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 28 Feb 2026 21:04:18 GMT</lastBuildDate>
+    <item>
+      <title>Notícias de 2026-02-27</title>
+      <description>&lt;p&gt;Resumo das principais notícias do dia 2026-02-27 (edição Portugal).&lt;/p&gt;
+&lt;h3&gt;Principal&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://ominho.pt/o-minho-e-o-sitio-do-planeta-onde-ha-uma-maior-diversidade-concentrada/"&gt;“O Minho é o sítio do planeta onde há uma maior diversidade concentrada&amp;quot; - O Minho&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.rtp.pt/noticias/pais/circulacao-na-a1-ja-foi-reposta-na-totalidade-apos-confirmacao-das-condicoes-de-seguranca_n1722080"&gt;Circulação na A1 já foi reposta na totalidade após confirmação das condições de segurança - RTP&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.jn.pt/economia/artigo/acordo-comercial-suspenso-saiba-o-que-pode-mudar-na-relacao-comercial-com-os-eua/18056440"&gt;Acordo comercial suspenso. Saiba o que pode mudar na relação comercial com os EUA - Jornal de Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://aeroin.net/mais-de-uma-dezena-de-avioes-tanque-dos-eua-chega-ao-mesmo-tempo-ao-principal-aeroporto-israelense/"&gt;Mais de uma dezena de aviões-tanque dos EUA chega ao mesmo tempo ao principal aeroporto israelense - AEROIN&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://contaspoupanca.pt/carro/combustiveis/2026-02-27-preco-dos-combustiveis-na-proxima-semana--2-a-8-de-marco--17d74e42"&gt;Preço dos combustíveis na próxima semana (2 a 8 de março) - Contas Poupança&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Portugal&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://sicnoticias.pt/pais/2026-02-27-video-autoridades-investigam-14-grupos-de-extrema-direita-radical-ativos-em-portugal-a462d2be"&gt;Autoridades investigam 14 grupos radicais de extrema-direita ativos em Portugal - SIC Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.publico.pt/2026/02/27/politica/noticia/utilizacao-base-lages-incomodo-politico-portugal-2166190"&gt;A utilização da base das Lajes é um incómodo político em Portugal | Podcast P24 - Público&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.publico.pt/2026/02/27/economia/noticia/sp-mantem-rating-portugal-melhora-perspectiva-2166360"&gt;S&amp;amp;P mantém rating de Portugal mas melhora perspectiva - Público&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.emfa.pt/noticia-5546-Voo%20entre%20Mo%C3%A7ambique%20e%20Portugal%20faz%20hist%C3%B3ria"&gt;Força Aérea Portuguesa - Força Aérea Portuguesa&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.dn.pt/desporto/portugal-vence-romnia-e-lidera-grupo-b-na-corrida-ao-mundial-de-basquetebol"&gt;Portugal vence Roménia e lidera Grupo B na corrida ao Mundial de basquetebol - Diário de Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Mundo&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://pt.euronews.com/2026/02/27/trump-nao-esta-entusiasmado-com-negociacoes-eua-irao-e-pondera-acao-militar"&gt;Trump &amp;quot;não está entusiasmado&amp;quot; com negociações EUA-Irão e pondera ação militar - Euronews.com&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://observador.pt/especiais/de-amigos-a-inimigos-a-guerra-aberta-entre-o-paquistao-e-os-taliba-o-pior-ainda-esta-para-vir/"&gt;&amp;quot;Pior está para vir&amp;quot; na guerra entre o Paquistão e talibãs - Observador&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.dn.pt/internacional/um-morto-e-mais-de-30-feridos-em-descarrilamento-de-eltrico-em-milo"&gt;Dois mortos e dezenas de feridos em descarrilamento de elétrico em Milão - Diário de Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.vaticannews.va/pt/papa/news/2026-02/exercicios-espirituais-papa-experiencia-profunda.html"&gt;Exercícios espirituais, o Papa: experiência profunda, senti-me convidado a refletir - Vatican News&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pt.euronews.com/2026/02/27/obrigacao-de-trabalhar-para-beneficiarios-de-prestacoes-sociais-ja-esta-em-vigor-nestes-pa"&gt;Obrigação de trabalhar para beneficiários de prestações sociais já está em vigor nestes países da UE - Euronews.com&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Negócios&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.dnoticias.pt/2026/2/27/482969-um-2o-premio-do-euromilhoes-veio-para-portugal/"&gt;Um 2.º prémio do Euromilhões veio para Portugal - dnoticias.pt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.jn.pt/economia/artigo/carros-com-defeitos-de-fabrico-nao-reparados-chumbam-na-inspecao-a-partir-de-marco/18056783"&gt;Carros com defeitos de fabrico não reparados chumbam na inspeção a partir de março - Jornal de Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.deco.proteste.pt/auto/carros-eletricos/noticias/carros-eletricos-acessiveis-2026-kia-ev2-vw-id-polo-id-1-cupra-raval-leapmotor-b05-prometem-precos-mais-baixos"&gt;Carros elétricos mais acessíveis em 2026 - Deco Proteste&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://jornaleconomico.sapo.pt/noticias/juros-dos-certificados-de-aforro-descem-em-marco-mas-continuam-a-bater-quase-todos-os-depositos/"&gt;Juros dos Certificados de Aforro descem em março mas continuam a bater (quase) todos os depósitos - jornaleconomico.sapo.pt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.abola.pt/noticias/em-direto-a-leitura-de-rui-borges-sobre-o-jogo-com-o-estoril-2026022719180720696"&gt;EM DIRETO: a leitura de Rui Borges sobre o jogo com o Estoril - A Bola&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Tecnologia&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://cnnportugal.iol.pt/block/jack-dorsey/grande-empresa-norte-americana-vai-despedir-40-dos-funcionarios-o-motivo-inteligencia-artificial/20260227/69a0df1bd34e28842c8123e6"&gt;Grande empresa norte-americana vai despedir 40% dos funcionários. O motivo: Inteligência Artificial - CNN Portugal&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.cmjornal.pt/mundo/detalhe/investigacao-confirma-drone-neutralizado-perto-do-porta-avioes-frances-charles-de-gaulle-e-russo"&gt;Investigação confirma: drone neutralizado perto do porta-aviões francês Charles de Gaulle é russo - cmjornal.pt&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.publico.pt/2026/02/27/enter/noticia/anthropic-recusase-ceder-pentagono-preparase-batalha-judicial-2166259"&gt;Anthropic não cede ao Pentágono e prepara-se para uma batalha judicial - Público&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pplware.sapo.pt/microsoft/windows/ha-novidades-da-microsoft-que-tem-mesmo-de-testar-no-windows-11/"&gt;Há novidades da Microsoft que tem mesmo de testar no Windows 11 - Pplware&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pplware.sapo.pt/smartphones-tablets/ios/medidas-do-iphone-dobravel-divulgadas-apos-a-apple-submeter-pedido-para-iniciar-a-producao/"&gt;Medidas do iPhone dobrável divulgadas, após a Apple submeter pedido para iniciar a produção - Pplware&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Ciência&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.jn.pt/nacional/artigo/olhe-para-o-ceu-esta-noite-ha-um-fenomeno-raro-que-so-voltara-a-ver-em-2040/18056742"&gt;Olhe para o céu esta noite. Há um fenómeno raro que só voltará a ver em 2040 - Jornal de Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.nationalgeographic.pt/historia/homens-neandertal-eram-romeus-mundo-pre-historico_6911"&gt;Os homens de Neandertal eram os Romeus do mundo pré-histórico? - National Geographic Portugal&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sapo.pt/artigo/penafiel-cria-florestas-nativas-com-metodo-miyawaki-para-recuperacao-ecologica-e-envolvimento-comunitario-69a20e300b36bc012839d955"&gt;Penafiel cria florestas nativas com método Miyawaki para recuperação ecológica e envolvimento comunitário - SAPO&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://zap.aeiou.pt/consciencia-onda-729715"&gt;Novo estudo diz que a consciência humana não está nos neurónios — é uma onda - ZAP Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://zap.aeiou.pt/miranda-sarmento-ait-729592"&gt;Miranda Sarmento teve um AIT – o que é esse acidente isquémico - ZAP Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Saúde&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://jornaldeca.pt/dia-mundial-da-obesidade-o-impacto-do-excesso-de-peso-na-saude-da-coluna/"&gt;Dia Mundial da Obesidade: O impacto do excesso de peso na saúde da coluna - Jornal de Cá – Cartaxo&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sicnoticias.pt/saude-e-bem-estar/doencas/2026-02-27-oms-prepara-vacina-da-gripe-2026-2027-e-anuncia-preocupacao-com-gripe-aviaria-23f7a995"&gt;OMS prepara vacina da gripe 2026-2027 e anuncia preocupação com gripe aviária - SIC Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.noticiasaominuto.com/mundo/2946258/mosquitos-anopheles-alimentam-se-de-sangue-humano-ha-quase-2-milhoes-de-anos"&gt;Mosquitos Anopheles alimentam-se de sangue humano há quase 2 milhões de anos - Notícias ao Minuto&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.radiovaledominho.com/dgs-alerta-para-este-perigo-que-pode-surgir-apos-as-cheias/"&gt;DGS alerta para este perigo que pode surgir após as cheias - Rádio Vale do Minho&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://noticias.r7.com/fala-ciencia/dormir-5-minutos-a-mais-pode-impactar-sua-longevidade-27022026/"&gt;Dormir 5 minutos a mais pode impactar sua longevidade - R7&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Entretenimento&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://tvi.iol.pt/secretstory/pedro/secrt-story-10/lourenco-odin-revela-o-montante-que-pedro-necessita-para-a-cirurgia-de-mudanca-de-sexo"&gt;Lourenço Ódin revela o montante que Pedro necessita para a cirurgia de mudança de sexo - TVI&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://zap.aeiou.pt/o-que-e-um-cisne-negro-e-quais-sao-os-que-ameacam-hoje-o-nosso-mundo-729587"&gt;O que é um Cisne Negro — e quais são os que ameaçam hoje o nosso Mundo - ZAP Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://expresso.pt/podcasts/irritacoes/2026-02-27-sobre-o-comentario-de-joana-amaral-dias-no-caso-socrates-nao-faz-ideia-do-que-se-passa-numa-sala-de-julgamentos-diz-ines-rogeiro-7bb5fc32"&gt;Sobre o comentário de Joana Amaral Dias no caso Sócrates: “Não faz ideia do que se passa numa sala de julgamentos”, diz Inês Rogeiro - Expresso&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sapo.pt/artigo/claudio-ramos-finalmente-descoberto-destino-paradisiaco-das-ferias-do-apresentador-da-tvi-69a22866983f234be8343718"&gt;Cláudio Ramos: Finalmente! Descoberto destino paradisíaco das férias do apresentador da TVI - SAPO&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.noticiasaominuto.com/fama/2946891/ser-conhecida-e-luz-e-tambem-sombra-ha-aplausos-mas-tantos-julgamentos"&gt;&amp;quot;Ser conhecida é luz e também sombra. Há aplausos mas tantos julgamentos&amp;quot; - Notícias ao Minuto&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Desporto&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.abola.pt/noticias/diogo-brito-bombardeia-romenia-2026022720592447616"&gt;Diogo Brito bombardeia Roménia - A Bola&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sapo.pt/artigo/sporting-bate-estoril-com-bis-de-luis-suarez-e-nao-deixa-o-fc-porto-fugir-69a220d2664d678552cf74eb"&gt;Sporting bate Estoril com bis de Luis Suárez e não deixa o FC Porto fugir - SAPO&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.record.pt/futebol/futebol-nacional/liga-betclic/sporting/detalhe/sydney-sweeney-viu-o-sporting-estoril-em-alvalade-fez-as-delicias-dos-adeptos-e-ate-jogou-no-relvado"&gt;Sydney Sweeney viu o Sporting-Estoril em Alvalade, ganhou camisola com o seu nome e até jogou no relvado - Record&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.jn.pt/desporto/artigo/penalti-aos-901-minutos-abre-caminho-a-vitoria-do-f-c-porto-sobre-o-arouca/18056857"&gt;Penálti aos 90+1 minutos abre caminho à vitória do F. C. Porto sobre o Arouca - Jornal de Notícias&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://maisfutebol.iol.pt/liga-europa/oitavos-de-final/liga-europa-fc-porto-e-sp-braga-ja-sabem-quando-jogam-nos-oitavos"&gt;Liga Europa: FC Porto e Sp. Braga já sabem quando jogam nos «oitavos» - Maisfutebol&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</description>
+      <pubDate>Sat, 28 Feb 2026 01:00:00 GMT</pubDate>
+      <enclosure url="https://archive.org/download/news-podcast-goncaloraposo/2026-02-27.m4a" type="audio/mp4" length="10637314" />
+      <guid isPermaLink="true">https://archive.org/download/news-podcast-goncaloraposo/2026-02-27.m4a</guid>
+      <itunes:duration>5:30</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
     <item>
       <title>2026-02-26 Biomassa, Seguro e o crash da Nvidia</title>
       <description>&lt;p&gt;Resumo das principais notícias do dia 2026-02-26 (edição Portugal).&lt;/p&gt;
