@@ -110,10 +110,10 @@ You can run the pipeline in one go with `news-podcast run`, or run each step sep
 | Command | Description |
 | --- | --- |
 | `news-podcast run` | Full pipeline (collect → audio → upload → add-episode). Default when no subcommand is given. |
-| `news-podcast collect` | Fetch news for a date, decode Google News links, write `episodes/news-{date}.md` and `episodes/news-{date}-articles.json`. |
+| `news-podcast collect` | Fetch news for a date, decode Google News links, write `episodes/news-{date}.md`. |
 | `news-podcast audio` | Generate audio from a markdown file using NotebookLM. Use `--date YYYY-MM-DD` or `--input PATH` and optional `--output PATH`. |
 | `news-podcast upload` | Upload a local audio file to Archive.org and **add or update** the episode in the feed. If an episode for that date already exists without a URL (e.g. from `add-episode`), it is updated with the URL. |
-| `news-podcast add-episode` | **Only add** an episode to the list (no upload). Pass a **file** to derive title/date (and duration from file), or use `--date` and `--title`. Optional `--url`; if omitted, adds a placeholder—run `upload` later to set the URL. Optional: `--articles-json`, `--description`, `--length`, `--duration` (seconds or MM:SS for URL-only adds), `--docs-dir`. |
+| `news-podcast add-episode` | **Only add** an episode to the list (no upload). Pass a **file** (e.g. `episodes/news-{date}.md`) to derive title/date and load articles from the markdown, or use `--date` and `--title`. Optional `--url`; if omitted, adds a placeholder—run `upload` later to set the URL. Optional: `--articles-json` (fallback if articles can’t be parsed from the markdown), `--description`, `--length`, `--duration`, `--docs-dir`. |
 
 ### Examples (step-by-step)
 
@@ -131,12 +131,12 @@ news-podcast upload episodes/2026-02-26.mp3 --date 2026-02-26
 
 # 4. Or add the episode first (no URL), then upload later to set the URL
 news-podcast add-episode episodes/2026-02-26.mp3 --date 2026-02-26 \
-  --articles-json episodes/news-2026-02-26-articles.json
+  --articles-json path/to/articles.json
 # Then upload the same file; the existing episode for that date will get the URL
 news-podcast upload episodes/2026-02-26.mp3 --date 2026-02-26
 # Or add with URL if you already uploaded:
 news-podcast add-episode --url "https://archive.org/download/..." --date 2026-02-26 \
-  --title "Notícias de 2026-02-26" --articles-json episodes/news-2026-02-26-articles.json
+  --title "Notícias de 2026-02-26"
 ```
 
 ### Upload a local file and add it to the feed
@@ -155,13 +155,13 @@ news-podcast upload path/to/episode.m4a --date 2026-02-24
 ```bash
 # Add with title/date from file, no URL (placeholder)
 news-podcast add-episode path/to/episode.m4a --date 2026-02-24 \
-  --articles-json episodes/news-2026-02-24-articles.json
+  --articles-json path/to/articles.json
 # Later: upload the file; the placeholder for that date will get the URL
 news-podcast upload path/to/episode.m4a --date 2026-02-24
 
 # Add with URL (already uploaded); optional --duration for itunes:duration (e.g. 300 or 5:00)
 news-podcast add-episode --url "https://archive.org/download/..." --date 2026-02-24 \
-  --title "2026-02-24 Your title" --articles-json episodes/news-2026-02-24-articles.json --duration 5:30
+  --title "2026-02-24 Your title" --duration 5:30
 ```
 
 - **upload:** Uploads to Archive.org and adds a new episode or updates an existing episode (same date, no URL) with the enclosure URL.

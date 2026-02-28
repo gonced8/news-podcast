@@ -2,8 +2,8 @@ name: Daily podcast
 
 on:
   schedule:
-    # 1am UTC (1am Lisbon in winter; 2am Lisbon in summer)
-    - cron: "0 1 * * *"
+    # 00:30 UTC to avoid "start of hour" queue delays
+    - cron: "30 0 * * *"
   workflow_dispatch:
 
 jobs:

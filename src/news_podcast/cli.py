@@ -172,14 +172,14 @@ def _load_episode_articles(
 
 
 def cmd_collect(episode_date: date, episodes_dir: Path) -> None:
-    """Fetch news, decode links, write markdown and articles JSON."""
+    """Fetch news, decode links, write markdown (episodes/news-{date}.md)."""
     from news_podcast.main import collect_news_for_date
 
-    md_path, articles_path = collect_news_for_date(episode_date, episodes_dir)
-    if md_path is None or articles_path is None:
+    md_path, _articles = collect_news_for_date(episode_date, episodes_dir)
+    if md_path is None or _articles is None:
         logger.error("No articles found for %s.", episode_date)
         sys.exit(1)
-    logger.info("Wrote %s and %s", md_path, articles_path)
+    logger.info("Wrote %s", md_path)
 
 
 # --- audio -----------------------------------------------------------------
@@ -351,7 +351,7 @@ def main() -> None:
         "--episodes-dir",
         type=Path,
         default=None,
-        help="Output directory for news-{date}.md and news-{date}-articles.json (default: repo episodes/)",
+        help="Output directory for news-{date}.md (default: repo episodes/)",
     )
 
     # audio

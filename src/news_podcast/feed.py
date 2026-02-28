@@ -284,9 +284,10 @@ def append_episode_and_save_feed(
     episodes_path = docs_dir / "_data" / "episodes.json"
     episodes = load_episodes_json(episodes_path)
     logger.info("Loaded %d existing episodes from %s", len(episodes), episodes_path)
-    pub_date = datetime(
-        episode_date.year, episode_date.month, episode_date.day, 1, 0, 0, tzinfo=timezone.utc
-    )
+    # pub_date = when the episode is published (today in UTC), not the news date (episode_date)
+    now_utc = datetime.now(timezone.utc)
+    today_utc = date(now_utc.year, now_utc.month, now_utc.day)
+    pub_date = datetime(today_utc.year, today_utc.month, today_utc.day, 1, 0, 0, tzinfo=timezone.utc)
     new_ep = {
         "title": title,
         "description": description,
