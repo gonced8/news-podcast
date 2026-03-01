@@ -87,11 +87,18 @@ def _default_file_token(episode_date: date, file_path: Path) -> str:
 
 
 def _default_episodes_dir() -> Path:
-    return _REPO_ROOT / "episodes"
+    """Default episodes dir: ./episodes relative to cwd (run from repo root)."""
+    return Path.cwd() / "episodes"
 
 
 def _default_docs_dir() -> Path:
-    return _REPO_ROOT / "docs"
+    """Default docs dir: ./docs relative to cwd (run from repo root)."""
+    return Path.cwd() / "docs"
+
+
+def _default_audios_dir() -> Path:
+    """Default audios dir: ./audios relative to cwd (run from repo root)."""
+    return Path.cwd() / "audios"
 
 
 def _get_target_date(date_str: str | None) -> date:
@@ -351,7 +358,7 @@ def main() -> None:
         "--episodes-dir",
         type=Path,
         default=None,
-        help="Output directory for news-{date}.md (default: repo episodes/)",
+        help="Output directory for news-{date}.md (default: ./episodes in cwd)",
     )
 
     # audio
@@ -381,7 +388,7 @@ def main() -> None:
         "--episodes-dir",
         type=Path,
         default=None,
-        help="Episodes directory (default: repo episodes/)",
+        help="Episodes directory (default: ./episodes in cwd)",
     )
 
     # upload (upload to Archive.org and add/update episode in feed)
@@ -410,7 +417,7 @@ def main() -> None:
         "--docs-dir",
         type=Path,
         default=None,
-        help="Directory containing feed.xml and _data/episodes.json (default: repo docs/)",
+        help="Directory containing feed.xml and _data/episodes.json (default: ./docs in cwd)",
     )
 
     # add-episode (only add to list; no upload; optional url)
@@ -469,7 +476,7 @@ def main() -> None:
         "--docs-dir",
         type=Path,
         default=None,
-        help="Directory containing feed.xml and _data/episodes.json (default: repo docs/)",
+        help="Directory containing feed.xml and _data/episodes.json (default: ./docs in cwd)",
     )
 
     # backfill-durations
@@ -481,13 +488,13 @@ def main() -> None:
         "--audios-dir",
         type=Path,
         default=None,
-        help="Directory containing local audio files (default: repo audios/)",
+        help="Directory containing local audio files (default: ./audios in cwd)",
     )
     backfill_parser.add_argument(
         "--docs-dir",
         type=Path,
         default=None,
-        help="Directory containing _data/episodes.json and feed.xml (default: repo docs/)",
+        help="Directory containing _data/episodes.json and feed.xml (default: ./docs in cwd)",
     )
 
     args = parser.parse_args()
@@ -570,7 +577,7 @@ def main() -> None:
         return
 
     if args.command == "backfill-durations":
-        audios_dir = (getattr(args, "audios_dir", None) or _REPO_ROOT / "audios").resolve()
+        audios_dir = (getattr(args, "audios_dir", None) or _default_audios_dir()).resolve()
         docs_dir = (getattr(args, "docs_dir", None) or _default_docs_dir()).resolve()
         cmd_backfill_durations(audios_dir, docs_dir)
         return

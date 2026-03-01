@@ -15,9 +15,19 @@
     <itunes:category text="News" />
     <itunes:explicit>false</itunes:explicit>
     <atom:link href="https://news-podcast.goncaloraposo.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 28 Feb 2026 21:04:18 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 01 Mar 2026 00:50:03 GMT</lastBuildDate>
     <item>
-      <title>Notícias de 2026-02-27</title>
+      <title>2026-02-27 Aviões em Israel A1 e Sydney Sweeney</title>
+      <description>Resumo das principais notícias do dia 2026-02-27 (edição Portugal).</description>
+      <pubDate>Sun, 01 Mar 2026 01:00:00 GMT</pubDate>
+      <enclosure url="https://archive.org/download/news-podcast-gonced8/2026-02-27_Aviões_em_Israel_A1_e_Sydney_Sweeney.m4a" type="audio/mp4" length="10637314" />
+      <guid isPermaLink="true">https://archive.org/download/news-podcast-gonced8/2026-02-27_Aviões_em_Israel_A1_e_Sydney_Sweeney.m4a</guid>
+      <itunes:duration>5:30</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Aviões em Israel A1 e Sydney Sweeney</title>
       <description>&lt;p&gt;Resumo das principais notícias do dia 2026-02-27 (edição Portugal).&lt;/p&gt;
 &lt;h3&gt;Principal&lt;/h3&gt;
 &lt;ul&gt;
@@ -92,8 +102,8 @@
 &lt;li&gt;&lt;a href="https://maisfutebol.iol.pt/liga-europa/oitavos-de-final/liga-europa-fc-porto-e-sp-braga-ja-sabem-quando-jogam-nos-oitavos"&gt;Liga Europa: FC Porto e Sp. Braga já sabem quando jogam nos «oitavos» - Maisfutebol&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;</description>
       <pubDate>Sat, 28 Feb 2026 01:00:00 GMT</pubDate>
-      <enclosure url="https://archive.org/download/news-podcast-goncaloraposo/2026-02-27.m4a" type="audio/mp4" length="10637314" />
-      <guid isPermaLink="true">https://archive.org/download/news-podcast-goncaloraposo/2026-02-27.m4a</guid>
+      <enclosure url="https://archive.org/download/news-podcast-gonced8/2026-02-27_Avi%C3%B5es_em_Israel_A1_e_Sydney_Sweeney.m4a" type="audio/mp4" length="10637314" />
+      <guid isPermaLink="true">https://archive.org/download/news-podcast-gonced8/2026-02-27_Avi%C3%B5es_em_Israel_A1_e_Sydney_Sweeney.m4a</guid>
       <itunes:duration>5:30</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>

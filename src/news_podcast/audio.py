@@ -80,9 +80,12 @@ async def generate_episode_async(
     instructions: (
         str | None
     ) = "Dois apresentadores a discutir as notícias do dia em tom conversacional.",
-) -> Path:
+) -> tuple[Path, str]:
     """
-    Create a notebook, add the news document as a text source, generate audio, and download MP3.
+    Create a notebook, add the news document as a text source, generate audio, and download.
+
+    Returns (output_path, episode_title). The title is taken from the NotebookLM audio artifact
+    (as shown in the UI); if missing, falls back to the notebook title we passed.
 
     Uses NOTEBOOKLM_AUTH_JSON if set (CI); otherwise uses default storage (e.g. from notebooklm login).
     Episode length can be overridden with EPISODE_DURATION (e.g. "short" for ~5 min, "long" for ~20 min).
@@ -93,6 +96,7 @@ async def generate_episode_async(
         audio_length = get_audio_length_from_env()
     logger.info("Episode duration: %s (set EPISODE_DURATION to override)", audio_length.name)
 
+    artifact_title = title  # fallback if we cannot read from API
     client = await NotebookLMClient.from_storage()
     async with client:
         logger.info("Creating NotebookLM notebook: %s", title)
@@ -123,18 +127,23 @@ async def generate_episode_async(
             status.task_id,
             timeout=1800.0,
         )
-        logger.info("Downloading MP3 to %s", path)
+        logger.info("Downloading audio to %s", path)
         await client.artifacts.download_audio(nb.id, str(path))
+        # Use the title NotebookLM assigned to the audio artifact (shown in UI)
+        audio_artifacts = await client.artifacts.list_audio(nb.id)
+        artifact_title = (
+            audio_artifacts[0].title.strip() if audio_artifacts and audio_artifacts[0].title else title
+        )
     logger.info("Audio generation finished successfully")
-    return path
+    return (path, artifact_title)
 
 
 def generate_episode(
     news_document: str,
     output_path: str | Path,
     **kwargs: object,
-) -> Path:
-    """Synchronous wrapper for generate_episode_async."""
+) -> tuple[Path, str]:
+    """Synchronous wrapper for generate_episode_async. Returns (path, episode_title)."""
     return asyncio.run(generate_episode_async(news_document, output_path, **kwargs))
 
 
