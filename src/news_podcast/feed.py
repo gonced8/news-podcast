@@ -294,7 +294,9 @@ def append_episode_and_save_feed(
     # pub_date = when the episode is published (today in UTC), not the news date (episode_date)
     now_utc = datetime.now(timezone.utc)
     today_utc = date(now_utc.year, now_utc.month, now_utc.day)
-    pub_date = datetime(today_utc.year, today_utc.month, today_utc.day, 1, 0, 0, tzinfo=timezone.utc)
+    pub_date = datetime(
+        today_utc.year, today_utc.month, today_utc.day, 1, 0, 0, tzinfo=timezone.utc
+    )
     new_ep = {
         "title": title,
         "description": description,

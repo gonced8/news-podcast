@@ -62,6 +62,8 @@ def _log_configuration(target_date: date) -> None:
             else "storage (~/.notebooklm)"
         ),
     )
+
+
 def _get_target_date() -> date:
     """Previous day in Lisbon."""
     return get_previous_day_lisbon()
