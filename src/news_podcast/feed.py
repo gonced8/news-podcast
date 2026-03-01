@@ -148,9 +148,15 @@ def build_feed_xml(episodes: list[dict]) -> str:
     ET.SubElement(channel, "link").text = FEED_LINK
     ET.SubElement(channel, "language").text = FEED_LANGUAGE
     img = ET.SubElement(channel, "itunes:image", attrib={"href": FEED_IMAGE})
-    # itunes:author is required by Spotify Podcast Delivery Spec (5.8); managingEditor/owner not in spec
+    # itunes:author required by spec 5.8; email required by podcast validators (managingEditor + itunes:owner)
     feed_author = os.environ.get("FEED_AUTHOR", "").strip() or FEED_TITLE
+    feed_email = os.environ.get("FEED_EMAIL", "").strip()
     ET.SubElement(channel, "itunes:author").text = feed_author
+    if feed_email:
+        ET.SubElement(channel, "managingEditor").text = feed_email
+        owner = ET.SubElement(channel, "itunes:owner")
+        ET.SubElement(owner, "itunes:name").text = feed_author
+        ET.SubElement(owner, "itunes:email").text = feed_email
     # Channel-level itunes:category (required by Spotify/Apple)
     feed_category = os.environ.get("FEED_CATEGORY", "News").strip() or "News"
     cat_elem = ET.SubElement(channel, "itunes:category", attrib={"text": feed_category})
