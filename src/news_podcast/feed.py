@@ -133,24 +133,24 @@ def build_feed_xml(episodes: list[dict]) -> str:
     Each episode dict may have: title, description, pub_date, url, length, duration_seconds,
     explicit (optional), episode_type (optional). guid is derived from url when not present.
     """
-    root = ET.Element("rss", attrib={"version": "2.0"})
-    root.set("xmlns:itunes", "http://www.itunes.com/dtds/podcast-1.0.dtd")
-    root.set("xmlns:atom", "http://www.w3.org/2005/Atom")
+    # Attribute order for consistent feed formatting (atom, itunes, version)
+    root = ET.Element(
+        "rss",
+        attrib={
+            "xmlns:atom": "http://www.w3.org/2005/Atom",
+            "xmlns:itunes": "http://www.itunes.com/dtds/podcast-1.0.dtd",
+            "version": "2.0",
+        },
+    )
     channel = ET.SubElement(root, "channel")
     ET.SubElement(channel, "title").text = FEED_TITLE
     ET.SubElement(channel, "description").text = FEED_DESCRIPTION
     ET.SubElement(channel, "link").text = FEED_LINK
     ET.SubElement(channel, "language").text = FEED_LANGUAGE
     img = ET.SubElement(channel, "itunes:image", attrib={"href": FEED_IMAGE})
-    # Author and email required by Spotify/Apple for verification and display
-    feed_email = os.environ.get("FEED_EMAIL", "").strip()
+    # itunes:author is required by Spotify Podcast Delivery Spec (5.8); managingEditor/owner not in spec
     feed_author = os.environ.get("FEED_AUTHOR", "").strip() or FEED_TITLE
     ET.SubElement(channel, "itunes:author").text = feed_author
-    if feed_email:
-        ET.SubElement(channel, "managingEditor").text = feed_email
-        owner = ET.SubElement(channel, "itunes:owner")
-        ET.SubElement(owner, "itunes:name").text = feed_author
-        ET.SubElement(owner, "itunes:email").text = feed_email
     # Channel-level itunes:category (required by Spotify/Apple)
     feed_category = os.environ.get("FEED_CATEGORY", "News").strip() or "News"
     cat_elem = ET.SubElement(channel, "itunes:category", attrib={"text": feed_category})
@@ -210,7 +210,8 @@ def build_feed_xml(episodes: list[dict]) -> str:
         default_namespace="",
         method="xml",
     )
-    return '<?xml version="1.0" encoding="UTF-8"?>\n' + xml_str
+    # Match previous feed style: single quotes, lowercase utf-8 (ElementTree outputs "UTF-8" and double quotes)
+    return "<?xml version='1.0' encoding='utf-8'?>\n" + xml_str
 
 
 def load_episodes_json(path: Path) -> list[dict]:

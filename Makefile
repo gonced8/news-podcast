@@ -1,8 +1,9 @@
 # news-podcast Makefile
 # Use: make install-dev then make format, make lint, make run, etc.
+# In CI (no .venv), PYTHON falls back to python3 so make format-json works.
 
-PYTHON := .venv/bin/python
-PIP := .venv/bin/pip
+PYTHON := $(or $(wildcard .venv/bin/python),python3)
+PIP := $(or $(wildcard .venv/bin/pip),pip)
 
 .PHONY: install install-dev format format-py format-md format-json format-xml lint run preview clean help
 
