@@ -110,6 +110,23 @@ def collect_news_for_date(
     return (md_path, articles_for_feed)
 
 
+def _episode_title_from_articles(target_date: date, articles_for_feed: list[dict]) -> str:
+    """Build episode title: YYYY-MM-DD Topic (topic from first article title, truncated)."""
+    if not articles_for_feed:
+        return f"Notícias de {target_date.isoformat()}"
+    first_title = (articles_for_feed[0].get("title") or "").strip()
+    # Strip trailing " - Source" / " | Source"
+    for sep in (" - ", " | "):
+        if sep in first_title:
+            first_title = first_title.split(sep)[0].strip()
+    max_len = 50
+    if len(first_title) > max_len:
+        first_title = first_title[: max_len - 1].rsplit(" ", 1)[0].rstrip(".,;:")
+    if not first_title:
+        return f"Notícias de {target_date.isoformat()}"
+    return f"{target_date.isoformat()} {first_title}"
+
+
 def run(*, target_date_override: date | None = None) -> None:
     """Run the full pipeline (collect → audio → upload → add-episode)."""
     logger.info("Starting pipeline (news → NotebookLM → Archive.org → RSS)")
@@ -125,12 +142,13 @@ def run(*, target_date_override: date | None = None) -> None:
 
     doc = md_path.read_text(encoding="utf-8")
 
+    notebook_title = _episode_title_from_articles(target_date, articles_for_feed)
     audio_path = episodes_dir / f"{target_date.isoformat()}.m4a"
     logger.info("Starting audio generation (NotebookLM)")
-    generate_episode(
+    audio_path, episode_title = generate_episode(
         doc,
         audio_path,
-        title=f"Notícias de {target_date.isoformat()}",
+        title=notebook_title,
     )
     size_mb = audio_path.stat().st_size / (1024 * 1024) if audio_path.exists() else 0
     logger.info("Audio saved to %s (%.2f MB)", audio_path, size_mb)
@@ -146,7 +164,7 @@ def run(*, target_date_override: date | None = None) -> None:
     append_episode_and_save_feed(
         docs_dir,
         episode_date=target_date,
-        title=f"Notícias de {target_date.isoformat()}",
+        title=episode_title,
         description=f"Resumo das principais notícias do dia {target_date.isoformat()} (edição Portugal).",
         url=url,
         length=length,

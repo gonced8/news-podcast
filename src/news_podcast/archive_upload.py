@@ -16,7 +16,7 @@ from internetarchive import upload as ia_upload
 logger = logging.getLogger(__name__)
 
 # Default item identifier for the podcast (one item = one show, many episode files)
-DEFAULT_ITEM_ID = "news-podcast-goncaloraposo"
+DEFAULT_ITEM_ID = "news-podcast-gonced8"
 BASE_URL = "https://archive.org/download"
 
 
