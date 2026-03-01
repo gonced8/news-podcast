@@ -229,6 +229,7 @@ def cmd_upload(
     episode_date: date,
     object_key_override: str | None,
     docs_dir: Path,
+    episodes_dir: Path,
 ) -> None:
     """Upload a local audio file to Archive.org and add or update the episode in the feed."""
     from news_podcast.archive_upload import upload_episode
@@ -261,6 +262,11 @@ def cmd_upload(
         description = (
             f"Resumo das principais notícias do dia {episode_date.isoformat()} (edição Portugal)."
         )
+        articles = _load_episode_articles(
+            episode_date=episode_date,
+            episodes_dir=episodes_dir,
+            articles_json_path=None,
+        )
         append_episode_and_save_feed(
             docs_dir,
             episode_date=episode_date,
@@ -269,6 +275,7 @@ def cmd_upload(
             url=url,
             length=length,
             duration_seconds=duration_seconds,
+            articles=articles,
         )
         logger.info("Episode added to feed: %s", url)
 
@@ -533,7 +540,8 @@ def main() -> None:
             episode_date = parsed if parsed is not None else (date.today() - timedelta(days=1))
         object_key = getattr(args, "object_key", None)
         docs_dir = (getattr(args, "docs_dir", None) or _default_docs_dir()).resolve()
-        cmd_upload(file_path, episode_date, object_key, docs_dir)
+        episodes_dir = (getattr(args, "episodes_dir", None) or _default_episodes_dir()).resolve()
+        cmd_upload(file_path, episode_date, object_key, docs_dir, episodes_dir)
         return
 
     if args.command == "add-episode":

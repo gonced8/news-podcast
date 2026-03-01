@@ -132,7 +132,9 @@ async def generate_episode_async(
         # Use the title NotebookLM assigned to the audio artifact (shown in UI)
         audio_artifacts = await client.artifacts.list_audio(nb.id)
         artifact_title = (
-            audio_artifacts[0].title.strip() if audio_artifacts and audio_artifacts[0].title else title
+            audio_artifacts[0].title.strip()
+            if audio_artifacts and audio_artifacts[0].title
+            else title
         )
     logger.info("Audio generation finished successfully")
     return (path, artifact_title)
