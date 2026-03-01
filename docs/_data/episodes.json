@@ -1,5 +1,222 @@
 [
   {
+    "title": "2026-02-28 Mísseis no Dubai e a Guerra da IA",
+    "description": "Resumo das principais notícias do dia 2026-02-28 (edição Portugal).",
+    "pub_date": "2026-03-01T01:00:00+00:00",
+    "url": "https://archive.org/download/news-podcast-gonced8/2026-02-28_Mísseis_no_Dubai_e_a_Guerra_da_IA.m4a",
+    "length": 8585134,
+    "date": "2026-02-28",
+    "duration_seconds": 267,
+    "episode_type": "full",
+    "articles": [
+      {
+        "title": "“Portugal pode acabar por ficar do lado dos agressores do direito internacional”: Base das Lajes e o ataque dos EUA ao Irão - Expresso",
+        "url": "<https://expresso.pt/medio-oriente/2026-02-28-portugal-pode-acabar-por-ficar-do-lado-dos-agressores-do-direito-internacional-base-das-lajes-e-o-ataque-dos-eua-ao-irao-25deb759>",
+        "category": "Principal"
+      },
+      {
+        "title": "Discurso de Trump sobre Irão pode \"ser usado para a Gronelândia\" - Jornal de Notícias",
+        "url": "<https://www.jn.pt/mundo/artigo/discurso-de-trump-sobre-irao-pode-ser-usado-para-a-gronelandia/18057124>",
+        "category": "Principal"
+      },
+      {
+        "title": "Contra-ataque iraniano atinge zona de hotéis de luxo no Dubai - Jornal de Notícias",
+        "url": "<https://www.jn.pt/jn-direto/artigo/contra-ataque-iraniano-atinge-zona-de-hoteis-de-luxo-no-dubai/18057141>",
+        "category": "Principal"
+      },
+      {
+        "title": "Metade das candidaturas de famílias de Leiria a apoio de dez mil euros foi devolvida - Jornal de Notícias",
+        "url": "<https://www.jn.pt/pais/artigo/metade-das-candidaturas-de-familias-de-leiria-a-apoio-de-dez-mil-euros-foi-devolvida/18056876>",
+        "category": "Principal"
+      },
+      {
+        "title": "Ex-deputado acusado lidera PSD de Braga - Observador",
+        "url": "<https://observador.pt/2026/03/01/ex-deputado-acusado-na-operacao-tutti-frutti-vence-eleicoes-para-liderar-psd-de-braga-contra-eurodeputado-paulo-cunha/>",
+        "category": "Principal"
+      },
+      {
+        "title": "Ataque Irão. Portugal foi “sonso” ou “pragmático” nas Lajes? - Observador",
+        "url": "<https://observador.pt/programas/e-o-vencedor-e/ataque-irao-portugal-foi-sonso-ou-pragmatico-nas-lajes/>",
+        "category": "Portugal"
+      },
+      {
+        "title": "Comunicado - XXV Governo Constitucional",
+        "url": "<https://www.portugal.gov.pt/pt/gc25/comunicacao/noticia?i=comunicado-28022026>",
+        "category": "Portugal"
+      },
+      {
+        "title": "Portugal está a acompanhar desenvolvimento da situação \"ao minuto\" - SAPO",
+        "url": "<https://sapo.pt/artigo/portugal-esta-a-acompanhar-desenvolvimento-da-situacao-ao-minuto-69a2b58c664d678552ecf1b1>",
+        "category": "Portugal"
+      },
+      {
+        "title": "Iranianos em Portugal agradecem aos EUA - RTP",
+        "url": "<https://www.rtp.pt/noticias/mundo/iranianos-em-portugal-agradecem-aos-eua_v1722405>",
+        "category": "Portugal"
+      },
+      {
+        "title": "Maior eclipse solar em mais de 100 anos vai transformar o dia em noite em Portugal este verão - SIC Notícias",
+        "url": "<https://sicnoticias.pt/ciencia/2026-02-28-video-maior-eclipse-solar-em-mais-de-100-anos-vai-transformar-o-dia-em-noite-em-portugal-este-verao-6f269a44>",
+        "category": "Portugal"
+      },
+      {
+        "title": "Ataques do Irão atingem aeroportos do Dubai e Abu Dhabi. Há um morto e onze feridos - Observador",
+        "url": "<https://observador.pt/2026/03/01/ataques-do-irao-atingem-aeroportos-do-dubai-e-abu-dhabi-ha-um-morto-e-onze-feridos/>",
+        "category": "Mundo"
+      },
+      {
+        "title": "Trump vetou a Anthropic por ser “ woke ”, Pentágono chegou a acordo com a OpenAI - Público",
+        "url": "<https://www.publico.pt/2026/02/28/enter/noticia/trump-vetou-anthropic-woke-pentagono-chegou-acordo-openai-2166388>",
+        "category": "Negócios"
+      },
+      {
+        "title": "Chumbo automático na inspecção automóvel para quem ignorar alertas de segurança das marcas - Público",
+        "url": "<https://www.publico.pt/2026/02/28/enter/noticia/chumbo-automatico-inspeccao-ignorar-alertas-seguranca-marcas-2166191>",
+        "category": "Negócios"
+      },
+      {
+        "title": "Digi está finalmente perto de resolver de vez o principal problema e deixa concorrência em alerta - 4gnews",
+        "url": "<https://4gnews.pt/digi-esta-finalmente-perto-de-resolver-de-vez-o-principal-problema-e-deixa-concorrencia-em-alerta/>",
+        "category": "Negócios"
+      },
+      {
+        "title": "Amigos criaram empresa na Póvoa de Varzim há um ano e estimam faturar 700 euros por dia em 2026 - O Minho",
+        "url": "<https://ominho.pt/amigos-criaram-empresa-na-povoa-de-varzim-ha-um-ano-e-estimam-faturar-700-euros-por-dia-em-2026/>",
+        "category": "Negócios"
+      },
+      {
+        "title": "Quebras nas vendas arrasam Aston Martin… que acusa Trump - Observador",
+        "url": "<https://observador.pt/2026/02/28/quebras-nas-vendas-arrasam-aston-martin-que-acusa-trump/>",
+        "category": "Negócios"
+      },
+      {
+        "title": "“Pedi ao ChatGPT para fazer uma caricatura minha com base no que sabe sobre mim”: mas que informações tem ele? Este é um alerta sobre proteção de dados - Expresso",
+        "url": "<https://expresso.pt/geracao-e/2026-02-28-pedi-ao-chatgpt-para-fazer-uma-caricatura-minha-com-base-no-que-sabe-sobre-mim-o-que-e-importante-saber-sobre-protecao-de-dados--a491d8bd>",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Trump ordena a todas as agências para pararem de usar tecnologia da Anthropic - Jornal de Negócios",
+        "url": "<https://www.jornaldenegocios.pt/empresas/tecnologias/detalhe/trump-ordena-a-todas-as-agencias-para-pararem-de-usar-tecnologia-da-anthropic>",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Xiaomi perde a cabeça e corta o preço dos novos topos de gama em Portugal - 4gnews",
+        "url": "<https://4gnews.pt/xiaomi-perde-a-cabeca-e-corta-o-preco-dos-novos-topos-de-gama-em-portugal/>",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Cuidado! Andam a vender PCs com 1TB e afinal é tudo espaço na Cloud - Pplware",
+        "url": "<https://pplware.sapo.pt/gadgets/hardware/cuidado-andam-a-vender-pcs-com-1tb-e-afinal-e-tudo-espaco-na-cloud/>",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Jovem moçambicano cria óculos inovadores para devolver autonomia a pessoas cegas - SIC Notícias",
+        "url": "<https://sicnoticias.pt/mundo/2026-02-28-jovem-mocambicano-cria-oculos-inovadores-para-devolver-autonomia-a-pessoas-cegas-2a927cc2>",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Eclipse total \"Lua de Sangue\" na madrugada de 3 de março - regiao-sul.pt",
+        "url": "<https://regiao-sul.pt/ambiente/eclipse-total-lua-de-sangue-na-madrugada-de-3-de-marco/753378>",
+        "category": "Ciência"
+      },
+      {
+        "title": "Descoberta épica: este planeta vizinho reúne todas as condições para a vida - Jornal Inside",
+        "url": "<https://jornalinside.com/descoberta-epica-este-planeta-vizinho-reune-todas-as-condicoes-para-a-vida/>",
+        "category": "Ciência"
+      },
+      {
+        "title": "“Turismo a mais é um mito urbano”: qual o verdadeiro peso do turismo na economia Portuguesa? - Expresso",
+        "url": "<https://expresso.pt/podcasts/expresso-da-meia-noite/2026-02-28-turismo-a-mais-e-um-mito-urbano-qual-o-verdadeiro-peso-do-turismo-na-economia-portuguesa--162581c1>",
+        "category": "Ciência"
+      },
+      {
+        "title": "“Slow Productivity”, ou como a academia precisa de abrandar - Público",
+        "url": "<https://www.publico.pt/2026/02/28/ciencia/opiniao/slow-productivity-academia-precisa-abrandar-2164751>",
+        "category": "Ciência"
+      },
+      {
+        "title": "Miúdo do Pinhal Novo conquista o Dragão - SAPO",
+        "url": "<https://sapo.pt/artigo/miudo-do-pinhal-novo-conquista-o-dragao-69a34c340b36bc01288002da>",
+        "category": "Ciência"
+      },
+      {
+        "title": "Colo do útero: novo método usa IA e 3D para melhorar deteção de células cancerígenas - SIC Notícias",
+        "url": "<https://sicnoticias.pt/saude-e-bem-estar/2026-02-28-colo-do-utero-novo-metodo-usa-ia-e-3d-para-melhorar-detecao-de-celulas-cancerigenas-8efd401d>",
+        "category": "Saúde"
+      },
+      {
+        "title": "Prefeitura orienta população sobre cuidados após contato com águas de enchentes - PJF - Prefeitura de Juiz de Fora",
+        "url": "<https://www.pjf.mg.gov.br/noticias/view.php?modo=link2&idnoticia2=88501>",
+        "category": "Saúde"
+      },
+      {
+        "title": "RFK Jr. amplia comitê de supervisão de vacinas em meio a batalhas judiciais - Investing.com Brasil - Finanças, Câmbio e Investimentos",
+        "url": "<https://br.investing.com/news/economy-news/rfk-jr-amplia-comite-de-supervisao-de-vacinas-em-meio-a-batalhas-judiciais-1851810>",
+        "category": "Saúde"
+      },
+      {
+        "title": "Endometriose, intolerância alimentar ou SII: saiba diferenciar - Correio do Povo",
+        "url": "<https://www.correiodopovo.com.br/bellamais/saudefeminina/endometriose-intolerancia-alimentar-ou-sii-saiba-diferenciar-1.1693128>",
+        "category": "Saúde"
+      },
+      {
+        "title": "Rastreios gratuitos a VIH/SIDA, hepatites virais e IST em fevereiro - Câmara Municipal de Sintra",
+        "url": "<https://cm-sintra.pt/component/icagenda/3820-rastreios-gratuitos-a-vih-sida-hepatites-virais-e-ist-em-fevereiro-15/2026-02-27-14-38?Itemid=815>",
+        "category": "Saúde"
+      },
+      {
+        "title": "\"Pouco digno\": longe de Portugal, Marcia Soares revolta-se com decisão de ex-concorrentes de reality shows! - SELFIE",
+        "url": "<https://selfie.iol.pt/famosos/casa-dos-segredos/pouco-digno-longe-de-portugal-marcia-soares-revolta-se-com-decisao-de-ex-concorrentes-de-reality-shows/20260228/69a2c58fd34edcee7c614ef5>",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Daniel Gregório fala pela primeira vez sobre separação de Liliana Filipa - cmjornal.pt",
+        "url": "<https://www.cmjornal.pt/vidas/ultimas/detalhe/daniel-gregorio-fala-pela-primeira-vez-sobre-separacao-de-liliana-filipa>",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Margarida Vila-Nova: “Se os meus filhos deixarem o prato dos cereais na bancada ouvem gritos, mas em situações difíceis fico calma” - SIC",
+        "url": "<https://sic.pt/podcasts/a-beleza-das-pequenas-coisas/2026-02-28-margarida-vila-nova-se-os-meus-filhos-deixarem-o-prato-dos-cereais-na-bancada-ouvem-gritos-mas-em-situacoes-dificeis-fico-calma-b730e827>",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Casa dos Segredos- Apanhado! O momento que denunciou o segredo de Pedro: “No banho todos juntos, nus…” - SAPO",
+        "url": "<https://sapo.pt/artigo/casa-dos-segredos-apanhado-o-momento-que-denunciou-o-segredo-de-pedro-no-banho-todos-juntos-nus-69a3605c193466e805273209>",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Carolina Pinto: \"Aos 27 anos, vendi a minha casa e comprei outra. Depois, fiquei sem nenhuma\" - SELFIE",
+        "url": "<https://selfie.iol.pt/famosos/casa-dos-segredos/carolina-pinto-aos-27-anos-vendi-a-minha-casa-e-comprei-outra-depois-fiquei-sem-nenhuma/20260228/69a2b062d34e28842c812f85>",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Objetivo europeu já Strata de sonho muito complicado (crónica) - A Bola",
+        "url": "<https://www.abola.pt/noticias/objetivo-europeu-ja-strata-de-sonho-muito-complicado-cronica-2026022823530300121>",
+        "category": "Desporto"
+      },
+      {
+        "title": "Intervenção do Presidente Rui Costa - Site Oficial do Sport Lisboa e Benfica",
+        "url": "<https://www.slbenfica.pt/pt-pt/agora/noticias/2026/02/28/clube-benfica-presidente-rui-costa-sessao-solene-entrega-aneis-platina-e-emblemas-ouro-e-prata-2026>",
+        "category": "Desporto"
+      },
+      {
+        "title": "Deu vermelho! - Site Oficial do Sport Lisboa e Benfica",
+        "url": "<https://www.slbenfica.pt/pt-pt/agora/noticias/2026/02/28/futsal-benfica-ad-fundao-jogo-17-jornada-1-fase-liga-placard>",
+        "category": "Desporto"
+      },
+      {
+        "title": "Benfica obrigado a 'set' extra para conquistar Castêlo - A Bola",
+        "url": "<https://www.abola.pt/noticias/benfica-obrigado-a-set-extra-para-conquistar-castelo-2026022822543550981>",
+        "category": "Desporto"
+      },
+      {
+        "title": "Ronaldo falha penálti, mas Al Nassr recupera liderança (com João Félix em destaque) - SAPO",
+        "url": "<https://sapo.pt/artigo/ronaldo-falha-penalti-mas-al-nassr-recupera-lideranca-com-joao-felix-em-destaque-69a357f9f91c55619a71b756>",
+        "category": "Desporto"
+      }
+    ]
+  },
+  {
     "title": "2026-02-27 Aviões em Israel A1 e Sydney Sweeney",
     "description": "Resumo das principais notícias do dia 2026-02-27 (edição Portugal).",
     "pub_date": "2026-02-28T01:00:00+00:00",
