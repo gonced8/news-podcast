@@ -16,7 +16,7 @@ Generates a ~20-minute daily podcast episode in European Portuguese (pt-PT) with
 | `NOTEBOOKLM_AUTH_JSON` | Yes (CI) | JSON with cookies from a one-time `notebooklm login`; used in GitHub Actions. |
 | `ARCHIVE_ACCESS_KEY` | Yes | Internet Archive S3 access key ([get at archive.org/account/s3.php](https://archive.org/account/s3.php)). |
 | `ARCHIVE_SECRET_KEY` | Yes | Internet Archive S3 secret key. |
-| `ARCHIVE_ITEM_ID` | No | Archive.org item identifier for the podcast (default: `news-podcast-goncaloraposo`). One item = one show; each episode is a file. |
+| `ARCHIVE_ITEM_ID` | No | Archive.org item identifier for the podcast (default: `news-podcast-gonced8`). One item = one show; each episode is a file. |
 | `FEED_EMAIL` | No | Email added to the RSS feed (e.g. for Spotify/Apple verification). Set if you plan to submit to Spotify. |
 | `FEED_AUTHOR` | No | Author name in the feed (default: feed title). |
 | `FEED_CATEGORY` | No | Primary iTunes category (e.g. `News`, `News & Politics`). Default: `News`. |
@@ -175,7 +175,7 @@ Requires `ARCHIVE_ACCESS_KEY` and `ARCHIVE_SECRET_KEY` (e.g. in `.env`) when upl
 - The podcast RSS feed is at **<https://news-podcast.goncaloraposo.com/feed.xml>** (or the path you set in `docs/`). The feed is aligned with the **Spotify Podcast Delivery Specification** and Apple Podcasts requirements (itunes:category, itunes:explicit, itunes:duration, itunes:episodeType, atom:link self, XML declaration).
 - **Artwork:** Use a square image (e.g. `artwork.png`) at **1400×1400–3000×3000 px** (JPEG or PNG, HTTPS) for best compatibility with Spotify and Apple.
 - Article links in episode descriptions are decoded from Google News redirect URLs to the original publisher URLs using [googlenewsdecoder](https://github.com/SSujitX/google-news-url-decoder).
-- **Local preview:** Run `make preview` to serve the site at http://localhost:4000. Requires **Ruby 3.0+** (e.g. `brew install ruby` then use that Ruby’s `gem`/`bundle`, or install via [rbenv](https://github.com/rbenv/rbenv)).
+- **Local preview:** Run `make preview` to serve the site at <http://localhost:4000>. Requires **Ruby 3.0+** (e.g. `brew install ruby` then use that Ruby’s `gem`/`bundle`, or install via [rbenv](https://github.com/rbenv/rbenv)).
 - GitHub Pages is enabled from the `docs/` folder. The site uses **Jekyll**: `docs/_config.yml`, `docs/_layouts/default.html`, and `docs/index.html` (Liquid) render the episode list from `site.data.episodes`. The app writes episodes to `docs/_data/episodes.json`; Jekyll reads that same file as `site.data.episodes`. The custom domain `news-podcast.goncaloraposo.com` is set in repo Settings → Pages; add a CNAME record in your DNS pointing to `goncaloraposo.github.io`. A `CNAME` file in `docs/` keeps the domain across builds.
 
 ## Spotify
