@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
   <channel>
     <title>Notícias do Dia</title>
     <description>Resumo diário das principais notícias (edição Portugal), em formato podcast com dois apresentadores.</description>
     <link>https://news-podcast.goncaloraposo.com</link>
     <language>pt-pt</language>
     <itunes:image href="https://news-podcast.goncaloraposo.com/artwork.png" />
-    <itunes:author>Notícias do Dia</itunes:author>
+    <itunes:author>Gonçalo Raposo</itunes:author>
     <itunes:category text="News" />
     <itunes:explicit>false</itunes:explicit>
     <atom:link href="https://news-podcast.goncaloraposo.com/feed.xml" rel="self" type="application/rss+xml" />
