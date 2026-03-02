@@ -1,5 +1,242 @@
 [
   {
+    "title": "Pânico no Dubai e a crise do azeite",
+    "description": "Resumo das principais notícias do dia 2026-03-01 (edição Portugal).",
+    "pub_date": "2026-03-02T01:00:00+00:00",
+    "url": "https://archive.org/download/news-podcast-gonced8/2026-03-01.m4a",
+    "length": 9336256,
+    "date": "2026-03-01",
+    "duration_seconds": 290,
+    "episode_type": "full",
+    "articles": [
+      {
+        "title": "Ventura propõe comissão de reforma do Estado liderada por Passos Coelho e rejeita ameaça ao Chega - Observador",
+        "url": "https://observador.pt/2026/03/01/ventura-propoe-comissao-de-reforma-do-estado-liderada-por-passos-coelho-e-rejeita-ameaca-ao-chega/",
+        "category": "Principal"
+      },
+      {
+        "title": "Advogado do Porto vive momentos de tensão em hotel de luxo no Dubai - Jornal de Notícias",
+        "url": "https://www.jn.pt/mundo/artigo/advogado-do-porto-vive-momentos-de-tensao-em-hotel-de-luxo-no-dubai/18057318",
+        "category": "Principal"
+      },
+      {
+        "title": "Sporting: atualização do estado clínico de Ioannidis - A Bola",
+        "url": "https://www.abola.pt/noticias/sporting-atualizacao-do-estado-clinico-de-ioannidis-2026030122300685616",
+        "category": "Principal"
+      },
+      {
+        "title": "Chuva volta esta semana e fica até domingo. IPMA não exclui novas cheias - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/sociedade/detalhe/chuva-volta-esta-semana-e-fica-ate-domingo-ipma-nao-exclui-novas-cheias",
+        "category": "Principal"
+      },
+      {
+        "title": "Concentrar urgências de ortopedia e cirurgia “aumenta riscos” e pode implicar desclassificação de serviços - Público",
+        "url": "https://www.publico.pt/2026/03/01/sociedade/noticia/concentrar-urgencias-ortopedia-cirurgia-aumenta-riscos-implicar-desclassificacao-servicos-2166353",
+        "category": "Principal"
+      },
+      {
+        "title": "Vem aí a depressão Regina: como vai estar o tempo para os próximos dias? - SIC Notícias",
+        "url": "https://sicnoticias.pt/meteorologia/2026-03-01-depressao-regina-a-caminho-de-portugal-como-vai-estar-o-tempo-para-os-proximos-dias--1057b0ee",
+        "category": "Portugal"
+      },
+      {
+        "title": "\"Obrigado Portugal, obrigado Açores\": milhares de iranianos na Europa pedem \"liberdade para o Irão\" - SIC Notícias",
+        "url": "https://sicnoticias.pt/especiais/tensao-eua-irao/2026-03-01-video-obrigado-portugal-obrigado-acores-milhares-de-iranianos-na-europa-pedem-liberdade-para-o-irao--a8725bc2",
+        "category": "Portugal"
+      },
+      {
+        "title": "Portugal está preparado para um eventual ataque? Tensão no Médio Oriente preocupa! - SAPO",
+        "url": "https://sapo.pt/artigo/portugal-esta-preparado-para-um-eventual-ataque-tensao-no-medio-oriente-preocupa-69a49efc983f234be8cec90b",
+        "category": "Portugal"
+      },
+      {
+        "title": "Brilha na Premier, é elegível por Portugal e pode gerar uma guerra entre seleções - A Bola",
+        "url": "https://www.abola.pt/noticias/brilha-na-premier-e-elegivel-por-portugal-e-pode-gerar-uma-guerra-entre-selecoes-2026030113163781888",
+        "category": "Portugal"
+      },
+      {
+        "title": "Portugal Nuts integra rede da PortugalFoods como associado estratégico - SAPO",
+        "url": "https://sapo.pt/artigo/portugal-nuts-integra-rede-da-portugalfoods-como-associado-estrategico-69a438cff91c55619aa4b21e",
+        "category": "Portugal"
+      },
+      {
+        "title": "Do fim de Khamenei à mudança de regime - Público",
+        "url": "https://www.publico.pt/2026/03/01/mundo/analise/fim-khamenei-mudanca-regime-2166485",
+        "category": "Mundo"
+      },
+      {
+        "title": "EUA atingem navios militares do Irã; Teerã mira porta-aviões - DW.com",
+        "url": "https://www.dw.com/pt-br/eua-atingem-navios-militares-do-ir%C3%A3-teer%C3%A3-mira-porta-avi%C3%B5es/live-76153307",
+        "category": "Mundo"
+      },
+      {
+        "title": "França, Reino Unido e Alemanha preparados para “ações defensivas” face ao Irão. UE pede contenção - Expresso",
+        "url": "https://expresso.pt/medio-oriente/conflito/2026-03-01-ue-pede-contencao.-franca-reino-unido-e-alemanha-preparados-para-acoes-defensivas-contra-ataques-do-irao-27a4aff5",
+        "category": "Mundo"
+      },
+      {
+        "title": "Liliana Aguiar relata madrugada de tensão após seis explosões ouvidas no Dubai - Jornal de Notícias",
+        "url": "https://www.jn.pt/mundo/artigo/liliana-aguiar-relata-madrugada-de-tensao-apos-seis-explosoes-ouvidas-no-dubai/18057264",
+        "category": "Mundo"
+      },
+      {
+        "title": "Centenas de manifestantes tentam invadir embaixada dos EUA no Iraque - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/mundo/2947425/centenas-de-manifestantes-tentam-invadir-embaixada-dos-eua-no-iraque",
+        "category": "Mundo"
+      },
+      {
+        "title": "Ataque ao Irão acende sinal vermelho na economia mundial - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/economia/mundo/asia/detalhe/ataque-ao-irao-acende-sinal-vermelho-na-economia-mundial",
+        "category": "Negócios"
+      },
+      {
+        "title": "Oficial: IMT muda regras da inspeção já hoje para todos os condutores - 4gnews",
+        "url": "https://4gnews.pt/oficial-imt-muda-regras-da-inspecao-a-1-de-marco-para-todos-os-condutores/",
+        "category": "Negócios"
+      },
+      {
+        "title": "Vem aí uma novidade para o Documento Único Automóvel (DUA) - Pplware",
+        "url": "https://pplware.sapo.pt/motores/vem-ai-uma-novidade-para-o-documento-unico-automovel-dua/",
+        "category": "Negócios"
+      },
+      {
+        "title": "Preços do azeite fazem cair exportações agroalimentares pela primeira vez em 10 anos - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/agricultura-e-pescas/detalhe/precos-do-azeite-fazem-cair-exportacoes-agroalimentares-pela-primeira-vez-em-10-anos",
+        "category": "Negócios"
+      },
+      {
+        "title": "A sua semana dia a dia: Dívida pública, resultados no PSI e a economia britânica - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/mercados/detalhe/a-sua-semana-dia-a-dia-divida-publica-resultados-no-psi-e-a-economia-britanica",
+        "category": "Negócios"
+      },
+      {
+        "title": "O futuro dos programadores na era da IA: profissão em risco ou reinvenção total? - ECO",
+        "url": "https://eco.sapo.pt/especiais/o-futuro-dos-programadores-na-era-da-ia-profissao-em-risco-ou-reinvencao-total/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Imagens de drone mostram destruição após ataque iraniano mortal em Israel - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/cmtv/videos/detalhe/imagens-de-drone-mostram-destruicao-apos-ataque-iraniano-mortal-em-israel",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Xiaomi Tag: o localizador que funciona com iPhone e Android - Público",
+        "url": "https://www.publico.pt/2026/03/01/enter/noticia/xiaomi-tag-localizador-funciona-iphone-android-2166428",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Conclave de 2025 chegou a ser interrompido... Cardeal tinha telemóvel - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/mundo/2947630/conclave-de-2025-chegou-a-ser-interrompido-cardeal-tinha-telemovel",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Vídeo mostra ataque com drone contra edifício no Bahrein - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/cmtv/videos/detalhe/video-mostra-ataque-com-drone-contra-edificio-no-bahrein",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "O populismo tomou conta da ciência nacional - Público",
+        "url": "https://www.publico.pt/2026/03/01/ciencia/opiniao/populismo-tomou-conta-ciencia-nacional-2166324",
+        "category": "Ciência"
+      },
+      {
+        "title": "Eclipse total do Sol: uma oportunidade única está a chegar - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/domingo/detalhe/eclipse-total-do-sol-uma-oportunidade-unica-esta-a-chegar",
+        "category": "Ciência"
+      },
+      {
+        "title": "O que se celebra no Dia Mundial das Ervas Marinhas - National Geographic Portugal",
+        "url": "https://www.nationalgeographic.pt/meio-ambiente/que-se-celebra-no-dia-mundial-ervas-marinhas_6910",
+        "category": "Ciência"
+      },
+      {
+        "title": "\"Estou numa prisão domiciliária.\" Alice, 65 anos, está entre dois concelhos varridos pelo \"comboio de tempestades\" e não é prioridade para nenhum - CNN Portugal",
+        "url": "https://cnnportugal.iol.pt/depressao/mau-tempo/estou-numa-prisao-domiciliaria-alice-65-anos-esta-entre-dois-concelhos-varridos-pelo-comboio-de-tempestades-e-nao-e-prioridade-para-nenhum/20260301/699caa16d34e6a48f446e98b",
+        "category": "Ciência"
+      },
+      {
+        "title": "O que acontece quando o ADN revela que uma mulher não é a mãe dos filhos que deu à luz? - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/adn-mulher-nao-mae-730036",
+        "category": "Ciência"
+      },
+      {
+        "title": "Fundação quer colocar Timor-Leste nas orientações da OMS para combate à dengue - Plataforma Media",
+        "url": "https://www.plataformamedia.com/2026/03/02/fundacao-quer-colocar-timor-leste-nas-orientacoes-da-oms-para-combate-a-dengue/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Os mosquitos ganharam gosto por sangue humano quando ainda nem existíamos - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/os-mosquitos-ganharam-gosto-por-sangue-humano-quando-ainda-nem-existiamos-729820",
+        "category": "Saúde"
+      },
+      {
+        "title": "OMS anuncia composição da vacina contra a gripe para a temporada 2026-2027 no hemisfério norte - e-global.pt",
+        "url": "https://e-global.pt/noticia/vida/medicina-saude-e-alimentacao/oms-anuncia-composicao-da-vacina-contra-a-gripe-para-a-temporada-2026-2027-no-hemisferio-norte/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Atenção, pais. Estes são os iogurtes líquidos com mais açúcar nos supermercados - nit.pt",
+        "url": "https://www.nit.pt/fit/alimentacao-saudavel/atencao-pais-estes-sao-os-iogurtes-liquidos-com-mais-acucar-nos-supermercados",
+        "category": "Saúde"
+      },
+      {
+        "title": "MovEndo 2026 amplia alerta sobre endometriose e chama atenção para diagnóstico precoce! - Farol da Bahia",
+        "url": "https://www.faroldabahia.com.br/noticia/movendo-2026-amplia-alerta-sobre-endometriose-e-chama-atencao-para-diagnostico-precoce",
+        "category": "Saúde"
+      },
+      {
+        "title": "Festival da Canção 2026: todas as canções apuradas para a final de 7 de março - Expresso",
+        "url": "https://expresso.pt/blitz/2026-03-01-festival-da-cancao-2026-todas-as-cancoes-apuradas-para-a-final-de-7-de-marco-2b7c7fd2",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "De ir às lágrimas! Eduardo Madeira denuncia bullying vivido pela filha de 12 anos: \"Insultam-na. Perseguem-na\" - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/vidas/ultimas/detalhe/de-ir-as-lagrimas-eduardo-madeira-denuncia-bullying-vivido-pela-filha-de-12-anos-insultam-na-perseguem-na",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "\"Tem um fígado novo. Tem a generosidade invisível de alguém que partiu\" - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/fama/2947454/tem-um-figado-novo-tem-a-generosidade-invisivel-de-alguem-que-partiu",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "No Correntes, entre as TrupeLias de Laborinho Lúcio e o espelho mal-educado de Valter Hugo Mãe - Público",
+        "url": "https://www.publico.pt/2026/03/01/culturaipsilon/noticia/correntes-trupelias-laborinho-lucio-espelho-maleducado-valter-hugo-mae-2166453",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Rock NO Rio Febras anuncia Clã e Wolfmother para a edição deste ano - SAPO",
+        "url": "https://sapo.pt/artigo/rock-no-rio-febras-anuncia-cla-e-wolfmother-para-a-edicao-deste-ano-69a412140b36bc0128ae4dba",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Mourinho: \"Se Prestianni for efetivamente culpado, comigo acabou\" - Jornal de Notícias",
+        "url": "https://www.jn.pt/desporto/artigo/mourinho-se-prestianni-for-efetivamente-culpado-comigo-acabou/18057299",
+        "category": "Desporto"
+      },
+      {
+        "title": "Mourinho falou em campeonato virtual e Benfica revela tabela - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/desporto/2947751/mourinho-falou-em-campeonato-virtual-e-benfica-revela-tabela",
+        "category": "Desporto"
+      },
+      {
+        "title": "Rio Ave X Famalicão - AO MINUTO - Maisfutebol",
+        "url": "https://maisfutebol.iol.pt/jogo/aominuto/13828101",
+        "category": "Desporto"
+      },
+      {
+        "title": "«Falta uma vitória, vamos conseguir o apuramento» - A Bola",
+        "url": "https://www.abola.pt/noticias/falta-uma-vitoria-vamos-conseguir-o-apuramento-2026030117393531344",
+        "category": "Desporto"
+      },
+      {
+        "title": "Liga 2: só houve cabeça para o empate entre Penafiel e Benfica B (crónica) - A Bola",
+        "url": "https://www.abola.pt/noticias/liga-2-so-houve-cabeca-para-o-empate-entre-penafiel-e-benfica-b-cronica-2026030120143784494",
+        "category": "Desporto"
+      }
+    ]
+  },
+  {
     "title": "2026-02-28 Mísseis no Dubai e a Guerra da IA",
     "description": "Resumo das principais notícias do dia 2026-02-28 (edição Portugal).",
     "pub_date": "2026-03-01T01:00:00+00:00",
