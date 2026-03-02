@@ -23,7 +23,7 @@ Generates a ~20-minute daily podcast episode in European Portuguese (pt-PT) with
 | `FEED_CATEGORY_SUB` | No | Optional subcategory under the primary category. |
 | `FEED_EXPLICIT` | No | Set to `true` if the show contains explicit content; default `false`. |
 | `FEED_URL` | No | Canonical feed URL for atom:link (default: `FEED_LINK/feed.xml`). |
-| `EPISODE_DURATION` | No | NotebookLM episode length: `short` or `5` (~5 min, default), `default`/`medium`, `long` or `20` (~20 min). |
+| `EPISODE_DURATION` | No | NotebookLM episode length: `short` or `5` (~5 min), `default`/`medium` (~10 min, default), or `long`/`20` (~20 min; not available for pt-PT). |
 | `NEWS_MAX_ARTICLES_PER_FEED` | No | Max articles per topic after dedup (default: 5). Up to this many from each feed (Main, World, …). |
 | `GITHUB_TOKEN` | Yes (CI) | Default workflow token; needs repo write to push `feed.xml` and `docs/_data/episodes.json`. |
 
