@@ -17,7 +17,8 @@ from notebooklm import (
 
 logger = logging.getLogger(__name__)
 
-# Env key for optional episode duration override (e.g. "short" for ~5 min, "long" for ~20 min).
+# Env key for optional episode duration override (e.g. "short" for ~5 min, "medium" for ~10 min).
+# Note: "long" is not available for pt-PT; default is medium.
 EPISODE_DURATION_ENV = "EPISODE_DURATION"
 
 _AUDIO_LENGTH_MAP = {
@@ -31,20 +32,20 @@ _AUDIO_LENGTH_MAP = {
 
 
 def get_audio_length_from_env() -> AudioLength:
-    """Return AudioLength from EPISODE_DURATION env var, or SHORT if unset/invalid."""
+    """Return AudioLength from EPISODE_DURATION env var, or DEFAULT (medium) if unset/invalid."""
     raw = (os.environ.get(EPISODE_DURATION_ENV) or "").strip().lower()
     if not raw:
-        return AudioLength.SHORT
-    return _AUDIO_LENGTH_MAP.get(raw, AudioLength.SHORT)
+        return AudioLength.DEFAULT
+    return _AUDIO_LENGTH_MAP.get(raw, AudioLength.DEFAULT)
 
 
 async def _wait_for_audio_with_feedback(
     client: NotebookLMClient,
     notebook_id: str,
     task_id: str,
-    timeout: float = 1800.0,
+    timeout: float = 3600.0,
     initial_interval: float = 5.0,
-    max_interval: float = 15.0,
+    max_interval: float = 60.0,
 ) -> None:
     """Poll until audio generation is complete, printing status each time."""
     start = asyncio.get_running_loop().time()
@@ -88,7 +89,7 @@ async def generate_episode_async(
     (as shown in the UI); if missing, falls back to the notebook title we passed.
 
     Uses NOTEBOOKLM_AUTH_JSON if set (CI); otherwise uses default storage (e.g. from notebooklm login).
-    Episode length can be overridden with EPISODE_DURATION (e.g. "short" for ~5 min, "long" for ~20 min).
+    Episode length can be overridden with EPISODE_DURATION (e.g. "short" for ~5 min, "medium" for ~10 min).
     """
     path = Path(output_path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -118,14 +119,14 @@ async def generate_episode_async(
             audio_length=audio_length,
         )
         logger.info(
-            "Waiting for audio generation (task_id=%s, timeout=1800s)",
+            "Waiting for audio generation (task_id=%s, timeout=3600s)",
             status.task_id[:16] + "...",
         )
         await _wait_for_audio_with_feedback(
             client,
             nb.id,
             status.task_id,
-            timeout=1800.0,
+            timeout=3600.0,
         )
         logger.info("Downloading audio to %s", path)
         await client.artifacts.download_audio(nb.id, str(path))
