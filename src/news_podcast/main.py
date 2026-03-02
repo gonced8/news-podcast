@@ -150,6 +150,13 @@ def run(*, target_date_override: date | None = None) -> None:
         audio_path,
         title=notebook_title,
     )
+    # NotebookLM may return the artifact title without the date prefix; ensure feed title always has it
+    date_prefix = f"{target_date.isoformat()} "
+    feed_title = (
+        episode_title
+        if episode_title.strip().startswith(date_prefix)
+        else f"{target_date.isoformat()} {episode_title.strip()}"
+    )
     size_mb = audio_path.stat().st_size / (1024 * 1024) if audio_path.exists() else 0
     logger.info("Audio saved to %s (%.2f MB)", audio_path, size_mb)
 
@@ -164,7 +171,7 @@ def run(*, target_date_override: date | None = None) -> None:
     append_episode_and_save_feed(
         docs_dir,
         episode_date=target_date,
-        title=episode_title,
+        title=feed_title,
         description=f"Resumo das principais notícias do dia {target_date.isoformat()} (edição Portugal).",
         url=url,
         length=length,
