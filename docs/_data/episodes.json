@@ -1,5 +1,242 @@
 [
   {
+    "title": "2026-03-02 Guerra no Irão, IRS e Mourinho",
+    "description": "Resumo das principais notícias do dia 2026-03-02 (edição Portugal).",
+    "pub_date": "2026-03-03T01:00:00+00:00",
+    "url": "https://archive.org/download/news-podcast-gonced8/2026-03-02.m4a",
+    "length": 40265076,
+    "date": "2026-03-02",
+    "duration_seconds": 1251,
+    "episode_type": "full",
+    "articles": [
+      {
+        "title": "Iranianos anunciam fecho do estreito de Ormuz. Rubio avisa que “piores ataques” contra Irão ainda estão por vir - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/economia/mundo/detalhe/potenciais-candidatos-a-lideranca-no-irao-tambem-foram-mortos-diz-trump",
+        "category": "Principal"
+      },
+      {
+        "title": "Aeroporto do Dubai realiza alguns voos e Portugal vê \"retoma de alguma normalidade\" - Jornal de Notícias",
+        "url": "https://www.jn.pt/nacional/artigo/aeroporto-do-dubai-realiza-alguns-voos-e-portugal-ve-retoma-de-alguma-normalidade/18057720",
+        "category": "Principal"
+      },
+      {
+        "title": "Passos Coelho recandidata-se \"quando quiser\" e defende acordo com Chega e IL - Jornal de Notícias",
+        "url": "https://www.jn.pt/nacional/artigo/passos-coelho-recandidata-se-quando-quiser-e-defende-acordo-com-chega-e-il/18057512",
+        "category": "Principal"
+      },
+      {
+        "title": "Termina hoje o prazo para validar faturas do IRS de 2025 e comunicar agregado familiar - Expresso",
+        "url": "https://expresso.pt/impostos/2026-03-02-termina-hoje-o-prazo-para-validar-faturas-do-irs-de-2025-e-comunicar-agregado-familiar-d4ce46d6",
+        "category": "Principal"
+      },
+      {
+        "title": "Pavlidis em todo o lado e Schjelderup no sítio certo (as notas do Benfica) - A Bola",
+        "url": "https://www.abola.pt/noticias/pavlidis-em-todo-o-lado-e-schjelderup-no-sitio-certo-as-notas-do-benfica-2026030223074396750",
+        "category": "Principal"
+      },
+      {
+        "title": "Irão considera Portugal cúmplice dos EUA? “Se faz parte de uma agressão, seja de que forma for, está a juntar-se a ela - SIC Notícias",
+        "url": "https://sicnoticias.pt/especiais/tensao-eua-irao/2026-03-02-video-irao-considera-portugal-cumplice-dos-eua--se-faz-parte-de-uma-agressao-seja-de-que-forma-for-esta-a-juntar-se-a-ela-df5927b0",
+        "category": "Portugal"
+      },
+      {
+        "title": "Ameaça iraniana: “Portugal não é um inimigo prioritário do Irão” - Euronews.com",
+        "url": "https://pt.euronews.com/2026/03/02/ameaca-iraniana-portugal-nao-e-um-inimigo-prioritario-do-irao",
+        "category": "Portugal"
+      },
+      {
+        "title": "Portugal deu “autorização condicional” aos Estados Unidos para uso das Lajes após ataque ao Irão, diz Paulo Rangel - Expresso",
+        "url": "https://expresso.pt/medio-oriente/conflito/2026-03-02-portugal-deu-autorizacao-condicional-aos-estados-unidos-para-uso-das-lajes-apos-ataque-ao-irao-diz-paulo-rangel-6cb9bf3f",
+        "category": "Portugal"
+      },
+      {
+        "title": "Ataque ao Irão. Portugal deu \"autorização condicional\" aos EUA para uso da Base das Lajes - RTP",
+        "url": "https://www.rtp.pt/noticias/mundo/ataque-ao-irao-portugal-deu-autorizacao-condicional-aos-eua-para-uso-da-base-das-lajes_n1722955",
+        "category": "Portugal"
+      },
+      {
+        "title": "Portugal, o gasolineiro da guerra no Irão | Podcast Soundbite - Público",
+        "url": "https://www.publico.pt/2026/03/02/politica/noticia/portugal-gasolineiro-guerra-irao-2166611",
+        "category": "Portugal"
+      },
+      {
+        "title": "Viúva de Khamenei morreu após ataque dos EUA e Israel - SIC Notícias",
+        "url": "https://sicnoticias.pt/especiais/tensao-eua-irao/2026-03-02-viuva-de-khamenei-nao-resistiu-aos-ferimentos-apos-bombardeamentos-dos-eua-e-israel-2096db09",
+        "category": "Mundo"
+      },
+      {
+        "title": "Vida de luxo transformada em inferno. Liliana Aguiar teme pelos filhos no Dubai após mudança de vida envolvida em mistério - Flash.pt",
+        "url": "https://www.flash.pt/the-mag/detalhe/vida-de-luxo-transformada-em-inferno-liliana-aguiar-teme-pelos-filhos-no-dubai-apos-mudanca-de-vida-envolvida-em-misterio",
+        "category": "Mundo"
+      },
+      {
+        "title": "Macron anuncia revolução na doutrina nuclear francesa para um mundo em desordem - Público",
+        "url": "https://www.publico.pt/2026/03/02/mundo/noticia/macron-anuncia-revolucao-doutrina-nuclear-francesa-mundo-desordem-2166584",
+        "category": "Mundo"
+      },
+      {
+        "title": "Reino Unido diz que um drone atingiu a sua base militar em Chipre - Euronews.com",
+        "url": "https://pt.euronews.com/2026/03/02/reino-unido-diz-que-um-drone-atingiu-a-sua-base-militar-em-chipre",
+        "category": "Mundo"
+      },
+      {
+        "title": "EUA pedem a cidadãos que abandonem 14 países do Médio Oriente - Jornal de Notícias",
+        "url": "https://www.jn.pt/mundo/artigo/israel-responde-a-ataque-de-hezbollah-ha-pelo-menos-31-mortos-no-libano/18057465",
+        "category": "Mundo"
+      },
+      {
+        "title": "Irão fecha Estreito de Ormuz? EUA desmentem declarações de responsáveis iranianos - SIC Notícias",
+        "url": "https://sicnoticias.pt/especiais/tensao-eua-irao/2026-03-02-irao-fecha-estreito-de-ormuz-e-ameaca-atacar-navios-que-tentem-atravessa-lo-0b04193f",
+        "category": "Negócios"
+      },
+      {
+        "title": "Marcelo dá luz verde ao pacote fiscal para as rendas - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/economia/detalhe/marcelo-da-luz-verde-ao-pacote-fiscal-para-as-rendas",
+        "category": "Negócios"
+      },
+      {
+        "title": "Estes sapatos são icónicos em Espanha e agora têm um novo outlet em Portugal - nit.pt",
+        "url": "https://www.nit.pt/compras/lojas-e-marcas/estes-sapatos-sao-iconicos-em-espanha-e-tem-um-novo-outlet-em-portugal",
+        "category": "Negócios"
+      },
+      {
+        "title": "Wall Street fecha entre perdas e ganhos moderados após sessão volátil. JPMorgan vê oportunidade de compra - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/wall-street-fecha-entre-perdas-e-ganhos-moderados-apos-sessao-volatil-jpmorgan-ve-oportunidade-de-compra",
+        "category": "Negócios"
+      },
+      {
+        "title": "Registar terrenos rústicos gratuito até 30 de junho - Jornal de Notícias",
+        "url": "https://www.jn.pt/nacional/artigo/registar-terrenos-rusticos-gratuito-ate-30-de-junho/18057619",
+        "category": "Negócios"
+      },
+      {
+        "title": "1984 está mais próximo - Público",
+        "url": "https://www.publico.pt/2026/03/02/opiniao/opiniao/1984-proximo-2166471",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Terminal do aeroporto de Chipre evacuado. Kuwait terá abatido três caças norte-americanos por engano - Diário de Notícias",
+        "url": "https://www.dn.pt/internacional/iro-anunciou-um-novo-ataque-com-msseis-contra-israel-pelo-menos-31-mortos-no-lbano",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Android Auto bloqueia navegação do Google Maps e do Waze no HUD dos carros - Pplware",
+        "url": "https://pplware.sapo.pt/smartphones-tablets/android/android-auto-bloqueia-navegacao-do-google-maps-e-do-waze-no-hud/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Leica e Xiaomi juntam forças num novo smartphone focado na fotografia e inspirado pelas câmaras clássicas - Tek Notícias",
+        "url": "https://tek.sapo.pt/mobile/equipamentos/artigos/leica-e-xiaomi-juntam-forcas-num-novo-smartphone-focado-na-fotografia-e-inspirado-pelas-camaras-classicas",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Reino Unido anuncia \"ataque com drone\" a base britânica no Chipre - Jornal de Notícias",
+        "url": "https://www.jn.pt/mundo/artigo/reino-unido-anuncia-ataque-com-drone-a-base-britanica-no-chipre/18057489",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "“As pessoas que experimentaram uma experiência de quase-morte costumam perder o medo da morte de forma muito clara” - Manuel Sans Segarra, cirurgião - SAPO",
+        "url": "https://sapo.pt/artigo/as-pessoas-que-experimentaram-uma-experiencia-de-quase-morte-costumam-perder-o-medo-da-morte-de-forma-muito-clara-manuel-sans-segarra-cirurgiao-69a5549c664d6785528ebc72",
+        "category": "Ciência"
+      },
+      {
+        "title": "A mais de 10 km de profundidade, cientistas chineses se deparam com o inimaginável! - Jornal Inside",
+        "url": "https://jornalinside.com/a-mais-de-10-km-de-profundidade-cientistas-chineses-se-deparam-com-o-inimaginavel/",
+        "category": "Ciência"
+      },
+      {
+        "title": "\"Hipótese do macho frágil\". Com dias quentes durante a gravidez nascem menos rapazes - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/hipotese-do-macho-fragil-730167",
+        "category": "Ciência"
+      },
+      {
+        "title": "Convento dos Capuchos reabre com capela e parte dos jardins ainda interditos - SAPO",
+        "url": "https://sapo.pt/artigo/convento-dos-capuchos-reabre-com-capela-e-parte-dos-jardins-ainda-interditos-69a5ed78664d678552b7fb9a",
+        "category": "Ciência"
+      },
+      {
+        "title": "Eduardo Madeira denuncia bullying vivido pela filha de 12 anos na escola - Tá Bonito",
+        "url": "https://tabonito.com/eduardo-madeira-denuncia-bullying-vivido-pela-filha-de-12-anos-na-escola/",
+        "category": "Ciência"
+      },
+      {
+        "title": "PKU: os desafios de viver com uma dieta restritiva para toda a vida - Observador",
+        "url": "https://observador.pt/2026/03/02/pku-os-desafios-de-viver-com-uma-dieta-restritiva-para-toda-a-vida/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Março é Mês da Prevenção para o Cancro Colorretal - Rádio Elvas",
+        "url": "https://radioelvas.com/2026/03/02/marco-e-mes-da-prevencao-para-o-cancro-colorretal/",
+        "category": "Saúde"
+      },
+      {
+        "title": "“Mexer Contra o Cancro” regressa ao Jamor para apoiar investigação em Oncologia - HealthNews",
+        "url": "https://healthnews.pt/2026/03/02/mexer-contra-o-cancro-regressa-ao-jamor-para-apoiar-investigacao-em-oncologia/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Hospital CUF Coimbra promove ação de sensibilização para alterações do ritmo cardíaco - Notícias de Coimbra",
+        "url": "https://www.noticiasdecoimbra.pt/hospital-cuf-coimbra-promove-acao-de-sensibilizacao-para-alteracoes-do-ritmo-cardiaco/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Atenção: Infarmed retira do mercado popular medicamento usado para as alergias - nit.pt",
+        "url": "https://www.nit.pt/fit/saude/atencao-infarmed-retira-do-mercado-popular-medicamento-usado-para-as-alergias",
+        "category": "Saúde"
+      },
+      {
+        "title": "Vários DJ de techno com espetáculos cancelados após acusações de má conduta sexual - Expresso",
+        "url": "https://expresso.pt/blitz/2026-03-02-varios-dj-de-techno-com-espetaculos-cancelados-apos-acusacoes-de-ma-conduta-sexual-f3fc54ba",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Imagens marcantes: A reação de Hugo à «piada» que fez sobre o segredo de Pedro e ao aviso da Voz - TVI",
+        "url": "https://tvi.iol.pt/secretstory/fotos/imagens-marcantes-a-reacao-de-hugo-a-piada-que-fez-sobre-o-segredo-de-pedro-e-ao-aviso-da-voz/69a55dfcd34e28842c813c30",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Pecadores e Michael B. Jordan, que “não estava à espera”, premiados nos Actor Awards - Público",
+        "url": "https://www.publico.pt/2026/03/02/culturaipsilon/noticia/pecadores-michael-b-jordan-nao-espera-premiados-actor-awards-2166502",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Antevisão: Henrique surpreende Vitória - SIC",
+        "url": "https://sic.pt/programas/vitoria/temporada-2/antevisao/2026-03-02-antevisao-henrique-surpreende-vitoria-ca9005eb",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Aguentem-se! Luíza Abreu relembra que tem sangue aristocrata e ligações à Casa Real Portuguesa - Flash.pt",
+        "url": "https://www.flash.pt/celebridades/detalhe/aguentem-se-luiza-abreu-relembra-que-tem-sangue-aristocrata-e-ligacoes-a-casa-real-portuguesa",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Gil Vicente estudou bem a lição, mas Benfica passou teste em Barcelos - Público",
+        "url": "https://www.publico.pt/2026/03/02/desporto/cronica_de_jogo/gil-vicente-estudou-bem-licao-benfica-passou-teste-barcelos-2166616",
+        "category": "Desporto"
+      },
+      {
+        "title": "Mário Gomes e a derrota na Roménia: «Equipa que sofre mais de 100 pontos quase nunca ganha» - SAPO",
+        "url": "https://sapo.pt/artigo/mario-gomes-e-a-derrota-na-romenia-equipa-que-sofre-mais-de-100-pontos-quase-nunca-ganha-69a5fd6bf91c55619a18449b",
+        "category": "Desporto"
+      },
+      {
+        "title": "Do \"cafezinho\" do VAR ao pedido de desculpas. Mourinho recua sobre penálti - Jornal de Notícias",
+        "url": "https://www.jn.pt/desporto/artigo/do-cafezinho-do-var-ao-pedido-de-desculpas-mourinho-recua-sobre-penalti/18057845",
+        "category": "Desporto"
+      },
+      {
+        "title": "Rui Borges mantém dúvida na baliza para o Clássico - A Bola",
+        "url": "https://www.abola.pt/noticias/rui-borges-mantem-duvida-na-baliza-para-o-classico-2026030213150862244",
+        "category": "Desporto"
+      },
+      {
+        "title": "FC Porto: Martim Fernandes nos convocados para o Clássico com o Sporting - Maisfutebol",
+        "url": "https://maisfutebol.iol.pt/fc-porto/sporting/os-22-convocados-do-fc-porto-para-o-classico-com-o-sporting",
+        "category": "Desporto"
+      }
+    ]
+  },
+  {
     "title": "2026-03-01 Pânico no Dubai e a crise do azeite",
     "description": "Resumo das principais notícias do dia 2026-03-01 (edição Portugal).",
     "pub_date": "2026-03-02T01:00:00+00:00",
