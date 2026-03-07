@@ -1,5 +1,242 @@
 [
   {
+    "title": "2026-03-06 IA no comando e a realidade simulada",
+    "description": "Resumo das principais notícias do dia 2026-03-06 (edição Portugal).",
+    "pub_date": "2026-03-07T01:00:00+00:00",
+    "url": "https://archive.org/download/news-podcast-gonced8/2026-03-06.m4a",
+    "length": 46926566,
+    "date": "2026-03-06",
+    "duration_seconds": 1458,
+    "episode_type": "full",
+    "articles": [
+      {
+        "title": "Apesar de condenar ameaças de Trump a Espanha, Montenegro garante estar “ao lado dos EUA” - Público",
+        "url": "https://www.publico.pt/2026/03/06/politica/noticia/apesar-condenar-ameacas-trump-montenegro-garante-estar-lado-eua-2167078",
+        "category": "Principal"
+      },
+      {
+        "title": "Ex-enfermeira condenada por homicídio foi detida na Indonésia. Interpol divulga imagens de Mariana Fonseca - Observador",
+        "url": "https://observador.pt/2026/03/06/enfermeira-condenada-por-homicidio-foi-detida-na-indonesia/",
+        "category": "Principal"
+      },
+      {
+        "title": "António, irmão de Marcelo, fala do \"Presidente dos afetos\" e da \"solidão do cargo\" - Diário de Notícias",
+        "url": "https://www.dn.pt/pol%C3%ADtica/antnio-irmo-de-marcelo-fala-do-presidente-dos-afetos-e-da-solido-do-cargo",
+        "category": "Principal"
+      },
+      {
+        "title": "Guerra só acabará com “rendição incondicional” do Irão, avisa Donald Trump | Médio Oriente - Público",
+        "url": "https://www.publico.pt/2026/03/06/mundo/noticia/israel-anuncia-nova-fase-guerra-teerao-2167024",
+        "category": "Principal"
+      },
+      {
+        "title": "Europol alerta para aumento do risco de terrorismo na UE - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/mundo/2950771/com-medio-oriente-em-tensao-nivel-de-terrorismo-na-ue-e-elevado",
+        "category": "Principal"
+      },
+      {
+        "title": "Portugal e Espanha avançam com Gigafábrica Europeia de IA em investimento de 8 mil milhões de euros - Diário de Notícias",
+        "url": "https://www.dn.pt/pol%C3%ADtica/portugal-e-espanha-avanam-com-gigafbrica-europeia-de-ia-em-investimento-de-8-mil-milhes-de-euros",
+        "category": "Portugal"
+      },
+      {
+        "title": "Portugal e Espanha reafirmam compromisso com agenda climática - SAPO",
+        "url": "https://sapo.pt/artigo/portugal-e-espanha-reafirmam-compromisso-com-agenda-climatica-69ab12ba02574ac8d6680b13",
+        "category": "Portugal"
+      },
+      {
+        "title": "Espanha contra \"guerra ilegal\", Portugal \"ao lado dos EUA, aliado incontornável\": Sánchez e Montenegro mostram diferenças na Cimeira Ibérica - Expresso",
+        "url": "https://expresso.pt/medio-oriente/conflito/2026-03-06-espanha-contra-guerra-ilegal-portugal-ao-lado-dos-eua-aliado-incontornavel-sanchez-e-montenegro-mostram-diferencas-na-cimeira-iberica-48ad17a0",
+        "category": "Portugal"
+      },
+      {
+        "title": "“Low-cost” francesa fecha lojas em Portugal e vende as pechinchas em leilão online - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/comercio/detalhe/low-cost-francesa-fecha-lojas-em-portugal-e-vende-as-pechinchas-em-leilao-online",
+        "category": "Portugal"
+      },
+      {
+        "title": "Combustíveis com a maior subida de sempre em Portugal - Jornal de Notícias",
+        "url": "https://www.jn.pt/economia/artigo/combustiveis-com-a-maior-subida-de-sempre-em-portugal/18059185",
+        "category": "Portugal"
+      },
+      {
+        "title": "EUA-Irão. Qual é a estratégia militar dos dois lados? - Observador",
+        "url": "https://observador.pt/especiais/eua-irao-qual-e-a-estrategia-militar-dos-dois-lados/",
+        "category": "Mundo"
+      },
+      {
+        "title": "Trump exige \"rendição incondicional\" do Irão para negociar o fim da guerra - Jornal de Notícias",
+        "url": "https://www.jn.pt/mundo/artigo/trump-exige-rendicao-incondicional-do-irao-para-negociar-o-fim-da-guerra/18059458",
+        "category": "Mundo"
+      },
+      {
+        "title": "Novo voo de repatriamento de portugueses no Médio Oriente em avaliação - RTP",
+        "url": "https://www.rtp.pt/noticias/mundo/novo-voo-de-repatriamento-de-portugueses-no-medio-oriente-em-avaliacao_n1723992",
+        "category": "Mundo"
+      },
+      {
+        "title": "\"Cairá muito em breve\". Trump volta a apontar Cuba como próximo alvo dos EUA - RTP",
+        "url": "https://www.rtp.pt/noticias/mundo/caira-muito-em-breve-trump-volta-a-apontar-cuba-como-proximo-alvo-dos-eua_n1724194",
+        "category": "Mundo"
+      },
+      {
+        "title": "Hezbollah libanês e Guardas da Revolução do Irão atacam separadamente Israel - RTP",
+        "url": "https://www.rtp.pt/noticias/mundo/hezbollah-libanes-e-guardas-da-revolucao-do-irao-atacam-separadamente-israel_n1723973",
+        "category": "Mundo"
+      },
+      {
+        "title": "Gasóleo sobe 3 cêntimos e gasolina 1,7 na próxima semana na Madeira - dnoticias.pt",
+        "url": "https://www.dnoticias.pt/2026/3/6/483803-gasoleo-sobe-3-centimos-e-gasolina-17-na-proxima-semana-na-madeira/",
+        "category": "Negócios"
+      },
+      {
+        "title": "Qatar diz que conflito no Médio Oriente pode levar petróleo a 150 dólares e abalar economia global - SAPO",
+        "url": "https://sapo.pt/artigo/qatar-diz-que-conflito-no-medio-oriente-pode-levar-petroleo-a-150-dolares-e-abalar-economia-global-69aaab08809843ebb7740557",
+        "category": "Negócios"
+      },
+      {
+        "title": "Presidente executivo da Lufthansa considera que a proximidade de Madrid e Paris são ameaça ao hub de Lisboa - Expresso",
+        "url": "https://expresso.pt/economia/transportes/aviacao/2026-03-06-presidente-executivo-da-lufthansa-considera-que-a-proximidade-de-madrid-e-paris-sao-ameaca-ao-hub-de-lisboa-17347410",
+        "category": "Negócios"
+      },
+      {
+        "title": "Anthropic é oficialmente um risco para a segurança dos EUA, declarou o Pentágono - Pplware",
+        "url": "https://pplware.sapo.pt/inteligencia-artificial/anthropic-e-oficialmente-um-risco-para-a-seguranca-dos-eua-declarou-o-pentagono/",
+        "category": "Negócios"
+      },
+      {
+        "title": "Euromilhões: jackpot aumenta para 209 milhões de euros - A Bola",
+        "url": "https://www.abola.pt/noticias/euromilhoes-jackpot-aumenta-para-209-milhoes-de-euros-2026030622004244459",
+        "category": "Negócios"
+      },
+      {
+        "title": "Homem suicida-se após relacionamento amoroso com a IA - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/mundo/detalhe/homem-suicida-se-apos-relacionamento-amoroso-com-a-ia",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "O momento em que os EUA afundam navio porta-drones iraniano - CNN Portugal",
+        "url": "https://cnnportugal.iol.pt/guerra/irao/o-momento-em-que-os-eua-afundam-navio-porta-drones-iraniano/20260306/69aa34bbd34edcee7c618d01",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Troquei iPhone por Android e não volto até mudarem isto - inconveniente.pt",
+        "url": "https://inconveniente.pt/troquei-iphone-por-android-e-nao-volto-ate-mudarem-isto",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "OpenAI lança o GPT-5.4: IA mais avançada da empresa pode controlar o seu computador - Pplware",
+        "url": "https://pplware.sapo.pt/inteligencia-artificial/openai-lanca-o-gpt-5-4-ia-mais-avancada-da-empresa-pode-controlar-o-seu-computador/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Android: 5 definições que deves mudar já no teu telemóvel - inconveniente.pt",
+        "url": "https://inconveniente.pt/android-5-definicoes-que-deves-mudar-ja-no-teu-telemovel",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Antigo capitão do Man. City diagnosticado com doença neurológica grave - A Bola",
+        "url": "https://www.abola.pt/noticias/antigo-capitao-do-man-city-diagnosticado-com-doenca-neurologica-grave-2026030619103515469",
+        "category": "Ciência"
+      },
+      {
+        "title": "Descoberta uma das maiores necrópoles da Roma Antiga durante obras - Observador",
+        "url": "https://observador.pt/2026/03/06/descoberta-uma-das-maiores-necropoles-da-roma-antiga-durante-obras/",
+        "category": "Ciência"
+      },
+      {
+        "title": "Matrix estava certo? Cientista diz ter encontrado evidência física de que vivemos em uma simulação; entenda - O Globo",
+        "url": "https://oglobo.globo.com/mundo/epoca/noticia/2026/03/06/matrix-estava-certo-cientista-diz-ter-encontrado-evidencia-fisica-de-que-vivemos-em-uma-simulacao-entenda.ghtml",
+        "category": "Ciência"
+      },
+      {
+        "title": "As orcas \"Hannibal Lecter\" comiam os fígados dos tubarões. Agora, também são canibais - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/orcas-hannibal-lecter-canibais-730656",
+        "category": "Ciência"
+      },
+      {
+        "title": "SESARAM abre concurso para 27 novos médicos - dnoticias.pt",
+        "url": "https://www.dnoticias.pt/2026/3/6/483808-sesaram-prepara-contratacao-de-27-novos-medicos/",
+        "category": "Ciência"
+      },
+      {
+        "title": "Subir escadas faz bem? Personal explica os benefícios do hábito - Metrópoles",
+        "url": "https://www.metropoles.com/vida-e-estilo/subir-escadas-faz-bem-personal-explica-os-beneficios-do-habito",
+        "category": "Saúde"
+      },
+      {
+        "title": "Giro Saúde destaca Atlas Mundial da Obesidade, onda dos peptídeos para beleza e ações de saúde da mulher - Agência Fiocruz de Notícias",
+        "url": "https://agencia.fiocruz.br/giro-saude-destaca-atlas-mundial-da-obesidade-onda-dos-peptideos-para-beleza-e-acoes-de-saude-da",
+        "category": "Saúde"
+      },
+      {
+        "title": "Vacinação contra HPV chega a 86% entre meninas - Outras Palavras",
+        "url": "https://outraspalavras.net/outrasaude/vacinacao-contra-hpv-chega-a-86-entre-meninas/",
+        "category": "Saúde"
+      },
+      {
+        "title": "“Sintonize o seu sono”: uma talk para descobrir como dormir melhor - Renascença",
+        "url": "https://rr.pt/artigo/461882/sintonize-o-seu-sono-uma-talk-para-descobrir-como-dormir-melhor",
+        "category": "Saúde"
+      },
+      {
+        "title": "Os efeitos do café no cérebro e na saúde metabólica - Correio Braziliense",
+        "url": "https://www.correiobraziliense.com.br/webstories/2026/03/7369688-os-efeitos-do-cafe-no-cerebro-e-na-saude-metabolica.html",
+        "category": "Saúde"
+      },
+      {
+        "title": "Portugal chora António Lobo Antunes: adeus emocionado no Mosteiro dos Jerónimos ao escritor com muitos amigos e família - Flash.pt",
+        "url": "https://www.flash.pt/celebridades/nacional/detalhe/portugal-chora-antonio-lobo-antunes-adeus-emocionado-no-mosteiro-dos-jeronimos-ao-escritor-com-muitos-amigos-e-familia",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Ganso, a banda que nasceu nos corredores de liceus lisboetas, prepara concerto histórico no Coliseu - SAPO",
+        "url": "https://sapo.pt/artigo/ganso-a-banda-que-nasceu-nos-corredores-de-liceus-lisboetas-prepara-concerto-historico-no-coliseu-69aa82ae1de149ee798aff8a",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Porque é que um zoo está a dar fezes a uma cria de elefante - Público",
+        "url": "https://www.publico.pt/2026/03/06/p3/noticia/zoo-dar-fezes-cria-elefante-2167051",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Festival da Canção: Bandidos do Cante são os favoritos à vitória para os leitores da BLITZ - Expresso",
+        "url": "https://expresso.pt/blitz/2026-03-06-festival-da-cancao-bandidos-do-cante-sao-os-favoritos-a-vitoria-para-os-leitores-da-blitz-10c21a1c",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Nuno Markl anuncia novidade sobre recuperação: \"A 1.ª dormida em casa\" - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/fama/2950782/nuno-markl-anuncia-novidade-sobre-recuperacao-a-1-dormida-em-casa",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Sporting elimina Benfica e segue em frente na Champions de futsal - Público",
+        "url": "https://www.publico.pt/2026/03/06/desporto/noticia/sporting-vence-benfica-segue-frente-champions-futsal-2167144",
+        "category": "Desporto"
+      },
+      {
+        "title": "Benfica-FC Porto: 'Águias' procuram 'tri' que foge há mais de 40 anos - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/desporto/futebol/detalhe/benfica-fc-porto-aguias-procuram-tri-que-foge-ha-mais-de-40-anos",
+        "category": "Desporto"
+      },
+      {
+        "title": "Jorge Jesus revela que lesão de Cristiano Ronaldo é \"mais grave do que se pensava\" - Jornal de Notícias",
+        "url": "https://www.jn.pt/desporto/artigo/jorge-jesus-revela-que-lesao-de-cristiano-ronaldo-e-mais-grave-do-que-se-pensava/18059231",
+        "category": "Desporto"
+      },
+      {
+        "title": "Mais processos disciplinares: Villas-Boas, Varandas e Luis Suárez - SAPO",
+        "url": "https://sapo.pt/artigo/mais-processos-disciplinares-villas-boas-varandas-e-luis-suarez-69ab300646e912c62d4d364d",
+        "category": "Desporto"
+      },
+      {
+        "title": "Real Madrid multado pela UEFA por comportamento racista de adeptos frente ao Benfica - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/desporto/futebol/detalhe/real-madrid-multado-pela-uefa-por-comportamento-racista-de-adeptos-frente-ao-benfica",
+        "category": "Desporto"
+      }
+    ]
+  },
+  {
     "title": "2026-03-05 Guerra gasóleo e escândalo nas escolas",
     "description": "Resumo das principais notícias do dia 2026-03-05 (edição Portugal).",
     "pub_date": "2026-03-06T01:00:00+00:00",
