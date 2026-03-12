@@ -1,5 +1,242 @@
 [
   {
+    "title": "2026-03-11 Mísseis rápidos e a nossa justiça lenta",
+    "description": "Resumo das principais notícias do dia 2026-03-11 (edição Portugal).",
+    "pub_date": "2026-03-12T01:00:00+00:00",
+    "url": "https://archive.org/download/news-podcast-gonced8/2026-03-11.m4a",
+    "length": 39167960,
+    "date": "2026-03-11",
+    "duration_seconds": 1217,
+    "episode_type": "full",
+    "articles": [
+      {
+        "title": "Montenegro deu o primeiro passo para acabar com a reforma laboral | Podcast Soundbite - Público",
+        "url": "https://www.publico.pt/2026/03/11/politica/noticia/montenegro-deu-passo-acabar-reforma-laboral-2167590",
+        "category": "Principal"
+      },
+      {
+        "title": "Israel lança nova onda de ataques contra o Líbano e garante estar preparado para continuar a guerra - SIC Notícias",
+        "url": "https://sicnoticias.pt/especiais/tensao-eua-irao/2026-03-11-navio-porta-contentores-atingido-perto-do-estreito-de-ormuz-trump-da-permissao-a-selecao-iraniana-4be2cc51",
+        "category": "Principal"
+      },
+      {
+        "title": "Autarcas criticam Castro Almeida por \"passa culpas\" nos atrasos dos apoios: \"É vergonhoso\" - Expresso",
+        "url": "https://expresso.pt/tempestades/2026-03-11-autarcas-criticam-castro-almeida-por-passa-culpas-nos-atrasos-dos-apoios-e-vergonhoso-7635bb21",
+        "category": "Principal"
+      },
+      {
+        "title": "Portugal vai libertar 2 milhões de barris de petróleo das suas reservas estratégicas - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/energia/detalhe/portugal-vai-libertar-2-milhoes-de-barris-de-petroleo-das-suas-reservas-estrategicas",
+        "category": "Principal"
+      },
+      {
+        "title": "Sócrates está a utilizar um mecanismo \"para um fim que a lei nunca previu que fosse utilizado\". Mas há uma solução e está na mão dos juízes - CNN Portugal",
+        "url": "https://cnnportugal.iol.pt/socrates/advogados-socrates/socrates-esta-a-utilizar-um-mecanismo-para-um-fim-que-a-lei-nunca-previu-que-fosse-utilizado-mas-ha-uma-solucao-e-esta-na-mao-dos-juizes/20260311/69b17ba6d34edcee7c61c06a",
+        "category": "Principal"
+      },
+      {
+        "title": "Portugal pode garantir já hoje três equipas na Champions em 2027/2028 - A Bola",
+        "url": "https://www.abola.pt/noticias/portugal-pode-garantir-ja-hoje-tres-equipas-na-champions-em-20272028-2026031113364682883",
+        "category": "Portugal"
+      },
+      {
+        "title": "Portugal vai libertar dois milhões de barris de petróleo - Observador",
+        "url": "https://observador.pt/2026/03/11/agencia-internacional-de-energia-liberta-400-milhoes-de-barris-de-petroleo-portugal-contribui-com-dois-milhoes-das-suas-reservas/",
+        "category": "Portugal"
+      },
+      {
+        "title": "Montenegro anuncia que Portugal vai disponibilizar 10% das reservas de petróleo - Diário de Notícias",
+        "url": "https://www.dn.pt/pol%C3%ADtica/montenegro-anuncia-que-portugal-vai-disponibilizar-10-das-reservas-de-petrleo",
+        "category": "Portugal"
+      },
+      {
+        "title": "Portugal tem 1,56 milhões de toneladas de reservas de produtos petrolíferos - SAPO",
+        "url": "https://sapo.pt/artigo/portugal-tem-1-56-milhoes-de-toneladas-de-reservas-de-produtos-petroliferos-69b1c0cc9009c4d5619180fc",
+        "category": "Portugal"
+      },
+      {
+        "title": "Angélica Salvador: saiba quem é a quarta mulher a conquistar uma estrela Michelin em Portugal - SÁBADO",
+        "url": "https://www.sabado.pt/gps/sabores/detalhe/angelica-salvador-saiba-quem-e-a-quarta-mulher-a-conquistar-uma-estrela-michelin-em-portugal",
+        "category": "Portugal"
+      },
+      {
+        "title": "Irão sobe o tom das ameaças: “Esperem 200 dólares por barril” de petróleo | Estreito de Ormuz - Público",
+        "url": "https://www.publico.pt/2026/03/11/mundo/noticia/irao-sobe-tom-ameacas-esperem-200-dolares-barril-2167577",
+        "category": "Mundo"
+      },
+      {
+        "title": "Ou a guerra acaba agora ou vai ser tudo mais caro | Podcast P24 - Público",
+        "url": "https://www.publico.pt/2026/03/11/economia/noticia/guerra-acaba-vai-caro-2167457",
+        "category": "Mundo"
+      },
+      {
+        "title": "Giorgia Meloni acusa EUA e Israel de terem violado direito internacional - TSF",
+        "url": "https://www.tsf.pt/mundo/artigo/giorgia-meloni-acusa-eua-e-israel-de-terem-violado-direito-internacional/18060844",
+        "category": "Mundo"
+      },
+      {
+        "title": "Forças iranianas vão atacar bancos e centros financeiros na região do Médio Oriente - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/mais-cm/especiais/conflito-no-medio-oriente/detalhe/20260311-120441-forcas-iranianas-vao-atacar-bancos-e-centros-financeiros-na-regiao-do-medio-oriente",
+        "category": "Mundo"
+      },
+      {
+        "title": "Trump garante que Estados Unidos destruíram 28 navios lança-minas iranianos - Diário de Notícias",
+        "url": "https://www.dn.pt/internacional/trump-garante-que-estados-unidos-destruram-28-navios-lana-minas-iranianos",
+        "category": "Mundo"
+      },
+      {
+        "title": "Uma Europa “impotente” face à subida de preços de petróleo e gás – e há solução “óbvia” - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/um-europa-impotente-face-a-subida-de-precos-de-petroleo-e-gas-e-ha-solucao-obvia-731564",
+        "category": "Negócios"
+      },
+      {
+        "title": "Lagarde fará “tudo o que for necessário”, banqueiro eslovaco aponta à subida de juros - Público",
+        "url": "https://www.publico.pt/2026/03/11/economia/noticia/lagarde-fara-necessario-banqueiro-eslovaco-aponta-subida-juros-2167505",
+        "category": "Negócios"
+      },
+      {
+        "title": "Mota-Engil quer ter mais três incineradoras até 2030 e comercializar gás - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/construcao/detalhe/mota-engil-quer-ter-mais-tres-incineradoras-ate-2030-e-comercializar-gas",
+        "category": "Negócios"
+      },
+      {
+        "title": "Euribor disparam com guerra no Irão e vão agravar prestação da casa - ECO",
+        "url": "https://eco.sapo.pt/2026/03/11/euribor-disparam-com-guerra-no-irao-e-vao-agravar-prestacao-da-casa/",
+        "category": "Negócios"
+      },
+      {
+        "title": "\"É engraçado\" ver Macron e von der Leyen a defenderem a energia nuclear: \"Não temos petróleo mas temos ideias\" - CNN Portugal",
+        "url": "https://cnnportugal.iol.pt/nuclear/energia-nuclear/e-engracado-ver-macron-e-von-der-leyen-a-defenderem-a-energia-nuclear-nao-temos-petroleo-mas-temos-ideias/20260311/69b04d9bd34e28842c819847",
+        "category": "Negócios"
+      },
+      {
+        "title": "SIS lança alerta: Contas de WhatsApp e Signal estão a ser atacadas por \"Estado estrangeiro\" - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/portugal/detalhe/sis-lanca-alerta-contas-de-whatsapp-e-signal-estao-a-ser-atacadas-por-estado-estrangeiro",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Microsoft mostra as primeiras imagens da nova consola Xbox - Eurogamer.pt",
+        "url": "https://www.eurogamer.pt/microsoft-mostra-as-primeiras-imagens-da-nova-consola-xbox",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Drones caem perto do aeroporto do Dubai. Há quatro feridos - SAPO",
+        "url": "https://sapo.pt/artigo/drones-caem-perto-do-aeroporto-do-dubai-ha-quatro-feridos-69b13ac4fb85af8e6a201891",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Hezbollah e Irão lançam mais de 100 mísseis e drones contra Israel. Telavive já retaliou - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/mais-cm/especiais/conflito-no-medio-oriente/detalhe/hezbollah-e-irao-lancam-mais-de-100-misseis-e-drones-contra-israel-telavive-ja-retaliou",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Thales cria “escudo” de defesa aérea com IA capaz de detetar ameaças a 5.000 km - Executive Digest",
+        "url": "https://executivedigest.sapo.pt/thales-cria-escudo-de-defesa-aerea-com-ia-capaz-de-detetar-ameacas-a-5-000-km/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "\"Há forças que sistematicamente matam a hipótese de crescer em Portugal\" - SAPO",
+        "url": "https://sapo.pt/artigo/ha-forcas-que-sistematicamente-matam-a-hipotese-de-crescer-em-portugal-69b0a3c727f308e9b1a61ffd",
+        "category": "Ciência"
+      },
+      {
+        "title": "Moeda de 2.000 anos foi usada por engano para comprar passagem de ônibus na Inglaterra - Globo",
+        "url": "https://revistagalileu.globo.com/ciencia/arqueologia/noticia/2026/03/moeda-fenicia-de-2000-anos-foi-usada-como-passagem-de-onibus-na-inglaterra.ghtml",
+        "category": "Ciência"
+      },
+      {
+        "title": "Tempestade solar provocou auroras raras na Terra e caos elétrico em Marte - Tek Notícias",
+        "url": "https://tek.sapo.pt/noticias/ciencia/artigos/tempestade-solar-provocou-auroras-raras-na-terra-e-caos-eletrico-em-marte",
+        "category": "Ciência"
+      },
+      {
+        "title": "Até pintainhos com 3 dias de idade são suscetíveis ao efeito bouba-kiki - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/pintainhos-3-dias-idade-efeito-bouba-kiki-731505",
+        "category": "Ciência"
+      },
+      {
+        "title": "Vivemos todos dentro de uma \"panqueca\" - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/vivemos-todos-dentro-de-uma-panqueca-731562",
+        "category": "Ciência"
+      },
+      {
+        "title": "Medicina preventiva e personalizada do cancro da mama na mira da Lusíadas Saúde e da Multicare - Marketeer",
+        "url": "https://marketeer.sapo.pt/medicina-preventiva-e-personalizada-do-cancro-da-mama-na-mira-da-lusiadas-saude-e-da-multicare/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Perda de peso: procura por medicamentos para emagrecer aumenta no Brasil - Patos Já",
+        "url": "https://www.patosja.com.br/saude/perda-de-peso-procura-por-medicamentos-para-emagrecer-aumenta-no-brasil%C2%A0",
+        "category": "Saúde"
+      },
+      {
+        "title": "É possível formar novas células cerebrais? O debate poderá revelar o segredo dos super-idosos - National Geographic Portugal",
+        "url": "https://www.nationalgeographic.pt/ciencia/possivel-formar-novas-celulas-cerebrais-debate-podera-revelar-segredo-super-idosos_6933",
+        "category": "Saúde"
+      },
+      {
+        "title": "Gestão do stress parental pode reduzir risco de obesidade infantil - e-global.pt",
+        "url": "https://e-global.pt/noticia/vida/medicina-saude-e-alimentacao/gestao-do-stress-parental-pode-reduzir-risco-de-obesidade-infantil/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Mortes associadas ao álcool entre mulheres sobem 20% em dez anos - Agora RN",
+        "url": "https://agorarn.com.br/saude/mortes-associadas-ao-alcool-entre-mulheres-sobem-20-em-dez-anos/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Choque total! João acerta em cheio no segredo de Diogo e há uma reação que não passou despercebida - TVI",
+        "url": "https://tvi.iol.pt/secretstory/joao/diogo/choque-total-joao-acerta-em-cheio-no-segredo-de-diogo-e-ha-uma-reacao-que-nao-passou-despercebida",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Luíza Abreu e João Moura Caetano confirmam sexo e nome do bebé - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/fama/2953617/luiza-abreu-e-joao-moura-caetano-confirmam-sexo-e-nome-do-bebe",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Expulsão inesperada no \"Secret Story\" deixa concorrentes de queixo caído - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/fama/2953584/expulsao-inesperada-no-secret-story-deixa-concorrentes-de-queixo-caido",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "\"Boa sorte com os prémios\": Karla Sofía Gascón reage à polémica de Timothée Chalamet - SAPO",
+        "url": "https://sapo.pt/artigo/boa-sorte-com-os-premios-karla-sofia-gascon-reage-a-polemica-de-timothee-chalamet-69b13f5f9888f0cc7410e500",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Harvey Weinstein reage ao romance da ex-mulher com Adrien Brody e descreve dureza da prisão - Jornal de Notícias",
+        "url": "https://www.jn.pt/pessoas/artigo/harvey-weinstein-reage-ao-romance-da-ex-mulher-com-adrien-brody-e-descreve-dureza-da-prisao/18060859",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "SC Braga é favorito? Portugueses têm péssimo histórico nas visitas à Hungria - zerozero.pt",
+        "url": "https://www.zerozero.pt/noticias/sc-braga-e-favorito-portugueses-tem-pessimo-historico-nas-visitas-a-hungria/1071319",
+        "category": "Desporto"
+      },
+      {
+        "title": "Irão ameaça com boicote histórico ao Mundial: as consequências e os possíveis substitutos - Record",
+        "url": "https://www.record.pt/internacional/competicoes-de-selecoes/mundial/mundial-2026/detalhe/irao-ameaca-com-boicoite-historico-ao-mundial-as-consequencias-e-os-possiveis-substitutos",
+        "category": "Desporto"
+      },
+      {
+        "title": "Sporting fora da Taça da Liga: não teve peito para o (outro) leão - A Bola",
+        "url": "https://www.abola.pt/noticias/sporting-fora-da-taca-da-liga-nao-teve-peito-para-o-outro-leao-2026031123122685242",
+        "category": "Desporto"
+      },
+      {
+        "title": "Farioli confirma um regresso ao onze e recorda declaração de Mourinho - A Bola",
+        "url": "https://www.abola.pt/noticias/farioli-confirma-um-regresso-ao-onze-e-recorda-declaracao-de-mourinho-2026031117153843656",
+        "category": "Desporto"
+      },
+      {
+        "title": "Do sonho ao pesadelo em 17 minutos: a desastrosa estreia de Kinsky na Liga dos Campeões - SAPO",
+        "url": "https://sapo.pt/artigo/do-sonho-ao-pesadelo-em-17-minutos-a-desastrosa-estreia-de-kinsky-na-liga-dos-campeoes-69b13b95c24867070567ac5f",
+        "category": "Desporto"
+      }
+    ]
+  },
+  {
     "title": "2026-03-10 Guerra em Ormuz e OVNI no Porto",
     "description": "Resumo das principais notícias do dia 2026-03-10 (edição Portugal).",
     "pub_date": "2026-03-11T01:00:00+00:00",
