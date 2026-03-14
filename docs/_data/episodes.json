@@ -1,5 +1,242 @@
 [
   {
+    "title": "2026-03-13 Xadrez do petróleo e soldados robôs",
+    "description": "Resumo das principais notícias do dia 2026-03-13 (edição Portugal).",
+    "pub_date": "2026-03-14T01:00:00+00:00",
+    "url": "https://archive.org/download/news-podcast-gonced8/2026-03-13.m4a",
+    "length": 44469423,
+    "date": "2026-03-13",
+    "duration_seconds": 1382,
+    "episode_type": "full",
+    "articles": [
+      {
+        "title": "TC tira o tapete a Montenegro: os clientes e as contas bancárias da Spinumviva passam a constar na sua declaração pública de interesses - Expresso",
+        "url": "https://expresso.pt/politica/spinumviva/2026-03-13-tc-tira-o-tapete-a-montenegro-os-clientes-e-as-contas-bancarias-da-spinumviva-passam-a-constar-na-sua-declaracao-publica-de-interesses-e77406c4",
+        "category": "Principal"
+      },
+      {
+        "title": "Trump ameaça atacar estrutura petrolífera se Irão interferir com navegação no estreito de Ormuz - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/economia/mundo/detalhe/soldado-frances-morre-na-guerra-do-medio-oriente-drone-faz-duas-vitimas-no-oma",
+        "category": "Principal"
+      },
+      {
+        "title": "\"Um erro\". Alemanha critica EUA por suspensão de sanções a petróleo russo - RTP",
+        "url": "https://www.rtp.pt/noticias/mundo/um-erro-alemanha-critica-eua-por-suspensao-de-sancoes-a-petroleo-russo_n1726135",
+        "category": "Principal"
+      },
+      {
+        "title": "Miguel Loureiro assume Teatro do Bairro Alto, Anabela Valente dirige Museu do Aljube | Política Cultural - Público",
+        "url": "https://www.publico.pt/2026/03/13/culturaipsilon/noticia/miguel-loureiro-anabela-valente-sao-novos-directores-tba-museu-aljube-2167813",
+        "category": "Principal"
+      },
+      {
+        "title": "Novo líder supremo do Irão está ferido e provavelmente desfigurado - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/mais-cm/especiais/conflito-no-medio-oriente/detalhe/novo-lider-supremo-esta-ferido-e-provavelmente-desfigurado",
+        "category": "Principal"
+      },
+      {
+        "title": "Portugal continua a receber crude como se não houvesse guerra no Irão. Mas nem por isso escapa ao aumento dos combustíveis - CNN Portugal",
+        "url": "https://cnnportugal.iol.pt/porto-de-sines/combustiveis/portugal-continua-a-receber-crude-como-se-nao-houvesse-guerra-no-irao-mas-nem-por-isso-escapa-ao-aumento-dos-combustiveis/20260313/69b3e598d34e28842c81b36c",
+        "category": "Portugal"
+      },
+      {
+        "title": "Mário Centeno sai do Banco de Portugal e passa à reforma - ECO",
+        "url": "https://eco.sapo.pt/2026/03/13/mario-centeno-sai-do-banco-de-portugal-e-passa-a-reforma/",
+        "category": "Portugal"
+      },
+      {
+        "title": "Mário Centeno deixa Banco de Portugal e passa à reforma - SIC Notícias",
+        "url": "https://sicnoticias.pt/pais/2026-03-13-mario-centeno-deixa-banco-de-portugal-em-definitivo-e-passa-a-reforma-f48cd5d3",
+        "category": "Portugal"
+      },
+      {
+        "title": "Mário Centeno reformado do Banco de Portugal - Expresso",
+        "url": "https://expresso.pt/economia/2026-03-13-mario-centeno-reformado-do-banco-de-portugal-6278d70e",
+        "category": "Portugal"
+      },
+      {
+        "title": "A aldeia junto à fronteira de Portugal com 700 habitantes que têm uma língua própria - nit.pt",
+        "url": "https://www.nit.pt/fora-de-casa/viagens/a-aldeia-junto-a-fronteira-de-portugal-com-700-habitantes-que-tem-uma-lingua-propria",
+        "category": "Portugal"
+      },
+      {
+        "title": "O Papa: os cristãos responsáveis pelos conflitos armados fazem um exame de consciência? - Vatican News",
+        "url": "https://www.vaticannews.va/pt/papa/news/2026-03/papa-leao-xiv-curso-penitenciaria-apostolica-pecato-guerra.html",
+        "category": "Mundo"
+      },
+      {
+        "title": "A reação de Macron à primeira baixa francesa. \"Guerra no Irão não justifica tais ataques\" - RTP",
+        "url": "https://www.rtp.pt/noticias/mundo/a-reacao-de-macron-a-primeira-baixa-francesa-guerra-no-irao-nao-justifica-tais-ataques_n1725981",
+        "category": "Mundo"
+      },
+      {
+        "title": "EUA oferecem até 8,6 milhões de euros em troca de informações sobre líderes do Corpo da Guarda Revolucionária do Irão - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/mais-cm/especiais/conflito-no-medio-oriente/detalhe/eua-oferecem-ate-8-6-milhoes-de-euros-em-troca-de-informacoes-sobre-lideres-do-corpo-da-guarda-revolucionaria-do-irao",
+        "category": "Mundo"
+      },
+      {
+        "title": "Juiz dos EUA bloqueia intimações da Fed relacionadas com investigação a Powell - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/economia/politica-monetaria/detalhe/juiz-dos-eua-bloqueia-intimacoes-da-fed-relacionadas-com-investigacao-a-powell",
+        "category": "Mundo"
+      },
+      {
+        "title": "Orbán acusa Ucrânia de ameaçar a sua família - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/mundo/detalhe/orban-acusa-ucrania-de-ameacar-a-sua-familia",
+        "category": "Mundo"
+      },
+      {
+        "title": "Europa fecha segunda semana consecutiva de perdas. Stoxx 600 perdeu 6% desde início da guerra - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/mercados/mercados-num-minuto/detalhe/escalada-do-conflito-no-irao-pinta-pracas-mundiais-de-vermelho-europa-aponta-para-perdas",
+        "category": "Negócios"
+      },
+      {
+        "title": "Juiz arquiva investigações contra Powell - SAPO",
+        "url": "https://sapo.pt/artigo/juiz-arquiva-investigacoes-contra-powell-69b46dd0a5584ea5f6152f0c",
+        "category": "Negócios"
+      },
+      {
+        "title": "Trabalhadores do Novobanco recebem prémio da venda ao BPCE em maio - ECO",
+        "url": "https://eco.sapo.pt/2026/03/13/trabalhadores-do-novobanco-recebem-premio-da-venda-ao-bpce-em-maio/",
+        "category": "Negócios"
+      },
+      {
+        "title": "Ryanair fica com avião penhorado depois de recusar pagar 890 euros de indemnização a passageira - CNN Portugal",
+        "url": "https://cnnportugal.iol.pt/viagens/ryanair/ryanair-fica-com-aviao-penhorado-depois-de-recusar-pagar-890-euros-de-indemnizacao-a-passageira/20260313/69b3f9c1d34e28842c81b542",
+        "category": "Negócios"
+      },
+      {
+        "title": "Presidente polaco rejeita programa militar SAFE. “Nunca assinarei uma lei que viole a nossa soberania” - ECO",
+        "url": "https://eco.sapo.pt/2026/03/12/presidente-polaco-rejeita-programa-militar-safe-nunca-assinarei-uma-lei-que-viole-a-nossa-soberania/",
+        "category": "Negócios"
+      },
+      {
+        "title": "Escola privada em Lisboa utilizou sistema de reconhecimento facial de crianças - Público",
+        "url": "https://www.publico.pt/2026/03/13/sociedade/noticia/escola-privada-lisboa-utilizou-sistema-reconhecimento-facial-criancas-2167665",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Repetem-se os falsos alarmes de fuga de gás na escola - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/sociedade/detalhe/repetem-se-os-falsos-alarmes-de-fuga-de-gas-na-escola",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Soldados-robôs já foram enviados para a Ucrânia - Diário de Notícias",
+        "url": "https://www.dn.pt/internacional/soldados-robs-j-foram-enviados-para-a-ucrnia",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Apple revela longevidade do MacBook Neo e define limite de ciclos da bateria - Pplware",
+        "url": "https://pplware.sapo.pt/apple/apple-revela-longevidade-do-macbook-neo-e-define-limite-de-ciclos-da-bateria/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Google Maps recebe duas grandes novidades potenciadas pela inteligência artificial do Gemini - Tek Notícias",
+        "url": "https://tek.sapo.pt/mobile/apps/artigos/google-maps-recebe-duas-grandes-novidades-potenciadas-pela-inteligencia-artificial-do-gemini",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Por que razão os alimentos ultraprocessados são tão maus? - Público",
+        "url": "https://www.publico.pt/2026/03/13/ciencia/ensaio/razao-alimentos-ultraprocessados-sao-tao-maus-2167760",
+        "category": "Ciência"
+      },
+      {
+        "title": "Projeto de espelhos no Espaço para refletir o Sol à noite aguarda fase de aprovação decisiva - Tek Notícias",
+        "url": "https://tek.sapo.pt/noticias/ciencia/artigos/projeto-de-espelhos-no-espaco-para-refletir-o-sol-a-noite-aguarda-fase-de-aprovacao-decisiva",
+        "category": "Ciência"
+      },
+      {
+        "title": "Portugal procura segundo título europeu de râguebi contra a sua 'besta negra' - SAPO",
+        "url": "https://sapo.pt/artigo/portugal-procura-segundo-titulo-europeu-de-raguebi-contra-a-sua-besta-negra-69b3d840214698aa91048961",
+        "category": "Ciência"
+      },
+      {
+        "title": "Descoberta extraordinária: um novo mundo acaba de ser encontrado no nosso Sistema Solar - Jornal Inside",
+        "url": "https://jornalinside.com/descoberta-extraordinaria-um-novo-mundo-acaba-de-ser-encontrado-no-nosso-sistema-solar/",
+        "category": "Ciência"
+      },
+      {
+        "title": "São estes hábitos que o estão a deixar nervoso, alerta neurologista - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/lifestyle/2954917/sao-estes-habitos-que-o-estao-a-deixar-nervoso-alerta-neurologista",
+        "category": "Ciência"
+      },
+      {
+        "title": "AFP quer vacina de dose elevada contra a gripe para maiores de 65 anos - HealthNews",
+        "url": "https://healthnews.pt/2026/03/13/afp-quer-vacina-de-dose-elevada-contra-a-gripe-para-maiores-de-65-anos/",
+        "category": "Saúde"
+      },
+      {
+        "title": "The Lancet valida técnica pioneira que aplica células-estaminais em fetos com espinha bífida - HealthNews",
+        "url": "https://healthnews.pt/2026/03/13/the-lancet-valida-tecnica-pioneira-que-aplica-celulas-estaminais-em-fetos-com-espinha-bifida/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Medicamentos ampliam opções no tratamento da obesidade - Acreaovivo.com",
+        "url": "https://www.acreaovivo.com/noticia/195035/medicamentos-ampliam-opcoes-no-tratamento-da-obesidade",
+        "category": "Saúde"
+      },
+      {
+        "title": "Campanha da Liga Portuguesa Contra o Cancro quer quebrar silêncio sobre o HPV - diariodosul.pt",
+        "url": "https://diariodosul.pt/2026/03/13/campanha-da-liga-portuguesa-contra-o-cancro-quer-quebrar-silencio-sobre-o-hpv/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Lidar com pessoas irritantes pode acelerar o envelhecimento - dw.com",
+        "url": "https://www.dw.com/pt-br/lidar-com-pessoas-irritantes-pode-acelerar-o-envelhecimento/a-76352691",
+        "category": "Saúde"
+      },
+      {
+        "title": "Insultos, agressões e ameaças! Um dos melhores chefs do mundo demite-se após denúncias - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/vidas/ultimas/detalhe/insultos-agressoes-e-ameacas-um-dos-melhores-chefs-do-mundo-demite-se-apos-denuncias",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Depois da mãe, a filha! Saiba quanto custa o vestido que Maria Margarida Seguro usou na tomada de posse do pai - flash.pt",
+        "url": "https://www.flash.pt/moda-e-beleza/detalhe/depois-da-mae-a-filha-saiba-quanto-custa-o-vestido-que-maria-margarida-seguro-usou-na-tomada-de-posse-do-pai",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Diana Chaves e César Peixoto à beira do divórcio? Os astros alertam para \"algum esforço no relacionamento\" - flash.pt",
+        "url": "https://www.flash.pt/celebridades/nacional/detalhe/diana-chaves-e-cesar-peixoto-a-beira-do-divorcio-os-astros-alertam-para-algum-esforco-no-relacionamento",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Tão pequenina que cabe no lavatório: Ana Guiomar partilha o primeiro banho da pequena Emília - Record",
+        "url": "https://www.record.pt/fora-de-campo/pets-and-company/detalhe/tao-pequenina-que-cabe-no-lavatorio-ana-guiomar-partilha-o-primeiro-banho-da-pequena-emilia",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Estado paga três mil euros mensais para centro temporário. Ana Paula e quatro filhos continuam num quarto - Público",
+        "url": "https://www.publico.pt/2026/03/13/sociedade/noticia/estado-paga-tres-mil-euros-mensais-centro-temporario-ana-paula-quatro-filhos-continuam-quarto-2167299",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "SC Braga garante viagem inédita para a final da Taça - A Bola",
+        "url": "https://www.abola.pt/noticias/sc-braga-garante-viagem-inedita-para-a-final-da-taca-2026031322143438035",
+        "category": "Desporto"
+      },
+      {
+        "title": "FC Porto-Sporting, 6-0: Dragão insaciável chega à meia dúzia - SAPO",
+        "url": "https://sapo.pt/artigo/fc-porto-sporting-6-0-dragao-insaciavel-chega-a-meia-duzia-69b474e8214698aa913219a6",
+        "category": "Desporto"
+      },
+      {
+        "title": "Capitão do Sporting firme e confiante: «Trouxe mala para dois dias» - A Bola",
+        "url": "https://www.abola.pt/noticias/capitao-do-sporting-firme-e-confiante-trouxe-mala-para-dois-dias-2026031317514589413",
+        "category": "Desporto"
+      },
+      {
+        "title": "Prisão preventiva para ex-jogador do FC Porto e um membro dos Super Dragões detidos em operação no Bairro do Cerco - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/portugal/detalhe/prisao-preventiva-para-ex-jogador-do-fc-porto-e-um-membro-dos-super-dragoes-detidos-em-operacao-no-bairro-do-cerco",
+        "category": "Desporto"
+      },
+      {
+        "title": "Russell não deu hipóteses aos rivais na qualificação para o sprint na China - A Bola",
+        "url": "https://www.abola.pt/noticias/russell-nao-deu-hipoteses-aos-rivais-na-qualificacao-para-o-sprint-na-china-2026031308203785575",
+        "category": "Desporto"
+      }
+    ]
+  },
+  {
     "title": "2026-03-12 Guerra no Irão e diagnóstico de Alzheimer",
     "description": "Resumo das principais notícias do dia 2026-03-12 (edição Portugal).",
     "pub_date": "2026-03-13T01:00:00+00:00",
