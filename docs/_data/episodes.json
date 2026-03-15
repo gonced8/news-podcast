@@ -1,5 +1,242 @@
 [
   {
+    "title": "2026-03-14 Ataque no Irão sobe a sua prestação",
+    "description": "Resumo das principais notícias do dia 2026-03-14 (edição Portugal).",
+    "pub_date": "2026-03-15T01:00:00+00:00",
+    "url": "https://archive.org/download/news-podcast-gonced8/2026-03-14.m4a",
+    "length": 28942635,
+    "date": "2026-03-14",
+    "duration_seconds": 899,
+    "episode_type": "full",
+    "articles": [
+      {
+        "title": "Reeleição de Carneiro. Eleições diretas no PS terminam este sábado com candidato único - RTP",
+        "url": "https://www.rtp.pt/noticias/politica/reeleicao-de-carneiro-eleicoes-diretas-no-ps-terminam-este-sabado-com-candidato-unico_n1726263",
+        "category": "Principal"
+      },
+      {
+        "title": "Montenegro não devia ter usado serviços jurídicos do Estado, dizem especialistas - Público",
+        "url": "https://www.publico.pt/2026/03/14/politica/noticia/montenegro-nao-usado-servicos-juridicos-estado-especialistas-2167930",
+        "category": "Principal"
+      },
+      {
+        "title": "Presidente Seguro só falou dois dias, mas o que disse já produziu efeitos - Público",
+        "url": "https://www.publico.pt/2026/03/14/politica/noticia/presidente-seguro-so-falou-dois-dias-ja-produziu-efeitos-2167844",
+        "category": "Principal"
+      },
+      {
+        "title": "Estados Unidos atacam “ilha do petróleo” do Irão: mais uma noite de guerra no Médio Oriente - Expresso",
+        "url": "https://expresso.pt/medio-oriente/conflito/2026-03-14-estados-unidos-atacam-ilha-do-petroleo-do-irao-mais-uma-noite-de-guerra-no-medio-oriente-36c62c68",
+        "category": "Principal"
+      },
+      {
+        "title": "Eleições Sporting: Frederico Varandas arrasador ganha com 89,47% - A Bola",
+        "url": "https://www.abola.pt/noticias/eleicoes-sporting-frederico-varandas-arrasador-ganha-com-8947porcento-2026031422542059596",
+        "category": "Principal"
+      },
+      {
+        "title": "Imagem surreal! E se isto acontecesse em Portugal com Pinheiro ou Veríssimo? - A Bola",
+        "url": "https://www.abola.pt/video/imagem-surreal-e-se-isto-acontecesse-em-portugal-com-pinheiro-ou-verissimo-2026031417553042658",
+        "category": "Portugal"
+      },
+      {
+        "title": "Portugal vai voltar a ficar às escuras durante uma hora - nit.pt",
+        "url": "https://www.nit.pt/fora-de-casa/na-cidade/portugal-vai-voltar-a-ficar-as-escuras-durante-uma-hora",
+        "category": "Portugal"
+      },
+      {
+        "title": "Turismo de Portugal apoia 12 projetos turísticos no interior com investimento global de 11M€ - SAPO",
+        "url": "https://sapo.pt/artigo/turismo-de-portugal-apoia-12-projetos-turisticos-no-interior-com-investimento-global-de-11m-69b5b06f3d53858f44e72fd1",
+        "category": "Portugal"
+      },
+      {
+        "title": "“Careca” e os filhos de Lula e Bolsonaro: a fraude de milhões com escala em Portugal | Investigação - Público",
+        "url": "https://www.publico.pt/2026/03/14/sociedade/investigacao/careca-filhos-lula-bolsonaro-fraude-mil-milhoes-escala-portugal-2167820",
+        "category": "Portugal"
+      },
+      {
+        "title": "Único artesão que faz 'panu di téra' em Portugal defende ensino e alerta para imitações - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/sociedade/detalhe/unico-artesao-que-faz-panu-di-tera-em-portugal-defende-ensino-e-alerta-para-imitacoes",
+        "category": "Portugal"
+      },
+      {
+        "title": "Coreia do Norte disparou uma dezena de mísseis, segundo Seul - SIC Notícias",
+        "url": "https://sicnoticias.pt/mundo/2026-03-14-coreia-do-norte-disparou-uma-dezena-de-misseis-segundo-seul-16cf2547",
+        "category": "Mundo"
+      },
+      {
+        "title": "Irão apela aos países vizinhos que expulsem os norte-americanos da região - SAPO",
+        "url": "https://sapo.pt/artigo/irao-apela-aos-paises-vizinhos-que-expulsem-os-norte-americanos-da-regiao-69b5d89ce4b4028ed27a000d",
+        "category": "Mundo"
+      },
+      {
+        "title": "Morreu Jürgen Habermas, incansável pensador da democracia e das suas crises - Público",
+        "url": "https://www.publico.pt/2026/03/14/culturaipsilon/noticia/morreu-jurgen-habermas-incansavel-pensador-democracia-crises-2167922",
+        "category": "Mundo"
+      },
+      {
+        "title": "Irão ataca agências do Citibank nos Emirados Árabes Unidos e Bahrein e ameaça mais empresas dos EUA - SAPO",
+        "url": "https://sapo.pt/artigo/irao-ataca-agencias-do-citibank-nos-emirados-arabes-unidos-e-bahrein-e-ameaca-mais-empresas-dos-eua-69b5b1003d53858f44e77b48",
+        "category": "Mundo"
+      },
+      {
+        "title": "Bolsonaro apresenta agravamento da função renal e continua nos cuidados intensivos - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/mundo/detalhe/bolsonaro-apresenta-insuficiencia-renal-e-continua-nos-cuidados-intensivos",
+        "category": "Mundo"
+      },
+      {
+        "title": "Vem aí agravamento? Como a Euribor pode influenciar a prestação da casa - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/economia/2955160/vem-ai-agravamento-como-a-euribor-pode-influenciar-a-prestacao-da-casa",
+        "category": "Negócios"
+      },
+      {
+        "title": "Mota-Engil defende-se nos Estados Unidos e diz que cumpre \"todas as regras e requisitos\" - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/detalhe/mota-engil-defende-se-nos-estados-unidos-e-diz-que-cumpre-todas-as-regras-e-requisitos",
+        "category": "Negócios"
+      },
+      {
+        "title": "Negócio fechado! Francisco Pedro Balsemão cumpre desejo que o pai não conseguiu realizar antes de morrer - flash.pt",
+        "url": "https://www.flash.pt/celebridades/detalhe/negocio-fechado-francisco-pedro-balsemao-cumpre-desejo-que-o-pai-nao-conseguiu-realizar-antes-de-morrer",
+        "category": "Negócios"
+      },
+      {
+        "title": "A \"nuvem\" também é um alvo da guerra no século XXI - Jornal de Notícias",
+        "url": "https://www.jn.pt/mundo/artigo/a-nuvem-tambem-e-um-alvo-da-guerra-no-seculo-xxi/18061047",
+        "category": "Negócios"
+      },
+      {
+        "title": "Humana. Dos polémicos contentores aos looks das influencers - Observador",
+        "url": "https://observador.pt/especiais/a-historia-as-polemicas-e-o-fenomeno-das-lojas-humana-da-roupa-recolhida-em-contentores-ao-guarda-roupa-de-influencers/",
+        "category": "Negócios"
+      },
+      {
+        "title": "MacBook Neo é “uma bomba” da Apple num mercado de computadores sob pressão - Expresso",
+        "url": "https://expresso.pt/sociedade/tecnologia/2026-03-14-macbook-neo-e-uma-bomba-da-apple-num-mercado-de-computadores-sob-pressao-9a449d86",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Entrevista: \"Código da Estrada desfasado do desenvolvimento tecnológico\" - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/auto/2955156/entrevista-codigo-da-estrada-desfasado-do-desenvolvimento-tecnologico",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Google lançou atualização urgente do Chrome! Descobertas duas vulnerabilidades críticas - Pplware",
+        "url": "https://pplware.sapo.pt/informacao/google-lancou-atualizacao-urgente-do-chrome-descobertas-duas-vulnerabilidades-criticas/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Fim da privacidade no Instagram! Meta retira encriptação nas mensagens - Pplware",
+        "url": "https://pplware.sapo.pt/internet/seguranca/fim-da-privacidade-no-instagram-meta-retira-encriptacao-nas-mensagens/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Poupa quase 900 euros no Samsung Galaxy S26 Ultra: apanha-o a preço de saldo - 4gnews",
+        "url": "https://4gnews.pt/poupa-quase-900-euros-no-samsung-galaxy-s26-ultra-apanha-o-a-preco-de-saldo/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Cientistas portugueses descobrem que ondas de calor afetam o cérebro dos peixes - SAPO",
+        "url": "https://sapo.pt/artigo/cientistas-portugueses-descobrem-que-ondas-de-calor-afetam-o-cerebro-dos-peixes-69b5932ce4b4028ed2636983",
+        "category": "Ciência"
+      },
+      {
+        "title": "Gonçalo Castelo‑Branco eleito para o Comité do Nobel da Medicina: cientista português reforça papel no Instituto Karolinska - Expresso",
+        "url": "https://expresso.pt/sociedade/ciencia/2026-03-14-goncalo-castelobranco-eleito-para-o-comite-do-nobel-da-medicina-cientista-portugues-reforca-papel-no-instituto-karolinska-60ed0080",
+        "category": "Ciência"
+      },
+      {
+        "title": "Cometa interestelar 3I/ATLAS surpreende cientistas: está “cheio de álcool” - Pplware",
+        "url": "https://pplware.sapo.pt/ciencia/cometa-interestelar-3i-atlas-surpreende-cientistas-esta-cheio-de-alcool/",
+        "category": "Ciência"
+      },
+      {
+        "title": "Fósseis de dinossauro descobertos no Brasil revelam uma nova espécie gigante - Público",
+        "url": "https://www.publico.pt/2026/03/14/ciencia/noticia/fosseis-dinossauro-descobertos-brasil-revelam-nova-especie-gigante-2167898",
+        "category": "Ciência"
+      },
+      {
+        "title": "Morreu o filósofo alemão Jürgen Habermas aos 96 anos - Observador",
+        "url": "https://observador.pt/2026/03/14/morreu-o-filosofo-alemao-jurgen-habermas-aos-96-anos/",
+        "category": "Ciência"
+      },
+      {
+        "title": "Cancro do rim: da deteção incidental à estratificação terapêutica - HealthNews",
+        "url": "https://healthnews.pt/2026/03/14/cancro-do-rim-da-detecao-incidental-a-estratificacao-terapeutica/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Colocar adoçante é mais saudável do que açúcar? E qual o melhor? Não amargue com tanta dúvida - TVI",
+        "url": "https://tvi.iol.pt/noticias/acucar/adocantes/colocar-adocante-e-mais-saudavel-do-que-acucar-e-qual-o-melhor-nao-amargue-com-tanta-duvida/20260314/69b2dcb6d34e28842c81aced",
+        "category": "Saúde"
+      },
+      {
+        "title": "Remédios, canetas e cirurgia: o que funciona contra a obesidade - Correio do Povo",
+        "url": "https://www.correiodopovo.com.br/bellamais/saudefeminina/remedios-canetas-e-cirurgia-o-que-funciona-contra-a-obesidade-1.1696126",
+        "category": "Saúde"
+      },
+      {
+        "title": "Dá para prevenir zumbidos no ouvido; saiba como - Correio Braziliense",
+        "url": "https://www.correiobraziliense.com.br/webstories/flipar/2026/03/7375739-da-para-prevenir-zumbidos-no-ouvido-saiba-como.html",
+        "category": "Saúde"
+      },
+      {
+        "title": "Uma nova terapia pode ajudar o coração a regenerar-se - tveuropa.pt",
+        "url": "https://www.tveuropa.pt/noticias/uma-nova-terapia-pode-ajudar-o-coracao-a-regenerar-se/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Do cabrito no forno ao doce tremoceiro: os sabores de Paredes e Paços de Ferreira - SIC Notícias",
+        "url": "https://sicnoticias.pt/programas/boa-cama-boa-mesa/2026-03-14-do-cabrito-no-forno-ao-doce-tremoceiro-os-sabores-de-paredes-e-pacos-de-ferreira-bf8a158f",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Vasco Pereira Coutinho emociona-se ao recordar as avós: \"[Morreram quando] eu estava a tomar as rédeas da minha vida\" - SIC",
+        "url": "https://sic.pt/programas/altadefinicao/videos/2026-03-14-video-vasco-pereira-coutinho-emociona-se-ao-recordar-as-avos-morreram-quando-eu-estava-a-tomar-as-redeas-da-minha-vida-ba52bfea",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "30 Anos de Canções: Miguel Gameiro & Pólo Norte incendeiam Super Bock Arena - SAPO",
+        "url": "https://sapo.pt/artigo/30-anos-de-cancoes-miguel-gameiro-polo-norte-incendeiam-super-bock-arena-69b5b079214698aa918e806c",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Vem aí «Amor à Prova»: Cris descobre verdade sobre o estado de saúde de Sara e reage - TVI",
+        "url": "https://tvi.iol.pt/novelas/jose-condesa/joana-de-verona/vem-ai-amor-a-prova-cris-descobre-verdade-sobre-o-estado-de-saude-de-sara-e-reage",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Mafalda Simões. A designer que brilhou no Sangue Novo mantém vivo o labor artesanal - nit.pt",
+        "url": "https://www.nit.pt/compras/moda/mafalda-simoes-a-designer-que-brilhou-no-sangue-novo-mantem-vivo-o-trabalho-artesanal",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Para ver e rever. O golaço de Samu no dérbi que fez o estádio ir abaixo - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/desporto/2955697/para-ver-e-rever-o-golaco-de-samu-no-derbi-que-fez-o-estadio-ir-abaixo",
+        "category": "Desporto"
+      },
+      {
+        "title": "Benfica e FC Porto superam centena e prometem clássico eletrizante - A Bola",
+        "url": "https://www.abola.pt/noticias/benfica-e-fc-porto-superam-centena-e-prometem-classico-eletrizante-2026031419082893231",
+        "category": "Desporto"
+      },
+      {
+        "title": "Botelho da Costa entre o mérito do Moreirense e o «nível estratosférico» do FC Porto - A Bola",
+        "url": "https://www.abola.pt/noticias/botelho-da-costa-entre-o-merito-do-moreirense-e-o-nivel-estratosferico-do-fc-porto-2026031413050636817",
+        "category": "Desporto"
+      },
+      {
+        "title": "Pole position histórica para Kimi Antonelli no GP da China - SAPO",
+        "url": "https://sapo.pt/artigo/pole-position-historica-para-kimi-antonelli-no-gp-da-china-69b51c4ae4b4028ed23e23c3",
+        "category": "Desporto"
+      },
+      {
+        "title": "FC Porto cimenta liderança - A Bola",
+        "url": "https://www.abola.pt/noticias/fc-porto-cimenta-lideranca-2026031417182425466",
+        "category": "Desporto"
+      }
+    ]
+  },
+  {
     "title": "2026-03-13 Xadrez do petróleo e soldados robôs",
     "description": "Resumo das principais notícias do dia 2026-03-13 (edição Portugal).",
     "pub_date": "2026-03-14T01:00:00+00:00",
