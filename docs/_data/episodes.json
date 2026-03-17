@@ -1,5 +1,242 @@
 [
   {
+    "title": "2026-03-16 Tensão em Ormuz derruba preço dos elétricos",
+    "description": "Resumo das principais notícias do dia 2026-03-16 (edição Portugal).",
+    "pub_date": "2026-03-17T01:00:00+00:00",
+    "url": "https://archive.org/download/news-podcast-gonced8/2026-03-16.m4a",
+    "length": 40299440,
+    "date": "2026-03-16",
+    "duration_seconds": 1252,
+    "episode_type": "full",
+    "articles": [
+      {
+        "title": "UGT já acredita em acordo nas leis laborais - Jornal de Notícias",
+        "url": "https://www.jn.pt/economia/artigo/ugt-ja-acredita-em-acordo-nas-leis-laborais/18062912",
+        "category": "Principal"
+      },
+      {
+        "title": "Carlos Tavares: actual descentralização não chega, municípios “não têm escala” e fusões “não são simples” - Público",
+        "url": "https://www.publico.pt/2026/03/16/politica/entrevista/carlos-tavares-descentralizacao-nao-chega-municipios-nao-escala-fusoes-nao-sao-simples-2168092",
+        "category": "Principal"
+      },
+      {
+        "title": "Diplomacia europeia discute segurança do Estreito de Ormuz perante pressão de Trump - RTP",
+        "url": "https://www.rtp.pt/noticias/mundo/diplomacia-europeia-discute-seguranca-do-estreito-de-ormuz-perante-pressao-de-trump_n1726686",
+        "category": "Principal"
+      },
+      {
+        "title": "Petição reclama recondução de Rita Rato no Museu do Aljube e explicações à EGEAC - Público",
+        "url": "https://www.publico.pt/2026/03/16/culturaipsilon/noticia/peticao-reclama-reconducao-rita-rato-museu-aljube-explicacoes-egeac-2168125",
+        "category": "Principal"
+      },
+      {
+        "title": "PSD propôs dividir com o Chega três nomes para o TC, PS rejeita ficar de fora | Assembleia da República - Público",
+        "url": "https://www.publico.pt/2026/03/16/politica/noticia/nove-meses-nomes-tc-mantem-bloqueio-orgaos-externos-parlamento-2168100",
+        "category": "Principal"
+      },
+      {
+        "title": "Portugal vence Geórgia e conquista segundo título no Rugby Europe Championship - SAPO",
+        "url": "https://sapo.pt/artigo/portugal-vence-georgia-e-conquista-segundo-titulo-no-rugby-europe-championship-69b7b3679009c4d5610d413a",
+        "category": "Portugal"
+      },
+      {
+        "title": "BdP esclarece reforma (e pensão completa) de Mário Centeno - SIC Notícias",
+        "url": "https://sicnoticias.pt/economia/2026-03-16-banco-de-portugal-esclarece-reforma--e-pensao-completa--de-mario-centeno-3cddf256",
+        "category": "Portugal"
+      },
+      {
+        "title": "Portugal a duas velocidades: o que os dados regionais revelam sobre o imobiliário - SAPO",
+        "url": "https://sapo.pt/artigo/portugal-a-duas-velocidades-o-que-os-dados-regionais-revelam-sobre-o-imobiliario-69b45ba5a5584ea5f6107f59",
+        "category": "Portugal"
+      },
+      {
+        "title": "Melhor ataque de Portugal chegou aos… 100 golos! - A Bola",
+        "url": "https://www.abola.pt/noticias/melhor-ataque-de-portugal-chegou-aos-100-golos-2026031622190333754",
+        "category": "Portugal"
+      },
+      {
+        "title": "Rangel descarta qualquer envolvimento militar de Portugal no estreito de Ormuz - SAPO",
+        "url": "https://sapo.pt/artigo/rangel-descarta-qualquer-envolvimento-militar-de-portugal-no-estreito-de-ormuz-69b829d8e4b4028ed2176183",
+        "category": "Portugal"
+      },
+      {
+        "title": "União Europeia resiste à pressão de Trump e recusa envolver-se na guerra no Irão - Público",
+        "url": "https://www.publico.pt/2026/03/16/mundo/noticia/uniao-europeia-resiste-pressao-trump-recusa-envolverse-guerra-irao-2168113",
+        "category": "Mundo"
+      },
+      {
+        "title": "Trump diz que regime iraniano foi \"obliterado\". Guerra no Irão \"não tem nada a ver com a NATO”, diz Alemanha - Diário de Notícias",
+        "url": "https://www.dn.pt/internacional/agncia-internacional-de-energia-disposta-a-desbloquear-mais-reservas-de-petrleo",
+        "category": "Mundo"
+      },
+      {
+        "title": "Primeira volta das autárquicas dá vantagem aos socialistas em Paris - Público",
+        "url": "https://www.publico.pt/2026/03/16/mundo/noticia/primeira-volta-autarquicas-vantagem-socialistas-paris-2168031",
+        "category": "Mundo"
+      },
+      {
+        "title": "“Trump é muito dado a improvisos, é uma espécie de fezadas”, diz Bruno Cardoso Reis sobre o fim da guerra no Irão - Expresso",
+        "url": "https://expresso.pt/podcasts/expresso-da-manha/2026-03-16-trump-e-muito-dado-a-improvisos-e-uma-especie-de-fezadas-diz-bruno-cardoso-reis-sobre-o-fim-da-guerra-no-irao-8c1cfdf5",
+        "category": "Mundo"
+      },
+      {
+        "title": "UE não tenciona expandir missões navais para Ormuz. Trump pede à China adiamento da cimeira por causa da guerra - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/economia/mundo/detalhe/um-morto-em-abu-dhabi-apos-queda-de-missil-japao-afasta-operacao-no-estreito-de-ormuz",
+        "category": "Mundo"
+      },
+      {
+        "title": "Descidas do petróleo dão ganhos às bolsas europeias. Commerzbank salta 8% - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/mercados/mercados-num-minuto/detalhe/asia-fecha-sem-rumo-com-petroleo-estavel-e-em-semana-de-decisoes-de-bancos-centrais",
+        "category": "Negócios"
+      },
+      {
+        "title": "O preço do carro elétrico está praticamente igual ao de combustão - Pplware",
+        "url": "https://pplware.sapo.pt/motores/o-preco-do-carro-eletrico-esta-praticamente-igual-ao-de-combustao/",
+        "category": "Negócios"
+      },
+      {
+        "title": "Banco italiano Unicredit lança OPA sobre alemão Commerzbank - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/banca---financas/detalhe/banco-italiano-unicredit-lanca-opa-sobre-alemao-commerzbank",
+        "category": "Negócios"
+      },
+      {
+        "title": "Empresa de Famalicão investe 258 milhões na construção de 500 casas, polo industrial e escritórios - O Minho",
+        "url": "https://ominho.pt/empresa-de-famalicao-investe-258-milhoes-na-construcao-de-500-casas-polo-industrial-e-escritorios/",
+        "category": "Negócios"
+      },
+      {
+        "title": "Mário Ferreira resgata da Sérvia navio-hotel de 20 milhões para estaleiro comprado à Martifer - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/industria/detalhe/mario-ferreira-resgata-da-servia-navio-hotel-de-20-milhoes-para-estaleiro-comprado-a-martifer",
+        "category": "Negócios"
+      },
+      {
+        "title": "Apagão total: rede elétrica colapsa em Cuba e deixa mais de 10 milhões sem eletricidade - CNN Portugal",
+        "url": "https://cnnportugal.iol.pt/cuba/eletricidade/apagao-total-rede-eletrica-colapsa-em-cuba-e-deixa-mais-de-10-milhoes-sem-eletricidade/20260316/69b84e28d34e28842c81d235",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "São estas as camisolas de Brasil, EUA e Canadá para o Mundial (fotos) - A Bola",
+        "url": "https://www.abola.pt/noticias/sao-estas-as-camisolas-de-brasil-eua-e-canada-para-o-mundial-fotos-2026031616191199883",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Lixo dos data centers pode transformar-se num novo negócio - SAPO",
+        "url": "https://sapo.pt/artigo/lixo-dos-data-centers-pode-transformar-se-num-novo-negocio-69b7c23a3d53858f4473c365",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Wall Street de volta aos ganhos com tecnológicas a brilharem. Estreito de Ormuz centra atenções - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/mercados/bolsa/detalhe/wall-street-de-volta-aos-ganhos-com-tecnologicas-a-brilharem-estreito-de-ormuz-centra-atencoes",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Primavera da Amazon acaba hoje: oportunidades com até 50% de desconto! - Pplware",
+        "url": "https://pplware.sapo.pt/gadgets/primavera-da-amazon-acaba-hoje-oportunidades-com-ate-50-de-desconto/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "O bolor também é vida. Marta Cortesão (e Neil deGrasse Tyson) que o diga - Público",
+        "url": "https://www.publico.pt/2026/03/16/ciencia/noticia/bolor-tambem-vida-marta-cortesao-neil-degrasse-tyson-diga-2167766",
+        "category": "Ciência"
+      },
+      {
+        "title": "NASA atrasa chegada à Lua e arrisca-se a perder oportunidade para a China - Tek Notícias",
+        "url": "https://tek.sapo.pt/noticias/ciencia/artigos/nasa-atrasa-chegada-a-lua-e-arrisca-se-a-perder-oportunidade-para-a-china",
+        "category": "Ciência"
+      },
+      {
+        "title": "Descoberta assombrosa nos abismos do Pacífico: misteriosa lama azul abriga as formas de vida mais extremas do planeta - Jornal Inside",
+        "url": "https://jornalinside.com/descoberta-assombrosa-nos-abismos-do-pacifico-misteriosa-lama-azul-abriga-as-formas-de-vida-mais-extremas-do-planeta/",
+        "category": "Ciência"
+      },
+      {
+        "title": "Eles são os investigadores do ano na Universidade do Porto - Notícias U.Porto",
+        "url": "https://noticias.up.pt/2026/03/16/eles-sao-os-investigadores-do-ano-na-universidade-do-porto-2026/",
+        "category": "Ciência"
+      },
+      {
+        "title": "Cientistas descobrem regra de temperatura que controla toda a vida na Terra - SAPO",
+        "url": "https://sapo.pt/artigo/cientistas-descobrem-regra-de-temperatura-que-controla-toda-a-vida-na-terra-69b83cab214698aa9137c7d1",
+        "category": "Ciência"
+      },
+      {
+        "title": "SPG lança primeiro Assistente Virtual para esclarecer dúvidas sobre Saúde Digestiva - HealthNews",
+        "url": "https://healthnews.pt/2026/03/16/spg-lanca-primeiro-assistente-virtual-para-esclarecer-duvidas-sobre-saude-digestiva/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Nervo cria campanha para a Liga Portuguesa Contra o Cancro - Meios & Publicidade",
+        "url": "https://www.meiosepublicidade.pt/2026/03/16/nervo-cria-campanha-para-a-liga-portuguesa-contra-o-cancro",
+        "category": "Saúde"
+      },
+      {
+        "title": "Investigação da Universidade Yale revela mecanismo desconhecido do VIH - HealthNews",
+        "url": "https://healthnews.pt/2026/03/16/investigacao-da-universidade-yale-revela-mecanismo-desconhecido-do-vih/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Esta informação no telemóvel pode salvar-te a vida em caso de emergência médica - 4gnews",
+        "url": "https://4gnews.pt/esta-informacao-no-telemovel-pode-salvar-lhe-a-vida-em-caso-de-emergencia-medica/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Rastreio neonatal genético avança mas coloca desafios éticos e técnicos - HealthNews",
+        "url": "https://healthnews.pt/2026/03/16/rastreio-neonatal-genetico-avanca-mas-coloca-desafios-eticos-e-tecnicos/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Sigur Rós com orquestra e coro no Porto e em Lisboa: saiba os preços dos bilhetes - Expresso",
+        "url": "https://expresso.pt/blitz/2026-03-16-sigur-ros-com-orquestra-e-coro-no-porto-e-em-lisboa-saiba-os-precos-dos-bilhetes-29a8c88f",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "O momento em que é criado um novo ‘meme’ com Leonardo DiCaprio durante a cerimónia dos Óscares - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/cmtv/videos/detalhe/o-momento-em-que-e-criado-um-novo-meme-com-leonardo-dicaprio-durante-a-cerimonia-dos-oscares",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Michael B. Jordan: o bom rapaz - Observador",
+        "url": "https://observador.pt/especiais/michael-b-jordan-o-bom-rapaz/",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Ator Sean Penn faltou aos Oscars porque está em Kiev a \"apoiar a Ucrânia\" - Jornal de Notícias",
+        "url": "https://www.jn.pt/cultura/artigo/ator-sean-penn-faltou-aos-oscars-porque-esta-em-kiev-a-apoiar-a-ucrania/18062758",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Da participação num reality show aos holofotes de Hollywood: quem é Jessie Buckley, a vencedora do Óscar de Melhor Atriz? - SIC Notícias",
+        "url": "https://sicnoticias.pt/cultura/2026-03-16-da-participacao-num-reality-show-aos-holofotes-de-hollywood-quem-e-jessie-buckley-a-vencedora-do-oscar-de-melhor-atriz--8f273957",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Pany Varela deixa indireta depois de vencer a Taça da Liga pelo Benfica - Bola na Rede",
+        "url": "https://bolanarede.pt/especial-bola-na-rede/atualidade/pany-varela-deixa-indireta-depois-de-vencer-a-taca-da-liga-pelo-benfica/",
+        "category": "Desporto"
+      },
+      {
+        "title": "Real Madrid: dois 'reforços' de peso convocados para a deslocação a Manchester - A Bola",
+        "url": "https://www.abola.pt/noticias/real-madrid-dois-reforcos-de-peso-convocados-para-a-deslocacao-a-manchester-2026031609322785292",
+        "category": "Desporto"
+      },
+      {
+        "title": "E se a lei do trabalho juvenil criasse novo problema na baliza do Bayern? - A Bola",
+        "url": "https://www.abola.pt/noticias/e-se-a-lei-do-trabalho-juvenil-criasse-novo-problema-na-baliza-do-bayern-2026031617364999819",
+        "category": "Desporto"
+      },
+      {
+        "title": "Mourinho teve visão a partir do autocarro: mandou Ivanovic trocar de ala com Prestianni três minutos antes do golo - SAPO",
+        "url": "https://sapo.pt/artigo/mourinho-teve-visao-a-partir-do-autocarro-mandou-ivanovic-trocar-de-ala-com-prestianni-tres-minutos-antes-do-golo-69b7afed214698aa910796ec",
+        "category": "Desporto"
+      },
+      {
+        "title": "Argentina atira-se à UEFA: Itália era o palco alternativo da Finalíssima - Maisfutebol",
+        "url": "https://maisfutebol.iol.pt/argentina/uefa/argentina-atira-se-a-uefa-italia-era-o-palco-alternativo-da-finalissima",
+        "category": "Desporto"
+      }
+    ]
+  },
+  {
     "title": "2026-03-15 Guerra no Irão e telemóveis para gatos",
     "description": "Resumo das principais notícias do dia 2026-03-15 (edição Portugal).",
     "pub_date": "2026-03-16T01:00:00+00:00",
