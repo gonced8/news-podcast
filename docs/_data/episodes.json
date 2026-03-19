@@ -1,5 +1,242 @@
 [
   {
+    "title": "2026-03-18 Civilização frágil e a resiliência da vida",
+    "description": "Resumo das principais notícias do dia 2026-03-18 (edição Portugal).",
+    "pub_date": "2026-03-19T01:00:00+00:00",
+    "url": "https://archive.org/download/news-podcast-gonced8/2026-03-18.m4a",
+    "length": 57579477,
+    "date": "2026-03-18",
+    "duration_seconds": 1789,
+    "episode_type": "full",
+    "articles": [
+      {
+        "title": "Quem quer ser Mário Centeno? Há mais cinco consultores à beira da reforma - Expresso",
+        "url": "https://expresso.pt/economia/sistema-bancario/banco-de-portugal/2026-03-18-quem-quer-ser-mario-centeno--ha-mais-cinco-consultores-a-beira-da-reforma-c313f292",
+        "category": "Principal"
+      },
+      {
+        "title": "PS vai ser obrigado a dar um dos seus lugares ao Chega no Constitucional? | Podcast Soundbite - Público",
+        "url": "https://www.publico.pt/2026/03/18/politica/noticia/ps-vai-obrigado-dar-lugares-chega-constitucional-2168271",
+        "category": "Principal"
+      },
+      {
+        "title": "Mau tempo nos Açores faz com que Madalena e São Roque, na ilha do Pico, encerram vias - SAPO",
+        "url": "https://sapo.pt/artigo/mau-tempo-nos-acores-faz-com-que-madalena-e-sao-roque-na-ilha-do-pico-encerram-vias-69bb06ee23978128dcb88b15",
+        "category": "Principal"
+      },
+      {
+        "title": "Bloqueio do estreito de Ormuz encrava transporte de mercadorias e aumenta custos - Público",
+        "url": "https://www.publico.pt/2026/03/18/economia/noticia/bloqueio-estreito-ormuz-encrava-transporte-mercadorias-aumenta-custos-2168307",
+        "category": "Principal"
+      },
+      {
+        "title": "Seguro começa a receber partidos em audiências de \"início de mandato\" - RTP",
+        "url": "https://www.rtp.pt/noticias/politica/seguro-comeca-a-receber-partidos-em-audiencias-de-inicio-de-mandato_n1727261",
+        "category": "Principal"
+      },
+      {
+        "title": "\"Qualquer submarino ou fragata que tenha mísseis pode vir\" à costa portuguesa lançá-los. \"Não temos capacidade de os intercetar\" - CNN Portugal",
+        "url": "https://cnnportugal.iol.pt/defesa/exercito/qualquer-submarino-ou-fragata-que-tenha-misseis-pode-vir-a-costa-portuguesa-lanca-los-nao-temos-capacidade-de-os-intercetar/20260318/69b9a8dad34e28842c81dd21",
+        "category": "Portugal"
+      },
+      {
+        "title": "Placebo voltam a Portugal com temas que não tocam há mais de 20 anos - nit.pt",
+        "url": "https://www.nit.pt/cultura/musica/placebo-voltam-a-portugal-com-temas-que-nao-tocam-ha-mais-de-20-anos",
+        "category": "Portugal"
+      },
+      {
+        "title": "Placebo celebram 30 anos de carreira com dois concertos em Portugal - SAPO",
+        "url": "https://sapo.pt/artigo/placebo-celebram-30-anos-de-carreira-com-dois-concertos-em-portugal-69ba6d781ad9ad9d3fd3f7a4",
+        "category": "Portugal"
+      },
+      {
+        "title": "Placebo anunciam dois concertos em Portugal - Expresso",
+        "url": "https://expresso.pt/blitz/2026-03-18-placebo-anunciam-dois-concertos-em-portugal-592bbcac",
+        "category": "Portugal"
+      },
+      {
+        "title": "Vela: Ocean Race regressa a Portugal em 2027 com chegada inédita - A Bola",
+        "url": "https://www.abola.pt/noticias/vela-ocean-race-regressa-a-portugal-em-2027-com-chegada-inedita-2026031821360409278",
+        "category": "Portugal"
+      },
+      {
+        "title": "Trump não quer mais ataques a instalações energéticas de Teerão, após refinaria de gás iraniana ser atingida - Diário de Notícias",
+        "url": "https://www.dn.pt/internacional/trump-no-quer-mais-ataques-a-instalaes-energticas-de-teero-aps-instalao-de-gs-iraniana-ser-atingida",
+        "category": "Mundo"
+      },
+      {
+        "title": "Rubio nega pressões dos EUA para a destituição do presidente de Cuba - jornaleconomico.sapo.pt",
+        "url": "https://jornaleconomico.sapo.pt/noticias/rubio-nega-pressoes-dos-eua-para-a-destituicao-do-presidente-de-cuba/",
+        "category": "Mundo"
+      },
+      {
+        "title": "Cimeira: líderes europeus querem Trump a provar do próprio unilateralismo (e esperam que ele perceba) - Expresso",
+        "url": "https://expresso.pt/conselho-europeu/2026-03-18-cimeira-lideres-europeus-querem-trump-a-provar-do-proprio-unilateralismo--e-esperam-que-ele-perceba--76a57b12",
+        "category": "Mundo"
+      },
+      {
+        "title": "Teerão e Moscovo afirmam que central nuclear iraniana de Bushehr foi atingida por projétil - Observador",
+        "url": "https://observador.pt/2026/03/18/teerao-e-moscovo-afirmam-que-central-nuclear-iraniana-de-bushehr-foi-atingida-por-projetil/",
+        "category": "Mundo"
+      },
+      {
+        "title": "Consumo de drogas desce em Lisboa e no Porto e aumenta em Almada - Público",
+        "url": "https://www.publico.pt/2026/03/18/sociedade/noticia/consumo-drogas-desce-lisboa-porto-aumenta-almada-2168161",
+        "category": "Mundo"
+      },
+      {
+        "title": "Combustíveis encareceram mais em Portugal do que em todos os países indicados em publicação de Ventura? Falso - Público",
+        "url": "https://www.publico.pt/2026/03/18/politica/noticia/combustiveis-encareceram-portugal-paises-indicados-publicacao-ventura-falso-2168330",
+        "category": "Negócios"
+      },
+      {
+        "title": "Lucros da Jerónimo Martins sobem 7,9% para 646 milhões de euros em 2025 - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/comercio/detalhe/lucros-da-jeronimo-martins-sobem-7-9-para-646-milhoes-de-euros-em-2025",
+        "category": "Negócios"
+      },
+      {
+        "title": "BMW Série 3 agora é elétrico e faz 900 km sem parar - Razão Automóvel",
+        "url": "https://www.razaoautomovel.com/video/apresentacao-video-bmw-i3-2026/",
+        "category": "Negócios"
+      },
+      {
+        "title": "João Bento despede-se dos CTT com lucros a crescer 11% para 50,7 milhões de euros - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/telecomunicacoes/detalhe/joao-bento-despede-se-dos-ctt-com-lucros-a-crescer-11-para-50-7-milhoes-de-euros",
+        "category": "Negócios"
+      },
+      {
+        "title": "Há quem esteja dispensado de entregar o IRS. Saiba se é o seu caso - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/economia/2957114/ha-quem-esteja-dispensado-de-entregar-o-irs-saiba-se-e-o-seu-caso",
+        "category": "Negócios"
+      },
+      {
+        "title": "Dupla da Uber cria Tally para simplificar contabilidade com IA - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/tecnologias/detalhe/dupla-da-uber-cria-tally-para-simplificar-contabilidade-com-ia",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Fim de uma era: Sony vai acabar com o nome \"PlayStation Network\" e \"PSN\" - Eurogamer.pt",
+        "url": "https://www.eurogamer.pt/fim-de-uma-era-sony-vai-acabar-com-o-nome-playstation-network-e-psn",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Google resolveu uma limitação do Android! Passa a ter sincronização do Wi-Fi - Pplware",
+        "url": "https://pplware.sapo.pt/smartphones-tablets/android/google-resolveu-uma-limitacao-do-android-passa-a-ter-sincronizacao-do-wi-fi/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "A PS3 tem quase 20 anos, mas acabou de receber uma nova atualização de sistema - Eurogamer.pt",
+        "url": "https://www.eurogamer.pt/a-ps3-tem-quase-20-anos-mas-acabou-de-receber-uma-nova-atualizacao-de-sistema",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "ChatGPT ajudou a criar uma vacina de ARNm para uma cadela com cancro - Pplware",
+        "url": "https://pplware.sapo.pt/inteligencia-artificial/chatgpt-ajudou-a-criar-uma-vacina-de-arnm-para-uma-cadela-com-cancro/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Eclipse solar de 2026 será quase total em Braga - O Minho",
+        "url": "https://ominho.pt/eclipse-solar-de-2026-sera-quase-total-em-braga/",
+        "category": "Ciência"
+      },
+      {
+        "title": "Porque a Antártida está a \"ficar verde\": as imagens que surpreendem os especialistas - Meteored Portugal",
+        "url": "https://www.tempo.pt/noticias/ciencia/por-que-a-antartica-esta-ficando-verde-as-imagens-que-surpreendem-os-especialistas.html",
+        "category": "Ciência"
+      },
+      {
+        "title": "Ryugu tem os 5 ingredientes genéticos essenciais para a vida na Terra - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/ryugu-tem-os-5-ingredientes-geneticos-essenciais-para-a-vida-na-terra-732753",
+        "category": "Ciência"
+      },
+      {
+        "title": "Açores e Madeira no pódio das regiões europeias com mais mulheres cientistas - Expresso",
+        "url": "https://expresso.pt/revista/fisga/2026-03-18-acores-e-madeira-no-podio-das-regioes-europeias-com-maior-percentagem-de-mulheres-cientistas-3f3e04b0",
+        "category": "Ciência"
+      },
+      {
+        "title": "Atenção aos Avisos Meteorológicos para Portugal Continental: Agitação Marítima -… - SAPO",
+        "url": "https://sapo.pt/artigo/atencao-aos-avisos-meteorologicos-para-portugal-continental-agitacao-maritima-69ba685f033e3e5e7843f9c8",
+        "category": "Ciência"
+      },
+      {
+        "title": "Bactéria resistente a medicamentos se espalha fora do ambiente hospitalar em SP, alerta novo estudo - Folha PE",
+        "url": "https://www.folhape.com.br/noticias/bacteria-resistente-a-medicamentos-se-espalha-fora-do-ambiente/474451/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Diga adeus ao distúrbio digestivo mais comum: as soluções mais eficazes para um alívio rápido e duradouro - Jornal Inside",
+        "url": "https://jornalinside.com/diga-adeus-ao-disturbio-digestivo-mais-comum-as-solucoes-mais-eficazes-para-um-alivio-rapido-e-duradouro/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Feel Fine: por que empresas, médicos e a mídia finalmente estão falando sobre a menopausa - Portalrondonia.com",
+        "url": "https://www.portalrondonia.com/2026/03/18/feel-fine-por-que-empresas-medicos-e-a-midia-finalmente-estao-falando-sobre-a-menopausa/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Vacina contra o HPV pode reduzir risco de cancro durante décadas - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/vacina-contra-o-hpv-pode-reduzir-risco-de-cancro-durante-decadas-732728",
+        "category": "Saúde"
+      },
+      {
+        "title": "Como um homem ficou 48 horas sem pulmões e hoje respira normalmente - UOL",
+        "url": "https://www.uol.com.br/vivabem/noticias/redacao/2026/03/18/sem-pulmoes-por-48-horas-como-homem-sobreviveu-a-cirurgia-inedita.ghtm",
+        "category": "Saúde"
+      },
+      {
+        "title": "Leni Riefenstahl “mentia de forma incontinente. É um modelo para as fake news” - Público",
+        "url": "https://www.publico.pt/2026/03/18/culturaipsilon/entrevista/leni-riefenstahl-mentia-forma-incontinente-modelo-fake-news-2167668",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Um amor impossível entre judeus e árabes encenado por Álvaro Correia - Público",
+        "url": "https://www.publico.pt/2026/03/18/culturaipsilon/noticia/amor-impossivel-judeus-arabes-encenado-alvaro-correia-2168239",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Sean Penn recebeu Oscar feito de carruagem destruída pelos russos - Jornal de Notícias",
+        "url": "https://www.jn.pt/jn-direto/artigo/sean-penn-recebeu-oscar-feito-de-carruagem-destruida-pelos-russos/18063573",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Dieta restrita, pilates, caminhadas e gomas para perder peso: Como Cristina Ferreira engana a idade - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/vidas/ultimas/detalhe/dieta-restrita-pilates-caminhadas-gomas-para-perder-peso-como-cristina-ferreira-esta-obcecada-em-enganar-a-idade",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "A (grande) queda de Kim Kardashian na festa pós-Óscares - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/fama/2957830/a-grande-queda-de-kim-kardashian-na-festa-pos-oscares",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Pedro Henriques elogia árbitro e VAR do Sporting-Bodo/Glimt - A Bola",
+        "url": "https://www.abola.pt/noticias/pedro-henriques-elogia-arbitro-e-var-do-sporting-bodoglimt-2026031723350334059",
+        "category": "Desporto"
+      },
+      {
+        "title": "Estão fechados os apurados para os 'quartos' da Champions: os emparelhamentos e a data dos jogos - Record",
+        "url": "https://www.record.pt/internacional/competicoes-de-clubes/liga-dos-campeoes/detalhe/estao-fechados-os-apurados-para-os-quartos-da-champions-os-emparelhamentos-e-a-ordem-dos-jogos",
+        "category": "Desporto"
+      },
+      {
+        "title": "Onde ver o FC Porto x Estugarda que vai decidir oitavos de final da Europa League? - Bola na Rede",
+        "url": "https://bolanarede.pt/especial-bola-na-rede/atualidade/onde-ver-o-fc-porto-x-estugarda-que-vai-decidir-oitavos-de-final-da-europa-league/",
+        "category": "Desporto"
+      },
+      {
+        "title": "Benfica 4-1 SC Braga ao Vivo :: Taça Portugal Feminina Generali Tranquilidade 2025/26 - zerozero.pt",
+        "url": "https://www.zerozero.pt/live-ao-minuto/2026-03-18-benfica-sc-braga/11904783",
+        "category": "Desporto"
+      },
+      {
+        "title": "Benfica estabelece recorde absoluto de golos numa edição da Youth League - Maisfutebol",
+        "url": "https://maisfutebol.iol.pt/youth-league/benfica/benfica-estabelece-recorde-absoluto-de-golos-numa-edicao-da-youth-league",
+        "category": "Desporto"
+      }
+    ]
+  },
+  {
     "title": "2026-03-17 Do Estreito de Ormuz ao seu gás",
     "description": "Resumo das principais notícias do dia 2026-03-17 (edição Portugal).",
     "pub_date": "2026-03-18T01:00:00+00:00",
