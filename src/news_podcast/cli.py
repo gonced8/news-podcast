@@ -330,6 +330,66 @@ def cmd_add_episode(
         logger.info("Episode added (no URL yet); run upload to set URL later.")
 
 
+def cmd_backfill_durations(audios_dir: Path, docs_dir: Path) -> None:
+    """Set duration_seconds from local audio files for episodes that have a URL but no duration."""
+    from news_podcast.audio import get_audio_duration_seconds
+    from news_podcast.feed import build_feed_xml, load_episodes_json, save_episodes_json
+
+    episodes_path = docs_dir / "_data" / "episodes.json"
+    episodes = load_episodes_json(episodes_path)
+    if not episodes:
+        logger.info("No episodes in %s", episodes_path)
+        return
+
+    audio_suffixes = {".mp3", ".m4a", ".wav", ".aac", ".ogg"}
+    changed = False
+    for ep in episodes:
+        if not (ep.get("url") or "").strip():
+            continue
+        if ep.get("duration_seconds") is not None:
+            continue
+        date_str = ep.get("date")
+        if not date_str or not isinstance(date_str, str):
+            continue
+
+        audio_path: Path | None = None
+        for suf in sorted(audio_suffixes):
+            candidate = audios_dir / f"{date_str}{suf}"
+            if candidate.is_file():
+                audio_path = candidate
+                break
+        if audio_path is None:
+            for p in sorted(audios_dir.glob(f"{date_str}*")):
+                if p.is_file() and p.suffix.lower() in audio_suffixes:
+                    audio_path = p
+                    break
+
+        if audio_path is None:
+            logger.warning(
+                "No local audio for episode %s under %s; skipping.",
+                date_str,
+                audios_dir,
+            )
+            continue
+
+        secs = get_audio_duration_seconds(audio_path)
+        if secs is None:
+            logger.warning("Could not read duration for %s", audio_path)
+            continue
+        ep["duration_seconds"] = secs
+        changed = True
+        logger.info("Set duration_seconds=%d for %s from %s", secs, date_str, audio_path)
+
+    if not changed:
+        logger.info("No episodes needed duration backfill.")
+        return
+
+    save_episodes_json(episodes_path, episodes)
+    feed_xml = build_feed_xml(episodes)
+    (docs_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
+    logger.info("Updated %s and feed.xml", episodes_path)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="news-podcast",

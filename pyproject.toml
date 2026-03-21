@@ -42,3 +42,7 @@ line_length = 100
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+
+[tool.ruff.lint.per-file-ignores]
+# Load .env before importing package modules that read os.environ at import time.
+"src/news_podcast/main.py" = ["E402"]

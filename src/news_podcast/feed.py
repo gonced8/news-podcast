@@ -147,7 +147,7 @@ def build_feed_xml(episodes: list[dict]) -> str:
     ET.SubElement(channel, "description").text = FEED_DESCRIPTION
     ET.SubElement(channel, "link").text = FEED_LINK
     ET.SubElement(channel, "language").text = FEED_LANGUAGE
-    img = ET.SubElement(channel, "itunes:image", attrib={"href": FEED_IMAGE})
+    ET.SubElement(channel, "itunes:image", attrib={"href": FEED_IMAGE})
     # itunes:author required by spec 5.8; email required by podcast validators (managingEditor + itunes:owner)
     feed_author = os.environ.get("FEED_AUTHOR", "").strip() or FEED_TITLE
     feed_email = os.environ.get("FEED_EMAIL", "").strip()
