@@ -1,5 +1,242 @@
 [
   {
+    "title": "2026-03-20 A falha humana nos sistemas perfeitos",
+    "description": "Resumo das principais notícias do dia 2026-03-20 (edição Portugal).",
+    "pub_date": "2026-03-21T01:00:00+00:00",
+    "url": "https://archive.org/download/news-podcast-gonced8/2026-03-20.m4a",
+    "length": 31632902,
+    "date": "2026-03-20",
+    "duration_seconds": 983,
+    "episode_type": "full",
+    "articles": [
+      {
+        "title": "Tribunal Constitucional. PSD rejeita acordos à esquerda e quer voto da IL para aprovar um nome do Chega - Diário de Notícias",
+        "url": "https://www.dn.pt/pol%C3%ADtica/tribunal-constitucional-psd-rejeita-acordos-esquerda-e-quer-voto-da-il-para-aprovar-um-nome-do-chega",
+        "category": "Principal"
+      },
+      {
+        "title": "Pessoas trans sentem-se “bodes expiatórios”: “Não precisamos que deputados nos digam quem somos” - Público",
+        "url": "https://www.publico.pt/2026/03/20/p3/noticia/pessoas-trans-sentemse-bodes-expiatorios-nao-precisamos-deputados-digam-2168632",
+        "category": "Principal"
+      },
+      {
+        "title": "EUA estão a preparar envio de tropas para o Irão. Trump concorda com fecho de bases em países que não cooperem - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/economia/mundo/detalhe/refinaria-de-petroleo-no-kuwait-atacada-madrugada-com-troca-de-misseis-e-drones-no-golfo-persico",
+        "category": "Principal"
+      },
+      {
+        "title": "Governador diz que reforma de Centeno permite poupar 2,2 milhões de euros - Jornal de Notícias",
+        "url": "https://www.jn.pt/nacional/artigo/governador-diz-que-reforma-de-centeno-poupa-22-milhoes-de-euros/18064401",
+        "category": "Principal"
+      },
+      {
+        "title": "Líderes da UE “condenam” duramente comportamento de Orbán, mas húngaro vence no braço-de-ferro - Expresso",
+        "url": "https://expresso.pt/uniao-europeia/2026-03-20-lideres-da-ue-condenam-duramente-comportamento-de-orban-mas-hungaro-vence-no-braco-de-ferro-a5ed16db",
+        "category": "Principal"
+      },
+      {
+        "title": "Agora imaginem, por um momento, que Portugal até tinha bom futebol - A Bola",
+        "url": "https://www.abola.pt/noticias/agora-imaginem-por-um-momento-que-portugal-ate-tinha-bom-futebol-2026031917022782298",
+        "category": "Portugal"
+      },
+      {
+        "title": "FPF avança com FC Porto-Sporting da Taça de Portugal a 22 de abril - SAPO",
+        "url": "https://sapo.pt/artigo/fpf-avanca-com-fc-porto-sporting-da-taca-de-portugal-a-22-de-abril-69bd71ac0fa22edc490008b6",
+        "category": "Portugal"
+      },
+      {
+        "title": "México-Portugal: uma estreia e o regresso de Ochoa na convocatória - SAPO",
+        "url": "https://sapo.pt/artigo/mexico-portugal-uma-estreia-e-o-regresso-de-ochoa-na-convocatoria-69bd26a87633e54cb5d88d3e",
+        "category": "Portugal"
+      },
+      {
+        "title": "Convocatória para México e EUA - FPF",
+        "url": "https://fpf.pt/News/Todas-as-not%C3%ADcias/Not%C3%ADcia/news/55573",
+        "category": "Portugal"
+      },
+      {
+        "title": "Portugal no Mundial 2026: Grupo, Jogos e Prognósticos - Observador",
+        "url": "https://observador.pt/prognosticos/portugal-no-mundial/",
+        "category": "Portugal"
+      },
+      {
+        "title": "Pentágono quer mais 200 mil milhões de dólares para a guerra no Médio Oriente - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/mais-cm/especiais/conflito-no-medio-oriente/detalhe/pentagono-quer-mais-200-mil-milhoes-de-dolares-para-a-guerra-no-medio-oriente",
+        "category": "Mundo"
+      },
+      {
+        "title": "Inimigo foi “derrotado”, diz líder supremo do Irão. Trump garante que forças iranianas “desapareceram todas” e chama “cobardes” a aliados - Expresso",
+        "url": "https://expresso.pt/medio-oriente/conflito/2026-03-20-israel-atinge-o-coracao-de-teerao-e-tensao-alastra-ao-golfo-b5140b91",
+        "category": "Mundo"
+      },
+      {
+        "title": "A maioria das pessoas pensa que escovar os dentes chega. Especialistas alertam que não basta - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/c-studio/detalhe/a-maioria-das-pessoas-pensa-que-escovar-os-dentes-chega-especialistas-alertam-que-nao-basta",
+        "category": "Mundo"
+      },
+      {
+        "title": "Secretário da Defesa norte-americano invoca “propósito divino” para justificar poderio militar - Expresso",
+        "url": "https://expresso.pt/medio-oriente/conflito/2026-03-20-secretario-da-defesa-norte-americano-invoca-proposito-divino-para-justificar-poderio-militar-5ab8c789",
+        "category": "Mundo"
+      },
+      {
+        "title": "Trump pondera a tomada da Ilha de Kharg para forçar o Irão a abrir o Estreito de Ormuz - CNN Portugal",
+        "url": "https://cnnportugal.iol.pt/medio-oriente/guerra/trump-pondera-a-tomada-da-ilha-de-kharg-para-forcar-o-irao-a-abrir-o-estreito-de-ormuz/20260320/69bd1eecd34edcee7c6218a7",
+        "category": "Mundo"
+      },
+      {
+        "title": "Espanha baixa IVA de combustíveis, luz e gás para 10% - Jornal de Notícias",
+        "url": "https://www.jn.pt/mundo/artigo/espanha-baixa-iva-de-combustiveis-luz-e-gas-para-10/18064310",
+        "category": "Negócios"
+      },
+      {
+        "title": "Apagão ibérico teve origem em Espanha, numa \"mistura explosiva\" de eventos em cascata que fez colapsar a rede em segundos - Expresso",
+        "url": "https://expresso.pt/economia/economia_energia/2026-03-20-apagao-iberico-teve-origem-em-espanha-numa-mistura-explosiva-de-eventos-em-cascata-que-fez-colapsar-a-rede-em-segundos-3ff7df55?fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnMgtMbS4KM9xJ7iLcXgtGR3jEGQWpZeTmN8HvIwUAR9w8n6eFw9j2MHlnegc_aem_fVj8__cLl9RkVc2QWtraNQ",
+        "category": "Negócios"
+      },
+      {
+        "title": "IAG avalia desistir da corrida pela compra da TAP - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/transportes/aviacao/detalhe/iag-avalia-desistir-da-corrida-pela-compra-da-tap",
+        "category": "Negócios"
+      },
+      {
+        "title": "\"Não há como fugir\" a uma \"situação grave\": a guerra estalou e podemos começar a preparar-nos para ver a prestação da casa aumentar - CNN Portugal",
+        "url": "https://cnnportugal.iol.pt/taxas-de-juro/banco-central-europeu/nao-ha-como-fugir-a-uma-situacao-grave-a-guerra-estalou-e-podemos-comecar-a-preparar-nos-para-ver-a-prestacao-da-casa-aumentar/20260320/69bc34e0d34edcee7c621392",
+        "category": "Negócios"
+      },
+      {
+        "title": "Preço do petróleo recua quase 2% após declarações de Netanyahu sobre a guerra - Jornal de Notícias",
+        "url": "https://www.jn.pt/economia/artigo/preco-do-petroleo-recua-quase-2-apos-declaracoes-de-netanyahu-sobre-a-guerra/18064178",
+        "category": "Negócios"
+      },
+      {
+        "title": "Porta-aviões francês localizado em tempo real devido a um marinheiro que utilizava app de corrida Strava - Observador",
+        "url": "https://observador.pt/2026/03/20/porta-avioes-frances-localizado-em-tempo-real-devido-a-um-marinheiro-que-utilizava-app-de-corrida/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Robô dançarino semeia a confusão em restaurante nos EUA - Público",
+        "url": "https://www.publico.pt/2026/03/20/enter/noticia/robo-dancarino-semeia-confusao-restaurante-eua-2168544",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Há relatório final: Apagão foi \"incidente mais grave e sem precedentes\" - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/economia/2959056/ha-relatorio-final-apagao-foi-incidente-mais-grave-e-sem-precedentes",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "GNR alerta para nova forma de roubar carros. Papel de alumínio ajuda a evitar o Relay Attack - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/relay-attack-roubo-carros-papel-aluminio-733040",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Tribunal conclui que Musk enganou investidores antes da compra do Twitter - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/tecnologias/detalhe/tribunal-conclui-que-musk-enganou-investidores-antes-da-compra-do-twitter",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Avalanches, dunas em movimento e explosões: Como é a primavera em Marte? - Tek Notícias",
+        "url": "https://tek.sapo.pt/noticias/ciencia/artigos/avalanches-dunas-em-movimento-e-explosoes-como-e-a-primavera-em-marte/",
+        "category": "Ciência"
+      },
+      {
+        "title": "Enormes cascatas surgem no meio do Deserto Arábico: o espetacular efeito das chuvas torrenciais em Al-Ula - Meteored Portugal",
+        "url": "https://www.tempo.pt/noticias/actualidade/enormes-cascatas-surgem-no-meio-do-deserto-arabico-o-espetacular-efeito-das-chuvas-torrenciais-em-al-ula.html",
+        "category": "Ciência"
+      },
+      {
+        "title": "Esta aldeia típica do Parque Nacional da Peneda-Gerês vai ter um observatório astronómico - O Minho",
+        "url": "https://ominho.pt/esta-aldeia-tipica-do-parque-nacional-da-peneda-geres-vai-ter-um-observatorio-astronomico/",
+        "category": "Ciência"
+      },
+      {
+        "title": "O Sol não está sozinho: fugiu do centro da Galáxia com as suas \"gémeas\" - ZAP Notícias",
+        "url": "https://zap.aeiou.pt/o-sol-nao-esta-sozinho-fugiu-do-centro-da-galaxia-com-as-suas-gemeas-733021",
+        "category": "Ciência"
+      },
+      {
+        "title": "Por que o equinócio marca a chegada da Primavera - National Geographic Portugal",
+        "url": "https://www.nationalgeographic.pt/ciencia/por-que-o-equinocio-marca-a-chegada-da-primavera_6959",
+        "category": "Ciência"
+      },
+      {
+        "title": "Dia Mundial da saúde oral - Quando um sorriso saudável é mais importante do que a estética - VIP.pt",
+        "url": "https://www.vip.pt/dia-mundial-da-saude-oral-quando-um-sorriso-saudavel-e-mais-importante-do-que-a-estetica",
+        "category": "Saúde"
+      },
+      {
+        "title": "Escovar os dentes menos de duas vezes por dia aumenta risco de cancro oral em 32%, conclui meta-análise - HealthNews",
+        "url": "https://healthnews.pt/2026/03/20/escovar-os-dentes-menos-de-duas-vezes-por-dia-aumenta-risco-de-cancro-oral-em-32-conclui-meta-analise/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Tuberculose volta a ser a infeção mais mortal e Europa acelera ensaios para travar doença - HealthNews",
+        "url": "https://healthnews.pt/2026/03/20/tuberculose-volta-a-ser-a-infecao-mais-mortal-e-europa-acelera-ensaios-para-travar-doenca/",
+        "category": "Saúde"
+      },
+      {
+        "title": "ULS do Oeste e ANF firmam protocolo no âmbito do projecto ‘Sistema Integrado de Vigilância Epidemiológica de Vírus Respiratórios’ - Jornal Alvorada",
+        "url": "https://www.alvorada.pt/index.php/oeste/16731-uls-do-oeste-e-anf-firmam-protocolo-no-ambito-do-projecto-sistema-integrado-de-vigilancia-epidemiologica-de-virus-respiratorios",
+        "category": "Saúde"
+      },
+      {
+        "title": "aproximAR nas DPI: quando os médicos de família e os pneumologistas decidem falar a mesma língua - HealthNews",
+        "url": "https://healthnews.pt/2026/03/20/aproximar-nas-dpi-quando-os-medicos-de-familia-e-os-pneumologistas-decidem-falar-a-mesma-lingua/",
+        "category": "Saúde"
+      },
+      {
+        "title": "Morreu o ator Chuck Norris - SIC Notícias",
+        "url": "https://sicnoticias.pt/cultura/2026-03-20-morreu-o-ator-chuck-norris-6821bb14?fbclid=IwY2xjawQqnOZleHRuA2FlbQIxMQBzcnRjBmFwcF9pZAwzNTA2ODU1MzE3MjgAAR7tRqu6KPioYhvZYZ4I-BGnIYe8qom3ThGrMfwiEjq8luaKEbg75_wEhHB1wQ_aem_9XACrIG1HT9seXkQqz0mJA",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Alerta Botão dos Segredos: Casal é descoberto e casa fica em choque - TVI",
+        "url": "https://tvi.iol.pt/secretstory/liliana/ricky/alerta-botao-dos-segredos-casal-e-descoberto-e-casa-fica-em-choque",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Euromilhões tem 39 milhões de euros no primeiro prémio. Conheça a chave vencedora - SAPO",
+        "url": "https://sapo.pt/artigo/euromilhoes-tem-39-milhoes-de-euros-no-primeiro-premio-conheca-a-chave-vencedora-69bdad670fa22edc49188823",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "\"Dormi na rua. Cheguei a não ter comida\". Partilhas de Evandro Gomes - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/fama/2959081/dormi-na-rua-cheguei-a-nao-ter-comida-partilhas-de-evandro-gomes",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "“Tive de desligar tudo. Faço terapia seis dias por semana há 70 semanas, mais de 430 sessões”: Dave Grohl fala sobre a traição no casamento - Expresso",
+        "url": "https://expresso.pt/blitz/2026-03-20-tive-de-desligar-tudo.-faco-terapia-seis-dias-por-semana-ha-70-semanas-mais-de-430-sessoes-dave-grohl-fala-sobre-a-traicao-no-casamento-06e851f0",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Ronaldo de fora e (várias) surpresas na lista de convocados por Martínez - SIC Notícias",
+        "url": "https://sicnoticias.pt/especiais/mundial-de-futebol-2026/2026-03-20-video-mundial-2026-roberto-martinez-divulga-lista-de-convocados-para-os-jogos-com-eua-e-mexico-cee94fb3",
+        "category": "Desporto"
+      },
+      {
+        "title": "Chissumba poupado com o Sporting para estar apto nas 'finais' - A Bola",
+        "url": "https://www.abola.pt/noticias/chissumba-poupado-com-o-sporting-para-estar-apto-nas-finais-2026032017383826235",
+        "category": "Desporto"
+      },
+      {
+        "title": "Golo de Bruno Fernandes não chega para o Man. United vencer o Bournemouth - A Bola",
+        "url": "https://www.abola.pt/noticias/golo-de-bruno-fernandes-nao-chega-para-o-man-united-vencer-o-bournemouth-2026032022234739468",
+        "category": "Desporto"
+      },
+      {
+        "title": "Rodrigo 'contratou' Marcus e Casa ficou num (tra)Pinho (crónica) - A Bola",
+        "url": "https://www.abola.pt/noticias/rodrigo-contratou-marcus-e-casa-ficou-num-trapinho-cronica-2026032022442581508",
+        "category": "Desporto"
+      },
+      {
+        "title": "Sporting-Tondela já tem data (com asterisco) - Maisfutebol",
+        "url": "https://maisfutebol.iol.pt/sporting/tondela/sporting-tondela-ja-tem-data-com-asterisco",
+        "category": "Desporto"
+      }
+    ]
+  },
+  {
     "title": "2026-03-19 Sangue de cobra e o cabaz alimentar",
     "description": "Resumo das principais notícias do dia 2026-03-19 (edição Portugal).",
     "pub_date": "2026-03-20T01:00:00+00:00",
