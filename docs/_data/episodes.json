@@ -1,5 +1,241 @@
 [
   {
+    "title": "2026-03-21 Irão ataca a instalação nuclear de Dimona",
+    "description": "Resumo das principais notícias do dia 2026-03-21 (edição Portugal).",
+    "pub_date": "2026-03-22T01:00:00+00:00",
+    "url": "https://ia902907.us.archive.org/23/items/news-podcast-gonced8/2026-03-21.m4a",
+    "length": null,
+    "date": "2026-03-21",
+    "episode_type": "full",
+    "articles": [
+      {
+        "title": "Irão ataca a instalação nuclear de Dimona, epicentro do programa nuclear de Israel - jornaleconomico.sapo.pt",
+        "url": "<https://jornaleconomico.sapo.pt/noticias/irao-ataca-a-instalacao-nuclear-de-dimona-epicentro-do-programa-nuclear-de-israel/>",
+        "category": "Principal"
+      },
+      {
+        "title": "Quem é Luís Brites Lameiras, o juiz que André Ventura quer indicar para o Tribunal Constitucional? - Observador",
+        "url": "<https://observador.pt/2026/03/21/quem-e-luis-brites-lameiras-o-juiz-que-andre-ventura-quer-indicar-para-o-tribunal-constitucional/>",
+        "category": "Principal"
+      },
+      {
+        "title": "“O meu lugar é na rua.” Pelo direito à habitação, manifestantes resistem ao desânimo - Público",
+        "url": "<https://www.publico.pt/2026/03/21/economia/reportagem/lugar-rua-direito-habitacao-manifestantes-resistem-desanimo-2168732>",
+        "category": "Principal"
+      },
+      {
+        "title": "Trump afirma que EUA consideram “encerrar” guerra com o Irão; instalação nuclear de Natanz atacada - jornaleconomico.sapo.pt",
+        "url": "<https://jornaleconomico.sapo.pt/noticias/trump-afirma-que-eua-consideram-encerrar-guerra-com-o-irao-instalacao-nuclear-de-natanz-atacada/>",
+        "category": "Principal"
+      },
+      {
+        "title": "Marcha pela Vida em Lisboa atingida por objecto incendiário - Público",
+        "url": "<https://www.publico.pt/2026/03/21/sociedade/noticia/marcha-vida-lisboa-atingida-objecto-incendiario-2168736>",
+        "category": "Principal"
+      },
+      {
+        "title": "Portugal ao nível dos melhores e caso único fora do top-5 do ranking - SAPO",
+        "url": "<https://sapo.pt/artigo/portugal-ao-nivel-dos-melhores-e-caso-unico-fora-do-top-5-do-ranking-69be56d80fa22edc493adf91>",
+        "category": "Portugal"
+      },
+      {
+        "title": "«Surreal»: caos em Portugal já chegou ao país vizinho - A Bola",
+        "url": "<https://www.abola.pt/noticias/surreal-caos-em-portugal-ja-chegou-ao-pais-vizinho-2026032121495069801>",
+        "category": "Portugal"
+      },
+      {
+        "title": "Apoios de Portugal não estão a chegar a luso-venezuelanos carenciados - SAPO",
+        "url": "<https://sapo.pt/artigo/apoios-de-portugal-nao-estao-a-chegar-a-luso-venezuelanos-carenciados-69bf2e4334429fbf4ee552c2>",
+        "category": "Portugal"
+      },
+      {
+        "title": "Sydney Sweeney continua em Portugal. Agora, está a passear por Óbidos - nit.pt",
+        "url": "<https://www.nit.pt/fora-de-casa/na-cidade/sydney-sweeney-continua-em-portugal-agora-esta-a-passear-por-obidos>",
+        "category": "Portugal"
+      },
+      {
+        "title": "Guerra no Médio Oriente desvia 300 mil turistas britânicos para Portugal - Jornal de Negócios",
+        "url": "<https://www.jornaldenegocios.pt/empresas/turismo---lazer/detalhe/guerra-no-medio-oriente-desvia-300-mil-turistas-britanicos-para-portugal>",
+        "category": "Portugal"
+      },
+      {
+        "title": "Trump dá 48 horas ao Irão para reabrir o estreito de Ormuz | Médio Oriente - Público",
+        "url": "<https://www.publico.pt/2026/03/21/mundo/noticia/trump-fala-abrandar-guerra-contingente-eua-irao-reforcado-2168685>",
+        "category": "Mundo"
+      },
+      {
+        "title": "Israel ataca alvos em Teerão e no Líbano, Irão retalia e Trump admite abrandar ofensiva - Expresso",
+        "url": "<https://expresso.pt/internacional/2026-03-21-israel-ataca-alvos-em-teerao-e-no-libano-irao-retalia-e-trump-admite-abrandar-ofensiva-5886cdc8>",
+        "category": "Mundo"
+      },
+      {
+        "title": "Irão falha ataque com mísseis contra base americana no Oceano Índico - Jornal de Negócios",
+        "url": "<https://www.jornaldenegocios.pt/economia/mundo/detalhe/20260321-120216-estados-unidos-e-israel-atacam-complexo-nuclear-iraniano-de-natanz>",
+        "category": "Mundo"
+      },
+      {
+        "title": "“Cessar imediato das agressões dos EUA e Israel” é a única solução, diz presidente do Irão - 24 Notícias",
+        "url": "<https://24noticias.sapo.pt/atualidade/artigos/cessar-imediato-das-agressoes-dos-eua-e-israel-e-a-unica-solucao-diz-presidente-do-irao>",
+        "category": "Mundo"
+      },
+      {
+        "title": "Trump ameaça enviar ICE para garantir controlos nos aeroportos - Expresso",
+        "url": "<https://expresso.pt/lusa/2026-03-21-trump-ameaca-enviar-ice-para-garantir-controlos-nos-aeroportos-34185976>",
+        "category": "Mundo"
+      },
+      {
+        "title": "Os veículos elétricos são a melhor defesa contra a subida dos combustíveis? - Pplware",
+        "url": "<https://pplware.sapo.pt/motores/os-veiculos-eletricos-sao-a-melhor-defesa-contra-a-subida-dos-combustiveis/>",
+        "category": "Negócios"
+      },
+      {
+        "title": "Tribunal considera que Musk enganou acionistas da Twitter - Notícias ao Minuto",
+        "url": "<https://www.noticiasaominuto.com/tech/2959617/tribunal-considera-que-musk-enganou-acionistas-da-twitter>",
+        "category": "Negócios"
+      },
+      {
+        "title": "Euro 7 está a “asfixiar” os motores a gasolina… e o problema vai muito além das emissões - Pplware",
+        "url": "<https://pplware.sapo.pt/motores/euro-7-esta-a-asfixiar-os-motores-a-gasolina-e-o-problema-vai-muito-alem-das-emissoes/>",
+        "category": "Negócios"
+      },
+      {
+        "title": "Justiça francesa alerta autoridades dos EUA para possível valorização artificial do X de Elon Musk - Jornal de Negócios",
+        "url": "<https://www.jornaldenegocios.pt/empresas/tecnologias/redes-sociais/detalhe/justica-francesa-alerta-autoridades-dos-eua-para-possivel-valorizacao-artificial-do-x-de-elon-musk>",
+        "category": "Negócios"
+      },
+      {
+        "title": "Estes são os carros a gasolina que gastam menos do mercado - Razão Automóvel",
+        "url": "<https://www.razaoautomovel.com/noticias/guia-de-compra-carros-gasolina-gastam-menos-2026/>",
+        "category": "Negócios"
+      },
+      {
+        "title": "Nova escolha de coordenador para estrutura de missão das renováveis é \"ofensa à engenharia nacional\", critica ex-bastonário dos engenheiros - Expresso",
+        "url": "<https://expresso.pt/economia/2026-03-21-nova-escolha-de-coordenador-para-estrutura-de-missao-das-renovaveis-e-ofensa-a-engenharia-nacional-critica-ex-bastonario-dos-engenheiros-325bb866>",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "DarkSword, a nova ameaça que afecta milhões de iPhones - Público",
+        "url": "<https://www.publico.pt/2026/03/21/enter/noticia/darksword-nova-ameaca-afecta-milhoes-iphones-2168689>",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Google Maps recebe a maior atualização em anos: o que é o “Ask Maps” e como a IA vai mudar a navegação - Executive Digest",
+        "url": "<https://executivedigest.sapo.pt/google-maps-recebe-a-maior-atualizacao-em-anos-o-que-e-o-ask-maps-e-como-a-ia-vai-mudar-a-navegacao/>",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Elon Musk alimentou polémica com imagens sexuais falsas, acredita a Justiça francesa - Jornal de Notícias",
+        "url": "<https://www.jn.pt/media/artigo/elon-musk-alimentou-polemica-com-imagens-sexuais-falsas-acredita-a-justica-francesa/18064809>",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Regular influenciadores e IA: autora de petição quer que restrições a menores vão ainda mais longe - Público",
+        "url": "<https://www.publico.pt/2026/03/21/sociedade/noticia/regular-influenciadores-ia-autora-peticao-quer-restricoes-menores-vao-longe-2168725>",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Gonçalo Castelo-Branco: o anúncio do Nobel “sempre foi uma excitação, um nervoso miudinho” - Público",
+        "url": "<https://www.publico.pt/2026/03/21/ciencia/entrevista/goncalo-castelobranco-anuncio-nobel-excitacao-nervoso-miudinho-2168530>",
+        "category": "Ciência"
+      },
+      {
+        "title": "O que ficou do Pinhal de Leiria? Nada, ou antes, toneladas de lenha, mais vento e calor - Público",
+        "url": "<https://www.publico.pt/2026/03/21/local/reportagem/ficou-pinhal-leiria-nada-toneladas-lenha-vento-calor-2168656>",
+        "category": "Ciência"
+      },
+      {
+        "title": "\"Nunca recebi no meu consultório um homem que se deitasse no divã e falasse 'estou destruído porque hoje deixei o meu bebé na creche'. Mas ouço isso toda a semana das mulheres\" - CNN Portugal",
+        "url": "<https://cnnportugal.iol.pt/psicanalise/vera-iaconelli/nunca-recebi-no-meu-consultorio-um-homem-que-se-deitasse-no-diva-e-falasse-estou-destruido-porque-hoje-deixei-o-meu-bebe-na-creche-mas-ouco-isso-toda-a-semana-das-mulheres/20260321/69b7f1b0d34e28842c81cd72>",
+        "category": "Ciência"
+      },
+      {
+        "title": "Cientistas encontram no deserto do Atacama organismo raro que surpreende pesquisadores; entenda - O Globo",
+        "url": "<https://oglobo.globo.com/mundo/noticia/2026/03/21/cientistas-encontram-no-deserto-do-atacama-organismo-raro-que-surpreende-pesquisadores-entenda.ghtml>",
+        "category": "Ciência"
+      },
+      {
+        "title": "Esqueça o problema dos 3 corpos. Cientistas acabam de resolver o problema dos 100 mil - ZAP Notícias",
+        "url": "<https://zap.aeiou.pt/problema-100-mil-corpos-733101>",
+        "category": "Ciência"
+      },
+      {
+        "title": "Colesterol alto? Nutricionista revela qual o pequeno-almoço ideal - Notícias ao Minuto",
+        "url": "<https://www.noticiasaominuto.com/lifestyle/2957455/colesterol-alto-nutricionista-revela-qual-o-pequeno-almoco-ideal>",
+        "category": "Saúde"
+      },
+      {
+        "title": "Covid-19 pode aumentar risco de febre glandular, sugere estudo sueco - HealthNews",
+        "url": "<https://healthnews.pt/2026/03/21/covid-19-pode-aumentar-risco-de-febre-glandular-sugere-estudo-sueco/>",
+        "category": "Saúde"
+      },
+      {
+        "title": "Medicamentos com semaglutida associados a menor risco de agravamento de doenças mentais - TV RECORD EUROPA",
+        "url": "<https://recordeuropa.com/noticias/portugal/medicamentos-com-semaglutida-associados-a-menor-risco-de-agravamento-de-doencas-mentais-21-03-2026-324777>",
+        "category": "Saúde"
+      },
+      {
+        "title": "Por que motivo o mesmo vírus da constipação afeta mais umas pessoas do que outras? O nariz sabe - CNN Portugal",
+        "url": "<https://cnnportugal.iol.pt/constipacao/rinovirus/por-que-motivo-o-mesmo-virus-da-constipacao-afeta-mais-umas-pessoas-do-que-outras-o-nariz-sabe/20260321/69adbe14d34e28842c818383>",
+        "category": "Saúde"
+      },
+      {
+        "title": "Óculos de IA \"conversam\" com a memória e prometem devolver autonomia a pessoas com demência - O Antagonista",
+        "url": "<https://oantagonista.com.br/ladooa/entretenimento/oculos-de-ia-conversam-com-a-memoria-e-prometem-devolver-autonomia-a-pessoas-com-demencia/>",
+        "category": "Saúde"
+      },
+      {
+        "title": "\"Um dia olhas e pensas que não é a mesma pessoa, mas eu amo-o\" - Notícias ao Minuto",
+        "url": "<https://www.noticiasaominuto.com/fama/2959752/um-dia-olhas-e-pensas-que-nao-e-a-mesma-pessoa-mas-eu-amo-o>",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Divulgado vídeo da detenção de Justin Timberlake por condução sob efeito de álcool - Jornal de Notícias",
+        "url": "<https://www.jn.pt/jn-direto/artigo/divulgado-video-da-detencao-de-justin-timberlake-por-conducao-sob-efeito-de-alcool/18064695>",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Rem Koolhaas já tem o edifício que merece em Nova Iorque: New Museum reabre este fim-de-semana - Público",
+        "url": "<https://www.publico.pt/2026/03/21/culturaipsilon/noticia/rem-koolhaas-ja-edificio-merece-nova-iorque-new-museum-reabre-fimdesemana-2168717>",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Escultura fantasmagórica flutuou acima da Terra e foi captada em imagens impressionantes - Pplware",
+        "url": "<https://pplware.sapo.pt/ciencia/escultura-fantasmagorica-flutuou-acima-da-terra-e-foi-captada-em-imagens-impressionantes/>",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Ter muito dinheiro não basta: os segredos mais bem guardados para conseguir um lugar no exclusivo Baile da Rosa, no Mónaco, ao lado dos Grimaldi - flash.pt",
+        "url": "<https://www.flash.pt/celebridades/mundo/detalhe/ter-muito-dinheiro-nao-basta-os-segredos-mais-bem-guardados-para-conseguir-um-lugar-no-exclusivo-baile-da-rosa-no-monaco-ao-lado-dos-grimaldi>",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Pedreira em risco de derrocada deixa FC Porto sob alerta total - Notícias ao Minuto",
+        "url": "<https://www.noticiasaominuto.com/desporto/2959111/pedreira-em-risco-de-derrocada-deixa-fc-porto-sob-alerta-total>",
+        "category": "Desporto"
+      },
+      {
+        "title": "Triplos de Dunn levam dragão à vitória no clássico - A Bola",
+        "url": "<https://www.abola.pt/noticias/triplos-de-dunn-levam-dragao-a-vitoria-no-classico-2026032116590554241>",
+        "category": "Desporto"
+      },
+      {
+        "title": "Informação para os Sportinguistas que vão a Alverca - Sporting",
+        "url": "<https://www.sporting.pt/pt/noticias/futebol/equipa-principal/2026-03-21/informacao-para-os-sportinguistas-que-vao-a-alverca>",
+        "category": "Desporto"
+      },
+      {
+        "title": "Sporting resolve no fim e vence Caxinas em jogo cheio de golos - A Bola",
+        "url": "<https://www.abola.pt/noticias/sporting-resolve-no-fim-e-vence-caxinas-em-jogo-cheio-de-golos-2026032123014379243>",
+        "category": "Desporto"
+      },
+      {
+        "title": "Adiamento do jogo entre Sporting e Tondela abre o caos na Liga - SAPO",
+        "url": "<https://sapo.pt/artigo/adiamento-do-jogo-entre-sporting-e-tondela-abre-o-caos-na-liga-69be9b3f22532cdb108bb2de>",
+        "category": "Desporto"
+      }
+    ]
+  },
+  {
     "title": "2026-03-20 A falha humana nos sistemas perfeitos",
     "description": "Resumo das principais notícias do dia 2026-03-20 (edição Portugal).",
     "pub_date": "2026-03-21T01:00:00+00:00",
