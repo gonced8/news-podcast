@@ -28,7 +28,12 @@ _load_env = Path(__file__).resolve().parent.parent.parent / ".env"
 if _load_env.exists():
     load_dotenv(_load_env)
 
-from news_podcast.archive_upload import get_item_id, upload_episode
+from news_podcast.archive_upload import (
+    download_feed_artifacts,
+    format_episode_archive_basename,
+    get_item_id,
+    upload_episode,
+)
 from news_podcast.audio import (
     generate_episode,
     get_audio_duration_seconds,
@@ -126,18 +131,31 @@ def _episode_title_from_articles(target_date: date, articles_for_feed: list[dict
     return f"{target_date.isoformat()} {first_title}"
 
 
-def run(*, target_date_override: date | None = None) -> None:
+def run(*, target_date_override: date | None = None, dry_run: bool = False) -> None:
     """Run the full pipeline (collect → audio → upload → add-episode)."""
-    logger.info("Starting pipeline (news → NotebookLM → Archive.org → RSS)")
+    if dry_run:
+        logger.info("Starting pipeline (dry-run: will skip audio, upload, feed append)")
+    else:
+        logger.info("Starting pipeline (news → NotebookLM → Archive.org → RSS)")
     target_date = target_date_override or _get_target_date()
     _log_configuration(target_date)
     out_dir = Path(__file__).resolve().parent.parent.parent
     episodes_dir = out_dir / "episodes"
+    docs_dir = out_dir / "docs"
+
+    logger.info("Downloading feed.xml and episodes.json from Internet Archive")
+    download_feed_artifacts(docs_dir)
 
     md_path, articles_for_feed = collect_news_for_date(target_date, episodes_dir)
     if md_path is None or articles_for_feed is None:
         logger.error("No articles found for %s. Exiting.", target_date)
         sys.exit(1)
+
+    if dry_run:
+        logger.info(
+            "Dry-run complete (skipped: audio, episode upload, append_episode_and_save_feed)"
+        )
+        return
 
     doc = md_path.read_text(encoding="utf-8")
 
@@ -159,14 +177,14 @@ def run(*, target_date_override: date | None = None) -> None:
     size_mb = audio_path.stat().st_size / (1024 * 1024) if audio_path.exists() else 0
     logger.info("Audio saved to %s (%.2f MB)", audio_path, size_mb)
 
-    object_key = f"episodes/{target_date.isoformat()}.m4a"
+    remote_base = format_episode_archive_basename(feed_title)
+    object_key = f"episodes/{remote_base}.m4a"
     logger.info("Uploading episode to Archive.org (item: %s)", object_key)
     url = upload_episode(audio_path, object_key)
     logger.info("Episode uploaded: %s", url)
 
     length = audio_path.stat().st_size if audio_path.exists() else None
     duration_seconds = get_audio_duration_seconds(audio_path) if audio_path.exists() else None
-    docs_dir = out_dir / "docs"
     append_episode_and_save_feed(
         docs_dir,
         episode_date=target_date,
@@ -178,8 +196,6 @@ def run(*, target_date_override: date | None = None) -> None:
         articles=articles_for_feed,
     )
     logger.info("Updated docs/feed.xml and docs/_data/episodes.json")
-    if os.environ.get("GITHUB_ACTIONS") and os.environ.get("GITHUB_TOKEN"):
-        logger.info("CI: commit and push will be done by the workflow step")
     logger.info("Pipeline complete")
 
 

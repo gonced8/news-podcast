@@ -5,6 +5,11 @@ on:
     # 00:30 UTC to avoid "start of hour" queue delays
     - cron: "30 0 * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Skip audio, upload, feed append, format, and IA publish (only download + collect)"
+        type: boolean
+        default: false
 
 jobs:
   generate:
@@ -22,6 +27,8 @@ jobs:
       FEED_CATEGORY: ${{ vars.FEED_CATEGORY }}
       FEED_EMAIL: ${{ vars.FEED_EMAIL }}
       FEED_EXPLICIT: ${{ vars.FEED_EXPLICIT }}
+      FEED_IMAGE: ${{ vars.FEED_IMAGE }}
+      FEED_LINK: ${{ vars.FEED_LINK }}
       FEED_URL: ${{ vars.FEED_URL }}
       NEWS_MAX_ARTICLES_PER_FEED: ${{ vars.NEWS_MAX_ARTICLES_PER_FEED }}
     steps:
@@ -42,21 +49,31 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e .
 
-      - name: Run pipeline
-        run: python -m news_podcast.main
+      - name: Run pipeline (dry-run)
+        if: >-
+          github.event_name == 'workflow_dispatch' &&
+          (github.event.inputs.dry_run == true || github.event.inputs.dry_run == 'true')
+        run: news-podcast run --dry-run
 
-      - name: Format before commit
-        if: success()
+      - name: Run pipeline
+        if: >-
+          !(github.event_name == 'workflow_dispatch' &&
+          (github.event.inputs.dry_run == true || github.event.inputs.dry_run == 'true'))
+        run: news-podcast run
+
+      - name: Format before publish
+        if: >-
+          success() &&
+          !(github.event_name == 'workflow_dispatch' &&
+          (github.event.inputs.dry_run == true || github.event.inputs.dry_run == 'true'))
         run: make format-json format-xml
 
-      - name: Push feed and episodes
-        if: success()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/feed.xml docs/_data/episodes.json
-          git diff --staged --quiet || git commit -m "chore: update podcast feed and episodes"
-          git push origin HEAD
+      - name: Publish feed to Internet Archive
+        if: >-
+          success() &&
+          !(github.event_name == 'workflow_dispatch' &&
+          (github.event.inputs.dry_run == true || github.event.inputs.dry_run == 'true'))
+        run: news-podcast publish
 
 permissions:
-  contents: write
+  contents: read

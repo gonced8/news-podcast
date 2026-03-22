@@ -2,3 +2,7 @@
 title: Notícias do Dia
 description: Resumo diário das principais notícias (edição Portugal), em formato podcast.
 lang: pt
+# Internet Archive item id (same as ARCHIVE_ITEM_ID / default in code) — used for episodes.json URL in the browser
+archive_item_id: news-podcast-gonced8
+# Branded feed URL for all RSS links in the UI (Cloudflare redirects to IA feed.xml)
+podcast_feed_url: https://news-podcast.goncaloraposo.com/feed.xml
