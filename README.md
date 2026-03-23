@@ -1,13 +1,12 @@
 # Daily News Podcast
 
-Generates a ~20-minute daily podcast episode in European Portuguese (pt-PT) with two hosts discussing the previous day's main news. News is fetched from the **Portugal edition** of Google News (worldwide + local), then turned into audio with [notebooklm-py](https://github.com/teng-lin/notebooklm-py). Episodes are uploaded to **Archive.org** (free, unlimited storage and bandwidth) and the podcast RSS feed is served from GitHub Pages at **news-podcast.goncaloraposo.com**.
+Generates a ~20-minute daily podcast episode in European Portuguese (pt-PT) with two hosts discussing the previous day's main news. News is fetched from the **Portugal edition** of Google News (worldwide + local), then turned into audio with [notebooklm-py](https://github.com/teng-lin/notebooklm-py). Episodes and the RSS feed files are stored on **Internet Archive**; the public site at **news-podcast.goncaloraposo.com** lists episodes by loading `episodes.json` from Archive in the browser. Use a **Cloudflare redirect** (or similar) from `https://news-podcast.goncaloraposo.com/feed.xml` to the Archive `feed.xml` URL so subscribers use your branded link while `atom:link rel="self"` stays on that same branded URL.
 
 **News source:** The app fetches from **nine** Google News RSS feeds (Portugal edition): the [main top-stories feed](https://news.google.com/rss?hl=pt-PT&gl=PT&ceid=PT:pt), a **Portugal** topic (search), plus World, Business, Technology, Science, Health, Entertainment, and **Sports** (last; same locale). Items are filtered to the previous calendar day in Lisbon time, merged and deduplicated by URL. The text sent to NotebookLM is **plain Markdown** (HTML stripped from RSS descriptions) with one `## N. Title` + summary + source per story, which works better for audio overviews than raw HTML.
 
 ## Schedule
 
-- Runs **daily at 1am Lisbon time** (Europe/Lisbon) via GitHub Actions.
-- **Cron note**: GitHub Actions uses UTC. The workflow is set to `0 1 * * *` (1am UTC), which is 1am Lisbon in winter and **2am Lisbon in summer** (DST). Adjust the cron if you need strict 1am year-round (e.g. use a timezone-aware scheduler like cron-job.org).
+- Runs **daily shortly after midnight UTC** via GitHub Actions (see `.github/workflows/daily-podcast.yml` cron). **Cron note**: GitHub Actions uses UTC, not Lisbon time; adjust the schedule if you need a fixed local time year-round (DST shifts the Lisbon offset).
 
 ## Environment and secrets
 
@@ -22,18 +21,44 @@ Generates a ~20-minute daily podcast episode in European Portuguese (pt-PT) with
 | `FEED_CATEGORY` | No | Primary iTunes category (e.g. `News`, `News & Politics`). Default: `News`. |
 | `FEED_CATEGORY_SUB` | No | Optional subcategory under the primary category. |
 | `FEED_EXPLICIT` | No | Set to `true` if the show contains explicit content; default `false`. |
-| `FEED_URL` | No | Canonical feed URL for atom:link (default: `FEED_LINK/feed.xml`). |
+| `FEED_LINK` | No | Channel `<link>` in RSS (default: `https://news-podcast.goncaloraposo.com`). |
+| `FEED_IMAGE` | No | `itunes:image` URL (default: `FEED_LINK/artwork.png`). |
+| `FEED_URL` | No | Canonical feed URL for `atom:link rel="self"` (default: `FEED_LINK/feed.xml`). Keep this on your **branded** feed URL even when enclosures point at Archive.org. |
 | `EPISODE_DURATION` | No | NotebookLM episode length: `short` or `5` (~5 min), `default`/`medium` (~10 min, default), or `long`/`20` (~20 min; not available for pt-PT). |
 | `NEWS_MAX_ARTICLES_PER_FEED` | No | Max articles per topic after dedup (default: 5). Up to this many from each feed (Main, World, …). |
-| `GITHUB_TOKEN` | Yes (CI) | Default workflow token; needs repo write to push `feed.xml` and `docs/_data/episodes.json`. |
 
 No GNews or other news API key is required; news comes from the public Google News RSS (Portugal edition).
+
+**CI no longer pushes `feed.xml` or `episodes.json` to git.** The workflow uses `permissions: contents: read` and runs `news-podcast publish` to upload those files to your Archive item after `make format-json format-xml`.
 
 **Article count and order:** We pull from nine feeds (main + Portugal + seven topics), then deduplicate by URL. Articles are ordered **main news first, then topics**; within each feed we keep **Google’s RSS order** (relevance-based, not chronological — Google doesn’t document the exact algorithm). We cap at **5 articles per topic by default** (so up to 45 total); set `NEWS_MAX_ARTICLES_PER_FEED` to change the per-topic cap. The generated Markdown lists each article with its **topic** (e.g. **Tópico:** Main). Results are limited to **pubDate on the previous calendar day in Lisbon**.
 
 **Summaries:** Google News RSS often provides no real summary or only a list of related headlines. When the feed has no usable description we insert “(Resumo não disponível no feed.)”. For richer summaries you’d need a different source (e.g. a paid news API with full snippets).
 
-For **GitHub Actions**, add these as repository secrets: `NOTEBOOKLM_AUTH_JSON`, `ARCHIVE_ACCESS_KEY`, `ARCHIVE_SECRET_KEY`, and optionally `ARCHIVE_ITEM_ID`. The workflow uses the default `GITHUB_TOKEN` to push updated `docs/` (feed and episodes) after each run.
+For **GitHub Actions**, add these as repository secrets: `NOTEBOOKLM_AUTH_JSON`, `ARCHIVE_ACCESS_KEY`, `ARCHIVE_SECRET_KEY`. Set `ARCHIVE_ITEM_ID` (and optional `FEED_*`) as repository **variables** if you override defaults.
+
+### Migrating: seed Internet Archive before the first CI run without tracked feed files
+
+`docs/feed.xml` and `docs/_data/episodes.json` are **not** committed; each run **downloads** them from `https://archive.org/download/<ARCHIVE_ITEM_ID>/` before updating. **Once** (before merging or before the first scheduled run that expects IA), upload the current files:
+
+```bash
+news-podcast publish --feed docs/feed.xml --episodes docs/_data/episodes.json
+```
+
+Confirm both URLs return HTTP 200. After that, scheduled runs and local `news-podcast run` will download → update → format → publish.
+
+### Cloudflare (branded `/feed.xml`)
+
+Add a **single redirect** on `news-podcast.goncaloraposo.com`: path `/feed.xml` → `https://archive.org/download/<ARCHIVE_ITEM_ID>/feed.xml` (301 or 302). Some browsers or podcast apps may show the Archive URL after following the redirect; that is normal. Keeping **`FEED_URL`** on your branded URL preserves `atom:link rel="self"` for aggregators. Do **not** use registrar “masked” iframe forwarding for the feed (it serves HTML, not RSS).
+
+### Episode list on GitHub Pages (CORS)
+
+The site loads `https://archive.org/download/<item>/episodes.json` via `fetch`. Verify from your real Pages origin that the request succeeds. If Archive blocks your domain, options include a small reverse proxy on the same hostname or (last resort) copying JSON into the repo (duplicates the source of truth).
+
+### Dry-run
+
+- **CLI:** `news-podcast run --dry-run` (or `-n`) — downloads feed artifacts from IA, runs **collect** only; skips NotebookLM, episode upload, and feed append.
+- **Actions:** **Run workflow** with **dry_run** enabled — same as above and skips format + `news-podcast publish`.
 
 ## Quick start (local)
 
@@ -85,7 +110,7 @@ The project uses **pip + setuptools** (no Poetry). Create a virtual environment 
    news-podcast run
    ```
 
-   With `.env` in place, the app loads it automatically. It runs the full pipeline: **collect** → **audio** → **upload** → **add-episode**. In GitHub Actions, a separate workflow step commits and pushes `docs/feed.xml` and `docs/_data/episodes.json`.
+   With `.env` in place, the app loads it automatically. It runs the full pipeline: **download feed from IA** → **collect** → **audio** → **upload** → **add-episode** (updates local `docs/feed.xml` and `docs/_data/episodes.json`). In CI, the workflow then formats those files and runs **`news-podcast publish`** to upload them to Archive.org. Locally, after a full run, run `news-podcast publish` (or `make format-json format-xml` then `publish`) if you want to push the updated feed to IA.
 
 ## Formatting
 
@@ -109,7 +134,9 @@ You can run the pipeline in one go with `news-podcast run`, or run each step sep
 
 | Command | Description |
 | --- | --- |
-| `news-podcast run` | Full pipeline (collect → audio → upload → add-episode). Default when no subcommand is given. |
+| `news-podcast run` | Full pipeline: download `feed.xml` + `episodes.json` from IA → collect → audio → upload → add-episode. Default when no subcommand is given. |
+| `news-podcast run --dry-run` | Download from IA + collect only (no audio, upload, or feed changes). |
+| `news-podcast publish` | Upload `docs/feed.xml` and `docs/_data/episodes.json` to the Archive item (`--feed` / `--episodes` to override paths). |
 | `news-podcast collect` | Fetch news for a date, decode Google News links, write `episodes/news-{date}.md`. |
 | `news-podcast audio` | Generate audio from a markdown file using NotebookLM. Use `--date YYYY-MM-DD` or `--input PATH` and optional `--output PATH`. |
 | `news-podcast upload` | Upload a local audio file to Archive.org and **add or update** the episode in the feed. If an episode for that date already exists without a URL (e.g. from `add-episode`), it is updated with the URL. |
@@ -172,15 +199,15 @@ Requires `ARCHIVE_ACCESS_KEY` and `ARCHIVE_SECRET_KEY` (e.g. in `.env`) when upl
 
 ## RSS and GitHub Pages
 
-- The podcast RSS feed is at **<https://news-podcast.goncaloraposo.com/feed.xml>** (or the path you set in `docs/`). The feed is aligned with the **Spotify Podcast Delivery Specification** and Apple Podcasts requirements (itunes:category, itunes:explicit, itunes:duration, itunes:episodeType, atom:link self, XML declaration).
-- **Artwork:** Use a square image (e.g. `artwork.png`) at **1400×1400–3000×3000 px** (JPEG or PNG, HTTPS) for best compatibility with Spotify and Apple.
+- The public subscribe URL is **<https://news-podcast.goncaloraposo.com/feed.xml>** (redirect to Archive as above). The generated XML follows the **Spotify Podcast Delivery Specification** and Apple Podcasts requirements (itunes:category, itunes:explicit, itunes:duration, itunes:episodeType, atom:link self, XML declaration).
+- **Artwork:** Use a square image (e.g. `artwork.png`) at **1400×1400–3000×3000 px** (JPEG or PNG, HTTPS) for best compatibility with Spotify and Apple. Set **`FEED_IMAGE`** if the image is not at `FEED_LINK/artwork.png`.
 - Article links in episode descriptions are decoded from Google News redirect URLs to the original publisher URLs using [googlenewsdecoder](https://github.com/SSujitX/google-news-url-decoder).
-- **Local preview:** Run `make preview` to serve the site at <http://localhost:4000>. Requires **Ruby 3.0+** (e.g. `brew install ruby` then use that Ruby’s `gem`/`bundle`, or install via [rbenv](https://github.com/rbenv/rbenv)).
-- GitHub Pages is enabled from the `docs/` folder. The site uses **Jekyll**: `docs/_config.yml`, `docs/_layouts/default.html`, and `docs/index.html` (Liquid) render the episode list from `site.data.episodes`. The app writes episodes to `docs/_data/episodes.json`; Jekyll reads that same file as `site.data.episodes`. The custom domain `news-podcast.goncaloraposo.com` is set in repo Settings → Pages; add a CNAME record in your DNS pointing to `goncaloraposo.github.io`. A `CNAME` file in `docs/` keeps the domain across builds.
+- **Local preview:** Run `make preview` to serve the site at <http://localhost:4000>. Requires **Ruby 3.0+** (e.g. `brew install ruby` then use that Ruby’s `gem`/`bundle`, or install via [rbenv](https://github.com/rbenv/rbenv)). Ensure `docs/feed.xml` and `docs/_data/episodes.json` exist locally (download from IA or copy) so the pipeline and Jekyll-related tooling behave as expected; the episode **list** on the home page is loaded in the browser from Archive using `archive_item_id` and `podcast_feed_url` in `docs/_config.yml`.
+- GitHub Pages is enabled from the `docs/` folder. The custom domain `news-podcast.goncaloraposo.com` is set in repo Settings → Pages; add a CNAME record in your DNS pointing to `goncaloraposo.github.io`. A `CNAME` file in `docs/` keeps the domain across builds.
 
 ## Spotify
 
-1. **Add your email to the feed** (required for Spotify to verify ownership). Set `FEED_EMAIL` in `.env` (e.g. the same email as your Spotify account), then regenerate the feed (run the pipeline or upload a file so `docs/feed.xml` is rewritten). Commit and push so GitHub Pages serves the updated feed. Wait at least 15 minutes after the feed is live.
+1. **Add your email to the feed** (required for Spotify to verify ownership). Set `FEED_EMAIL` in `.env` (e.g. the same email as your Spotify account), then regenerate the feed (run the pipeline or `upload` so local `docs/feed.xml` is rewritten) and run **`news-podcast publish`** so Internet Archive serves the updated feed. Wait at least 15 minutes after the feed is live.
 1. **Submit the podcast**: Go to [Spotify for Podcasters → Submit](https://podcasters.spotify.com/dash/submit), sign in, and paste your feed URL: **<https://news-podcast.goncaloraposo.com/feed.xml>**
 1. **Verify**: Spotify will email you an 8-digit code; enter it in the submission form.
 1. **Complete**: Choose category (e.g. News), language (Portuguese), country, then Submit. New episodes will appear on Spotify automatically; no need to resubmit.
