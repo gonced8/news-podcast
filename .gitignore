@@ -2,6 +2,10 @@
 audios/
 episodes/
 
+# Feed artifacts are source-of-truth on Internet Archive; CI downloads then publishes (keep local copies untracked)
+docs/feed.xml
+docs/_data/episodes.json
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

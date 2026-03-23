@@ -5,50 +5,25 @@ title: Notícias do Dia – Podcast
 
 <h2 class="episodes-title">Episódios</h2>
 
-{% assign sorted_episodes = site.data.episodes | sort: "pub_date" | reverse %}
-{% if sorted_episodes.size == 0 %}
-  <p>Nenhum episódio disponível.</p>
-{% else %}
-  {% for ep in sorted_episodes %}
-    <article class="episode">
-      <h2>
-        {% if ep.url %}
-          <a href="{{ ep.url }}">{{ ep.title | escape }}</a>
-        {% else %}
-          {{ ep.title | escape }}
-        {% endif %}
-      </h2>
-      <p class="episode-meta">
-        {% if ep.pub_date %}
-          <span class="episode-date" data-date="{{ ep.pub_date }}">{{ ep.pub_date | date: "%Y-%m-%d" }}</span>
-        {% endif %}
-        {% if ep.duration_seconds %}
-          {% assign mins = ep.duration_seconds | divided_by: 60 %}
-          {% assign secs = ep.duration_seconds | modulo: 60 %}
-          <span>{{ mins }} min{% if secs > 0 %} {{ secs }} s{% endif %}</span>
-        {% endif %}
-      </p>
-      {% if ep.description and ep.description != "" %}
-        <p class="episode-desc">{{ ep.description | escape }}</p>
-      {% endif %}
-      {% if ep.articles and ep.articles.size > 0 %}
-        <section class="articles-section" aria-label="Notícias deste episódio">
-          <details class="articles-details">
-            <summary class="articles-summary">Ver notícias ({{ ep.articles.size }})</summary>
-            <ul class="articles-list">
-              {% assign prev_cat = "" %}
-              {% for art in ep.articles %}
-                {% assign cat = art.category | strip %}
-                {% if cat != "" and cat != prev_cat %}
-                  <li class="category-heading">{{ cat | escape }}</li>
-                  {% assign prev_cat = cat %}
-                {% endif %}
-                <li><a href="{{ art.url | escape }}" rel="noopener noreferrer">{{ art.title | escape }}</a></li>
-              {% endfor %}
-            </ul>
-          </details>
-        </section>
-      {% endif %}
-    </article>
-  {% endfor %}
-{% endif %}
+<p class="rss-static">
+  RSS:
+  <a href="{{ site.podcast_feed_url }}">{{ site.podcast_feed_url }}</a>
+</p>
+
+<p id="episodes-loading" class="episodes-loading">A carregar episódios…</p>
+<p id="episodes-error" class="episodes-error" style="display: none" role="alert"></p>
+<div id="episodes-root"></div>
+
+<noscript>
+  <p>
+    Ative JavaScript para ver a lista de episódios, ou subscreva o podcast em
+    <a href="{{ site.podcast_feed_url }}">{{ site.podcast_feed_url }}</a>.
+  </p>
+</noscript>
+
+<script>
+  window.__EPISODES_JSON_URL__ =
+    "https://archive.org/download/{{ site.archive_item_id }}/episodes.json";
+  window.__PODCAST_FEED_URL__ = "{{ site.podcast_feed_url }}";
+</script>
+<script src="{{ '/assets/episodes.js' | relative_url }}" defer></script>

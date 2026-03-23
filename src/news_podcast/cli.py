@@ -3,6 +3,7 @@ CLI for news-podcast: run the full pipeline or individual steps.
 
 Commands:
   run                 Full pipeline (collect → audio → upload → add-episode).
+  publish             Upload docs/feed.xml and docs/_data/episodes.json to Internet Archive.
   collect             Fetch news, decode links, write markdown and articles JSON.
   audio               Generate audio from a markdown file (NotebookLM).
   upload              Upload a local audio file to Archive.org and add/update the episode in the feed.
@@ -76,14 +77,6 @@ def _parse_date_from_filename(path: Path) -> date | None:
 def _stem_without_date_prefix(stem: str) -> str:
     """Remove leading YYYY-MM-DD separator from a stem, if present."""
     return re.sub(r"^\d{4}-\d{2}-\d{2}[-_ ]*", "", stem).strip()
-
-
-def _default_file_token(episode_date: date, file_path: Path) -> str:
-    """Build canonical filename token: YYYY-MM-DD_title (underscore separator)."""
-    stem_tail = _stem_without_date_prefix(file_path.stem)
-    if stem_tail:
-        return f"{episode_date.isoformat()}_{stem_tail}"
-    return episode_date.isoformat()
 
 
 def _default_episodes_dir() -> Path:
@@ -232,7 +225,7 @@ def cmd_upload(
     episodes_dir: Path,
 ) -> None:
     """Upload a local audio file to Archive.org and add or update the episode in the feed."""
-    from news_podcast.archive_upload import upload_episode
+    from news_podcast.archive_upload import format_episode_archive_basename, upload_episode
     from news_podcast.audio import get_audio_duration_seconds
     from news_podcast.feed import append_episode_and_save_feed, update_episode_url
 
@@ -244,7 +237,9 @@ def cmd_upload(
     if object_key_override:
         object_key = object_key_override
     else:
-        object_key = f"episodes/{_default_file_token(episode_date, file_path)}{ext}"
+        tail = _stem_without_date_prefix(file_path.stem).strip()
+        base = f"{episode_date.isoformat()}_{tail}" if tail else episode_date.isoformat()
+        object_key = f"episodes/{format_episode_archive_basename(base)}{ext}"
     logger.info("Uploading %s to Archive.org (key=%s)", file_path, object_key)
     url = upload_episode(file_path, object_key)
     length = file_path.stat().st_size
@@ -330,6 +325,14 @@ def cmd_add_episode(
         logger.info("Episode added (no URL yet); run upload to set URL later.")
 
 
+def cmd_publish(feed_path: Path, episodes_path: Path) -> None:
+    """Upload feed.xml and episodes.json to the Archive.org item."""
+    from news_podcast.archive_upload import upload_feed_files
+
+    upload_feed_files(feed_path, episodes_path)
+    logger.info("Published %s and %s to Internet Archive", feed_path, episodes_path)
+
+
 def cmd_backfill_durations(audios_dir: Path, docs_dir: Path) -> None:
     """Set duration_seconds from local audio files for episodes that have a URL but no duration."""
     from news_podcast.audio import get_audio_duration_seconds
@@ -393,7 +396,7 @@ def cmd_backfill_durations(audios_dir: Path, docs_dir: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="news-podcast",
-        description="Daily news podcast: run full pipeline or individual steps (collect, audio, upload, add-episode).",
+        description="Daily news podcast: run full pipeline, publish feed to Archive.org, or individual steps.",
     )
     subparsers = parser.add_subparsers(dest="command", help="Command")
 
@@ -408,7 +411,32 @@ def main() -> None:
         metavar="YYYY-MM-DD",
         help="Target episode date (default: previous day in Lisbon)",
     )
+    run_parser.add_argument(
+        "--dry-run",
+        "-n",
+        action="store_true",
+        help="Download feed from IA and collect news only; skip audio, upload, and feed updates",
+    )
     run_parser.set_defaults(command="run")
+
+    publish_parser = subparsers.add_parser(
+        "publish",
+        help="Upload feed.xml and episodes.json to Internet Archive (same paths as CI after format)",
+    )
+    publish_parser.add_argument(
+        "--feed",
+        type=Path,
+        default=None,
+        metavar="PATH",
+        help="Path to feed.xml (default: ./docs/feed.xml)",
+    )
+    publish_parser.add_argument(
+        "--episodes",
+        type=Path,
+        default=None,
+        metavar="PATH",
+        help="Path to episodes.json (default: ./docs/_data/episodes.json)",
+    )
 
     # collect
     collect_parser = subparsers.add_parser(
@@ -574,7 +602,15 @@ def main() -> None:
         from news_podcast.main import run
 
         target_date = date.fromisoformat(args.date) if getattr(args, "date", None) else None
-        run(target_date_override=target_date)
+        dry_run = bool(getattr(args, "dry_run", False))
+        run(target_date_override=target_date, dry_run=dry_run)
+        return
+
+    if args.command == "publish":
+        docs = _default_docs_dir().resolve()
+        feed_path = (args.feed or (docs / "feed.xml")).resolve()
+        episodes_path = (args.episodes or (docs / "_data" / "episodes.json")).resolve()
+        cmd_publish(feed_path, episodes_path)
         return
 
     if args.command == "collect":

@@ -17,9 +17,30 @@ logger = logging.getLogger(__name__)
 
 FEED_TITLE = "Notícias do Dia"
 FEED_DESCRIPTION = "Resumo diário das principais notícias (edição Portugal), em formato podcast com dois apresentadores."
-FEED_LINK = "https://news-podcast.goncaloraposo.com"
-FEED_IMAGE = f"{FEED_LINK}/artwork.png"
+_DEFAULT_FEED_LINK = "https://news-podcast.goncaloraposo.com"
 FEED_LANGUAGE = "pt-pt"
+
+
+def get_feed_link() -> str:
+    """Site / channel link (env FEED_LINK overrides default)."""
+    return os.environ.get("FEED_LINK", "").strip() or _DEFAULT_FEED_LINK
+
+
+def get_feed_image() -> str:
+    """itunes:image href (env FEED_IMAGE, else FEED_LINK/artwork.png)."""
+    env = os.environ.get("FEED_IMAGE", "").strip()
+    if env:
+        return env
+    link = get_feed_link().rstrip("/")
+    return f"{link}/artwork.png"
+
+
+def get_feed_self_url() -> str:
+    """atom:link rel=self href (env FEED_URL, else FEED_LINK/feed.xml)."""
+    env = os.environ.get("FEED_URL", "").strip()
+    if env:
+        return env
+    return f"{get_feed_link().rstrip('/')}/feed.xml"
 
 
 def build_episode_description_html(
@@ -143,11 +164,13 @@ def build_feed_xml(episodes: list[dict]) -> str:
         },
     )
     channel = ET.SubElement(root, "channel")
+    feed_link = get_feed_link()
+    feed_image = get_feed_image()
     ET.SubElement(channel, "title").text = FEED_TITLE
     ET.SubElement(channel, "description").text = FEED_DESCRIPTION
-    ET.SubElement(channel, "link").text = FEED_LINK
+    ET.SubElement(channel, "link").text = feed_link
     ET.SubElement(channel, "language").text = FEED_LANGUAGE
-    ET.SubElement(channel, "itunes:image", attrib={"href": FEED_IMAGE})
+    ET.SubElement(channel, "itunes:image", attrib={"href": feed_image})
     # itunes:author required by spec 5.8; email required by podcast validators (managingEditor + itunes:owner)
     feed_author = os.environ.get("FEED_AUTHOR", "").strip() or FEED_TITLE
     feed_email = os.environ.get("FEED_EMAIL", "").strip()
@@ -166,8 +189,8 @@ def build_feed_xml(episodes: list[dict]) -> str:
     # Channel-level itunes:explicit
     feed_explicit = os.environ.get("FEED_EXPLICIT", "false").strip().lower() == "true"
     ET.SubElement(channel, "itunes:explicit").text = "true" if feed_explicit else "false"
-    # atom:link self for discovery
-    feed_url = os.environ.get("FEED_URL", "").strip() or f"{FEED_LINK}/feed.xml"
+    # atom:link self for discovery (branded URL even when enclosure URLs are on archive.org)
+    feed_url = get_feed_self_url()
     ET.SubElement(
         channel,
         "atom:link",
