@@ -1,5 +1,242 @@
 [
   {
+    "title": "2026-03-22 Dos mísseis no Irão à vossa prestação",
+    "description": "Resumo das principais notícias do dia 2026-03-22 (edição Portugal).",
+    "pub_date": "2026-03-23T01:00:00+00:00",
+    "url": "https://archive.org/download/news-podcast-gonced8/2026-03-22.m4a",
+    "length": 35795415,
+    "date": "2026-03-22",
+    "duration_seconds": 1112,
+    "episode_type": "full",
+    "articles": [
+      {
+        "title": "Trump declara Partido Democrata como o \"maior inimigo da América\" após \"a morte do Irão\" - Jornal de Notícias",
+        "url": "https://www.jn.pt/mundo/artigo/trump-declara-partido-democrata-como-o-maior-inimigo-da-america-apos-a-morte-do-irao/18064923",
+        "category": "Principal"
+      },
+      {
+        "title": "Operação Lúmen: Juiz decide libertar todos os arguidos detidos - Diário de Notícias",
+        "url": "https://www.dn.pt/pol%C3%ADtica/operao-lmen-juiz-decide-libertar-todos-os-arguidos-detidos",
+        "category": "Principal"
+      },
+      {
+        "title": "Israel anuncia retaliação depois de ser alvo de um dos ataques mais graves desde o início da guerra - Expresso",
+        "url": "https://expresso.pt/internacional/2026-03-22-israel-anuncia-retaliacao-depois-de-ser-alvo-de-um-dos-ataques-mais-graves-desde-o-inicio-da-guerra-4b094bcf",
+        "category": "Principal"
+      },
+      {
+        "title": "Amanhã há greve da administração pública que ameaça paralisar serviços em todo o País - Executive Digest",
+        "url": "https://executivedigest.sapo.pt/amanha-ha-greve-da-administracao-publica-que-ameaca-paralisar-servicos-em-todo-o-pais/",
+        "category": "Principal"
+      },
+      {
+        "title": "Fofana foi um grande ás de trunfo na verdadeira cartada pelo título (as notas do FC Porto) - A Bola",
+        "url": "https://www.abola.pt/noticias/fofana-foi-um-grande-as-de-trunfo-na-verdadeira-cartada-pelo-titulo-as-notas-do-fc-porto-2026032210314376768",
+        "category": "Principal"
+      },
+      {
+        "title": "Atletismo: Portugal voltou a saltar para o título mundial à boleia de Gerson Baldé - Público",
+        "url": "https://www.publico.pt/2026/03/22/desporto/noticia/atletismo-portugal-voltou-saltar-titulo-mundial-boleia-gerson-balde-2168782",
+        "category": "Portugal"
+      },
+      {
+        "title": "Mundiais de atletismo: Portugal é rei do salto em comprimento e vice nos 1500 metros - SAPO",
+        "url": "https://sapo.pt/artigo/mundiais-de-atletismo-portugal-e-rei-do-salto-em-comprimento-e-vice-nos-1500-metros-69c061c70fa22edc491cab1f",
+        "category": "Portugal"
+      },
+      {
+        "title": "As medalhas de Portugal em Mundiais de atletismo em pista curta (fotos) - A Bola",
+        "url": "https://www.abola.pt/noticias/as-medalhas-de-portugal-em-mundiais-de-atletismo-em-pista-curta-fotos-2026032216441621864",
+        "category": "Portugal"
+      },
+      {
+        "title": "Foi encontrado o Melhor Pastor de Portugal: “É uma profissão muito dura” - SÁBADO",
+        "url": "https://www.sabado.pt/portugal/detalhe/foi-encontrado-o-melhor-pastor-de-portugal-e-uma-profissao-muito-dura",
+        "category": "Portugal"
+      },
+      {
+        "title": "Got Talent Portugal Episódio 9 - de 22 mar 2026 - RTP",
+        "url": "https://www.rtp.pt/play/p16134/e916984/got-talent-portugal",
+        "category": "Portugal"
+      },
+      {
+        "title": "Alemanha: sondagem dá vitória da CDU de Merz nas eleições de Renânia-Palatinado - Público",
+        "url": "https://www.publico.pt/2026/03/22/mundo/noticia/alemanha-sondagem-vitoria-cdu-merz-eleicoes-renaniapalatinado-2168775",
+        "category": "Mundo"
+      },
+      {
+        "title": "Trump cortou o petróleo a Cuba. A China está a investir em energia solar na ilha - Público",
+        "url": "https://www.publico.pt/2026/03/22/azul/noticia/trump-cortou-petroleo-cuba-china-investir-energia-solar-ilha-2168649",
+        "category": "Mundo"
+      },
+      {
+        "title": "Forças armadas cubanas estão a preparar-se para possível ataque militar dos EUA - Jornal de Notícias",
+        "url": "https://www.jn.pt/mundo/artigo/forcas-armadas-cubanas-estao-a-preparar-se-para-possivel-ataque-militar-dos-eua/18065001",
+        "category": "Mundo"
+      },
+      {
+        "title": "Ameaças e ataques sobem no Irão. O que aconteceu no 22º dia? - Observador",
+        "url": "https://observador.pt/2026/03/22/a-entrada-na-quarta-semana-de-guerra-no-irao-com-escaladas-das-ameacas-e-grandes-ataques-em-israel-o-que-aconteceu-no-22o-dia/",
+        "category": "Mundo"
+      },
+      {
+        "title": "Irã afirma ter abatido caça F-15 dos EUA em Hormuz, mas vídeo divulgado mostra mísseis errando o alvo - AEROIN",
+        "url": "https://aeroin.net/ira-afirma-ter-abatido-caca-f-15-dos-eua-em-hormuz-mas-video-divulgado-mostra-misseis-errando-o-alvo/",
+        "category": "Mundo"
+      },
+      {
+        "title": "Especialista financeiro alerta para “cenário catastrófico” que pode lançar o mundo numa recessão profunda - Executive Digest",
+        "url": "https://executivedigest.sapo.pt/especialista-financeiro-alerta-para-cenario-catastrofico-que-pode-lancar-o-mundo-numa-recessao-profunda/",
+        "category": "Negócios"
+      },
+      {
+        "title": "Juros vão voltar a subir. O que significa para crédito e aforro? - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/mercados/investidor-privado/detalhe/juros-vao-voltar-a-subir-o-que-significa-para-credito-e-aforro",
+        "category": "Negócios"
+      },
+      {
+        "title": "Poste Italiane lança OPA de 10 mil milhões sobre a Telecom Italia - Jornal de Negócios",
+        "url": "https://www.jornaldenegocios.pt/empresas/telecomunicacoes/detalhe/poste-italiane-lanca-opa-de-10-mil-milhoes-sobre-a-telecom-italia",
+        "category": "Negócios"
+      },
+      {
+        "title": "Depois de testar vários carros elétricos, este é o maior problema - 4gnews",
+        "url": "https://4gnews.pt/depois-de-testar-varios-carros-eletricos-este-e-o-maior-problema/",
+        "category": "Negócios"
+      },
+      {
+        "title": "Revolução de Farioli: o onze do FC Porto para o SC Braga - A Bola",
+        "url": "https://www.abola.pt/noticias/revolucao-de-farioli-o-onze-do-fc-porto-para-o-sc-braga-2026032215515021046",
+        "category": "Negócios"
+      },
+      {
+        "title": "O jogador contratado por IA - A Bola",
+        "url": "https://www.abola.pt/noticias/o-jogador-contratado-por-ia-2026032117190048848",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Firefox lança VPN grátis que não vende dados dos utilizadores - Pplware",
+        "url": "https://pplware.sapo.pt/browsers/firefox-lanca-vpn-gratis-que-nao-vende-dados-dos-utilizadores/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Microsoft reconhece problemas do Windows 11 e tem plano para o transformar - Pplware",
+        "url": "https://pplware.sapo.pt/microsoft/windows/microsoft-reconhece-problemas-do-windows-11-e-tem-plano-para-o-transformar/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Dois aviões, incluindo um gigante Airbus A380 da Emirates, foram atingidos por drones iranianos semanas atrás - AEROIN",
+        "url": "https://aeroin.net/dois-avioes-incluindo-um-gigante-airbus-a380-da-emirates-foram-atingidos-por-drones-iranianos-semanas-atras/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Primeira moto elétrica autoequilibrada do mundo entra em produção - Pplware",
+        "url": "https://pplware.sapo.pt/motores/primeira-moto-eletrica-autoequilibrada-do-mundo-entra-em-producao/",
+        "category": "Tecnologia"
+      },
+      {
+        "title": "Vem aí frio 'de rachar': tempestade vai baixar temperaturas em Portugal a partir desta data e estas serão as regiões atacadas - postal.pt",
+        "url": "https://postal.pt/nacional/tempo/vem-ai-frio-de-rachar-tempestade-vai-baixar-temperaturas-em-portugal-a-partir-desta-data-e-estas-serao-as-regioes-atacadas/",
+        "category": "Ciência"
+      },
+      {
+        "title": "Quanto dura um dia em cada planeta? A resposta vai surpreendê-lo - Pplware",
+        "url": "https://pplware.sapo.pt/ciencia/quanto-dura-um-dia-em-cada-planeta-a-resposta-vai-surpreende-lo/",
+        "category": "Ciência"
+      },
+      {
+        "title": "Protecção Civil registou 116 ocorrências na Madeira desde quinta-feira - dnoticias.pt",
+        "url": "https://www.dnoticias.pt/2026/3/22/485719-proteccao-civil-registou-116-ocorrencias-na-madeira-desde-quinta-feira/",
+        "category": "Ciência"
+      },
+      {
+        "title": "Cientistas criam células imunitárias dentro do corpo para combater o cancro - SIC Notícias",
+        "url": "https://sicnoticias.pt/ciencia/2026-03-22-cientistas-criam-celulas-imunitarias-dentro-do-corpo-para-combater-o-cancro-3401c604",
+        "category": "Ciência"
+      },
+      {
+        "title": "Antes de completarem um ano, bebés já conseguem ser “pequenos mentirosos astutos” - SIC Notícias",
+        "url": "https://sicnoticias.pt/ciencia/2026-03-22-bebes-sao-capazes-de-mentir-e-enganar-os-pais-antes-de-completarem-um-ano-29afdbb9",
+        "category": "Ciência"
+      },
+      {
+        "title": "Vontade de comer chocolate? Atenção, pode ser deficiência de magnésio - Notícias ao Minuto",
+        "url": "https://www.noticiasaominuto.com/lifestyle/2958216/vontade-de-comer-chocolate-atencao-pode-ser-deficiencia-de-magnesio",
+        "category": "Saúde"
+      },
+      {
+        "title": "Os microplásticos podem prejudicar a limpeza celular do sistema imunitário - Meteored Portugal",
+        "url": "https://www.tempo.pt/noticias/ciencia/os-microplasticos-podem-prejudicar-a-limpeza-celular-do-sistema-imunitario.html",
+        "category": "Saúde"
+      },
+      {
+        "title": "Ciência mostra como bactérias do intestino podem viajar até o cérebro, abrindo nova promessa contra o Alzheimer - O Globo",
+        "url": "https://oglobo.globo.com/saude/noticia/2026/03/22/ciencia-mostra-como-bacterias-do-intestino-podem-viajar-ate-o-cerebro-abrindo-nova-promessa-contra-o-alzheimer.ghtml",
+        "category": "Saúde"
+      },
+      {
+        "title": "Médicos desaconselham viagens para 2 destinos populares na Europa após deteção de vírus - nit.pt",
+        "url": "https://www.nit.pt/fit/saude/medicos-desaconselham-viagens-para-2-destinos-populares-na-europa-apos-detecao-de-virus",
+        "category": "Saúde"
+      },
+      {
+        "title": "Medicamentos para diabetes e obesidade associados a menor risco de agravamento de doenças mentais - Jornal de Notícias",
+        "url": "https://www.jn.pt/delas/artigo/medicamentos-para-diabetes-e-obesidade-associados-a-menor-risco-de-agravamento-de-doencas-mentais/18064383",
+        "category": "Saúde"
+      },
+      {
+        "title": "Eduardo Barroso: “Quando morrer se calhar vão pôr no caixão o símbolo do Sporting, mas o que quero é que ponham o símbolo dos transplantes. Gostava de ser recordado por isso” - Expresso",
+        "url": "https://expresso.pt/podcasts/geracao-40/2026-03-22-quando-morrer-se-calhar-vao-por-no-caixao-o-simbolo-do-sporting-mas-o-que-quero-e-que-ponham-o-simbolo-dos-transplantes-066550eb",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Novo visual! Margarida Corceiro arrasa com corte radical - cmjornal.pt",
+        "url": "https://www.cmjornal.pt/vidas/ultimas/detalhe/novo-visual-margarida-corceiro-arrasa-com-corte-radical",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Incrível: esta publicação de Georgina Rodríguez com Ronaldo custou mais de €15 milhões - A Bola",
+        "url": "https://www.abola.pt/noticias/incrivel-esta-publicacao-de-georgina-rodriguez-com-ronaldo-custou-mais-de-euro15-milhoes-2026032216245149455",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Casa dos Segredos- Chocante! Ariana descai-se e já saberá da relação entre Diogo e Eva: \"Tens de te calar\" - TV 7 Dias",
+        "url": "https://www.tv7dias.pt/casa-dos-segredos-chocante-ariana-descai-se-e-ja-sabera-da-relacao-entre-diogo-e-eva-tens-de-te-calar",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "Esposa de Jorginho desmente Chappell Roan sobre segurança: 'Estava com ela' - UOL",
+        "url": "https://www.uol.com.br/splash/noticias/2026/03/22/esposa-de-jorginho-desmente-chappell-roan-sobre-seguranca-estava-com-ela.ghtm",
+        "category": "Entretenimento"
+      },
+      {
+        "title": "A análise de Pedro Henriques ao Benfica-V. Guimarães - A Bola",
+        "url": "https://www.abola.pt/noticias/a-analise-de-pedro-henriques-ao-benfica-v-guimaraes-2026032121361675793",
+        "category": "Desporto"
+      },
+      {
+        "title": "Estoril Praia 1x2 Rio Ave - Resumo, Destaques e Crónica do Jogo - zerozero.pt",
+        "url": "https://www.zerozero.pt/noticias/2026-03-22-estoril-praia-rio-ave-cronica/1081077",
+        "category": "Desporto"
+      },
+      {
+        "title": "Luis Suárez e companhia mantém leão nas nuvens (as notas do Sporting) - A Bola",
+        "url": "https://www.abola.pt/noticias/luis-suarez-e-companhia-mantem-leao-nas-nuvens-as-notas-do-sporting-2026032221240678179",
+        "category": "Desporto"
+      },
+      {
+        "title": "Real Madrid-Atlético Madrid, o dérbi que também será de Silvino - A Bola",
+        "url": "https://www.abola.pt/noticias/real-madrid-atletico-madrid-o-derbi-que-tambem-sera-de-silvino-2026032117222817839",
+        "category": "Desporto"
+      },
+      {
+        "title": "Farioli: «Se isto foi penálti, fico curioso para perceber o critério do lance do Deniz Gül contra o Benfica» - zerozero.pt",
+        "url": "https://www.zerozero.pt/noticias/farioli-se-isto-foi-penalti-fico-curioso-para-perceber-o-criterio-do-lance-do-deniz-guel-contra-o-benfica-/1081155",
+        "category": "Desporto"
+      }
+    ]
+  },
+  {
     "title": "2026-03-21 Irão ataca a instalação nuclear de Dimona",
     "description": "Resumo das principais notícias do dia 2026-03-21 (edição Portugal).",
     "pub_date": "2026-03-22T01:00:00+00:00",
