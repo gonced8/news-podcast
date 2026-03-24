@@ -80,7 +80,7 @@ async def generate_episode_async(
     audio_length: AudioLength | None = None,
     instructions: (
         str | None
-    ) = "Dois apresentadores a discutir as notícias do dia em tom conversacional.",
+    ) = "Dois apresentadores portugueses a discutir as notícias do dia anterior em tom conversacional.",
 ) -> tuple[Path, str]:
     """
     Create a notebook, add the news document as a text source, generate audio, and download.
