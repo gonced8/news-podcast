@@ -10,11 +10,19 @@ on:
         description: "Skip audio, upload, feed append, format, and IA publish (only download + collect)"
         type: boolean
         default: false
+      episode_date:
+        description: "Episode date YYYY-MM-DD (optional). Leave empty for previous calendar day in Lisbon."
+        type: string
+        required: false
+        default: ""
 
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
+    concurrency:
+      group: daily-podcast-${{ github.repository }}
+      cancel-in-progress: false
     env:
       # Secrets (sensitive)
       ARCHIVE_ACCESS_KEY: ${{ secrets.ARCHIVE_ACCESS_KEY }}
@@ -49,17 +57,65 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e .
 
-      - name: Run pipeline (dry-run)
-        if: >-
-          github.event_name == 'workflow_dispatch' &&
-          (github.event.inputs.dry_run == true || github.event.inputs.dry_run == 'true')
-        run: news-podcast run --dry-run
+      - name: Resolve episode date
+        env:
+          MANUAL_DATE: >-
+            ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.episode_date || '' }}
+        run: |
+          python <<'PY' >> "$GITHUB_ENV"
+          import os
+          from datetime import date
 
-      - name: Run pipeline
+          from news_podcast.news import get_previous_day_lisbon
+
+          manual = (os.environ.get("MANUAL_DATE") or "").strip()
+          if manual:
+              episode = date.fromisoformat(manual).isoformat()
+          else:
+              episode = get_previous_day_lisbon().isoformat()
+          print(f"EPISODE_DATE={episode}")
+          PY
+
+      - name: Sync feed from Internet Archive
+        uses: nick-fields/retry@v3
+        with:
+          timeout_minutes: 10
+          max_attempts: 3
+          retry_wait_seconds: 20
+          command: >-
+            python -c "from pathlib import Path; from news_podcast.archive_upload import download_feed_artifacts; download_feed_artifacts(Path('docs'))"
+
+      - name: Fetch news
+        uses: nick-fields/retry@v3
+        with:
+          timeout_minutes: 20
+          max_attempts: 3
+          retry_wait_seconds: 30
+          command: news-podcast collect --date "${{ env.EPISODE_DATE }}"
+
+      - name: Generate audio (NotebookLM)
         if: >-
+          success() &&
           !(github.event_name == 'workflow_dispatch' &&
           (github.event.inputs.dry_run == true || github.event.inputs.dry_run == 'true'))
-        run: news-podcast run
+        uses: nick-fields/retry@v3
+        with:
+          timeout_minutes: 60
+          max_attempts: 3
+          retry_wait_seconds: 60
+          command: news-podcast audio --date "${{ env.EPISODE_DATE }}"
+
+      - name: Upload episode to Internet Archive
+        if: >-
+          success() &&
+          !(github.event_name == 'workflow_dispatch' &&
+          (github.event.inputs.dry_run == true || github.event.inputs.dry_run == 'true'))
+        uses: nick-fields/retry@v3
+        with:
+          timeout_minutes: 25
+          max_attempts: 3
+          retry_wait_seconds: 45
+          command: news-podcast upload "episodes/${{ env.EPISODE_DATE }}.m4a" --date "${{ env.EPISODE_DATE }}"
 
       - name: Format before publish
         if: >-
@@ -73,7 +129,12 @@ jobs:
           success() &&
           !(github.event_name == 'workflow_dispatch' &&
           (github.event.inputs.dry_run == true || github.event.inputs.dry_run == 'true'))
-        run: news-podcast publish
+        uses: nick-fields/retry@v3
+        with:
+          timeout_minutes: 15
+          max_attempts: 3
+          retry_wait_seconds: 30
+          command: news-podcast publish
 
 permissions:
   contents: read
