@@ -193,22 +193,32 @@ def cmd_audio(
 ) -> None:
     """Generate audio from a markdown file using NotebookLM."""
     from news_podcast.audio import generate_episode
+    from news_podcast.main import _episode_title_from_articles
 
     if episode_date is not None:
         in_path = input_path or (episodes_dir / f"news-{episode_date.isoformat()}.md")
-        out_path = output_path or (episodes_dir / f"{episode_date.isoformat()}.mp3")
+        # Match full pipeline (main.run): m4a path and Notebook title from collected articles.
+        out_path = output_path or (episodes_dir / f"{episode_date.isoformat()}.m4a")
     else:
         if not input_path or not input_path.exists():
             logger.error("Need --input PATH or --date YYYY-MM-DD.")
             sys.exit(1)
         in_path = input_path
-        out_path = output_path or (episodes_dir / f"{in_path.stem.replace('news-', '')}.mp3")
+        out_path = output_path or (episodes_dir / f"{in_path.stem.replace('news-', '')}.m4a")
 
     if not in_path.exists():
         logger.error("Input file not found: %s", in_path)
         sys.exit(1)
     doc = in_path.read_text(encoding="utf-8")
-    title = f"Notícias de {in_path.stem.replace('news-', '')}"
+    if episode_date is not None:
+        articles = _load_episode_articles(
+            episode_date=episode_date,
+            episodes_dir=episodes_dir,
+            articles_json_path=None,
+        ) or []
+        title = _episode_title_from_articles(episode_date, articles)
+    else:
+        title = f"Notícias de {in_path.stem.replace('news-', '')}"
     logger.info("Generating audio from %s -> %s", in_path, out_path)
     generate_episode(doc, out_path, title=title)
     logger.info("Saved %s (%.2f MB)", out_path, out_path.stat().st_size / (1024 * 1024))
@@ -471,7 +481,7 @@ def main() -> None:
         "--output",
         type=Path,
         metavar="PATH",
-        help="Path for output audio (default: episodes/{date}.mp3)",
+        help="Path for output audio (default: episodes/{date}.m4a)",
     )
     audio_parser.add_argument(
         "--date",
