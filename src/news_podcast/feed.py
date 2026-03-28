@@ -266,9 +266,16 @@ def update_episode_url(
     url: str,
     length: int | None = None,
     duration_seconds: int | None = None,
+    title: str | None = None,
+    description: str | None = None,
+    articles: list[dict] | None = None,
 ) -> bool:
     """
-    Find an episode with the given date and no URL; set its url, length, and optional duration, then rebuild feed.
+    Find an episode with the given date and no URL; set its URL metadata and rebuild feed.
+
+    Besides URL/length/duration, this can also backfill title/description/articles when
+    placeholders were created without complete metadata.
+
     Returns True if an episode was updated, False otherwise.
     """
     episodes_path = docs_dir / "_data" / "episodes.json"
@@ -281,6 +288,19 @@ def update_episode_url(
                 ep["length"] = length
             if duration_seconds is not None:
                 ep["duration_seconds"] = duration_seconds
+            if title and not (ep.get("title") or "").strip():
+                ep["title"] = title
+            if description and not (ep.get("description") or "").strip():
+                ep["description"] = description
+            if articles and not ep.get("articles"):
+                ep["articles"] = [
+                    {
+                        "title": a.get("title", ""),
+                        "url": a.get("url", ""),
+                        "category": a.get("category", ""),
+                    }
+                    for a in articles
+                ]
             save_episodes_json(episodes_path, episodes)
             feed_xml = build_feed_xml(episodes)
             (docs_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")

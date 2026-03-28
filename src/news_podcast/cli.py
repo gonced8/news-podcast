@@ -238,6 +238,7 @@ def cmd_upload(
     from news_podcast.archive_upload import format_episode_archive_basename, upload_episode
     from news_podcast.audio import get_audio_duration_seconds
     from news_podcast.feed import append_episode_and_save_feed, update_episode_url
+    from news_podcast.main import _episode_title_from_articles
 
     if not file_path.exists():
         logger.error("File not found: %s", file_path)
@@ -254,24 +255,27 @@ def cmd_upload(
     url = upload_episode(file_path, object_key)
     length = file_path.stat().st_size
     logger.info("URL: %s", url)
+    articles = _load_episode_articles(
+        episode_date=episode_date,
+        episodes_dir=episodes_dir,
+        articles_json_path=None,
+    )
+    title = _episode_title_from_articles(episode_date, articles or [])
+    description = (
+        f"Resumo das principais notícias do dia {episode_date.isoformat()} (edição Portugal)."
+    )
+
     updated = update_episode_url(
-        docs_dir, episode_date, url, length, duration_seconds=duration_seconds
+        docs_dir,
+        episode_date,
+        url,
+        length,
+        duration_seconds=duration_seconds,
+        title=title,
+        description=description,
+        articles=articles,
     )
     if not updated:
-        display_tail = _stem_without_date_prefix(file_path.stem).replace("_", " ").strip()
-        title = (
-            f"{episode_date.isoformat()} {display_tail}"
-            if display_tail
-            else episode_date.isoformat()
-        )
-        description = (
-            f"Resumo das principais notícias do dia {episode_date.isoformat()} (edição Portugal)."
-        )
-        articles = _load_episode_articles(
-            episode_date=episode_date,
-            episodes_dir=episodes_dir,
-            articles_json_path=None,
-        )
         append_episode_and_save_feed(
             docs_dir,
             episode_date=episode_date,
