@@ -260,6 +260,21 @@ def save_episodes_json(path: Path, episodes: list[dict]) -> None:
     path.write_text(json.dumps(episodes, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+def _should_backfill_title(existing_title: object, episode_date: date) -> bool:
+    """Return True when the existing title is blank or still just a date/placeholder."""
+    if not isinstance(existing_title, str):
+        return True
+    normalized = existing_title.strip()
+    if not normalized:
+        return True
+    date_str = episode_date.isoformat()
+    if normalized == date_str:
+        return True
+    if normalized == f"Notícias de {date_str}":
+        return True
+    return False
+
+
 def update_episode_url(
     docs_dir: Path,
     episode_date: date,
@@ -288,7 +303,7 @@ def update_episode_url(
                 ep["length"] = length
             if duration_seconds is not None:
                 ep["duration_seconds"] = duration_seconds
-            if title and not (ep.get("title") or "").strip():
+            if title and _should_backfill_title(ep.get("title"), episode_date):
                 ep["title"] = title
             if description and not (ep.get("description") or "").strip():
                 ep["description"] = description
