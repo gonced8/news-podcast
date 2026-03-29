@@ -52,6 +52,17 @@ from news_podcast.news import (
 logger = logging.getLogger(__name__)
 
 
+def _episode_audio_path(episodes_dir: Path, feed_title: str, extension: str = ".m4a") -> Path:
+    """Build a local audio filename that preserves the episode title tail.
+
+    Example:
+    2026-03-28 Mísseis carros elétricos e o novo tabuleiro
+    -> episodes/2026-03-28_Mísseis_carros_elétricos_e_o_novo_tabuleiro.m4a
+    """
+    basename = format_episode_archive_basename(feed_title)
+    return episodes_dir / f"{basename}{extension}"
+
+
 def _log_configuration(target_date: date) -> None:
     """Log the effective configuration used for this run."""
     logger.info(
@@ -160,11 +171,11 @@ def run(*, target_date_override: date | None = None, dry_run: bool = False) -> N
     doc = md_path.read_text(encoding="utf-8")
 
     notebook_title = _episode_title_from_articles(target_date, articles_for_feed)
-    audio_path = episodes_dir / f"{target_date.isoformat()}.m4a"
+    initial_audio_path = episodes_dir / f"{target_date.isoformat()}.m4a"
     logger.info("Starting audio generation (NotebookLM)")
     audio_path, episode_title = generate_episode(
         doc,
-        audio_path,
+        initial_audio_path,
         title=notebook_title,
     )
     # NotebookLM may return the artifact title without the date prefix; ensure feed title always has it
@@ -174,6 +185,11 @@ def run(*, target_date_override: date | None = None, dry_run: bool = False) -> N
         if episode_title.strip().startswith(date_prefix)
         else f"{target_date.isoformat()} {episode_title.strip()}"
     )
+    final_audio_path = _episode_audio_path(episodes_dir, feed_title, extension=audio_path.suffix or ".m4a")
+    if audio_path != final_audio_path:
+        final_audio_path.parent.mkdir(parents=True, exist_ok=True)
+        audio_path.replace(final_audio_path)
+        audio_path = final_audio_path
     size_mb = audio_path.stat().st_size / (1024 * 1024) if audio_path.exists() else 0
     logger.info("Audio saved to %s (%.2f MB)", audio_path, size_mb)
 
