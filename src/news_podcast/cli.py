@@ -79,6 +79,23 @@ def _stem_without_date_prefix(stem: str) -> str:
     return re.sub(r"^\d{4}-\d{2}-\d{2}[-_ ]*", "", stem).strip()
 
 
+def _title_from_audio_filename(episode_date: date, file_path: Path) -> str | None:
+    """Build episode title from local audio filename when it carries a meaningful tail.
+
+    Examples:
+    - 2026-03-28_Mísseis_carros_elétricos_e_o_novo_tabuleiro.m4a
+      -> 2026-03-28 Mísseis carros elétricos e o novo tabuleiro
+    - 2026-03-28.m4a -> None (no tail)
+    """
+    tail = _stem_without_date_prefix(file_path.stem)
+    if not tail:
+        return None
+    cleaned_tail = re.sub(r"[_\s]+", " ", tail).strip(" -_.,;:")
+    if not cleaned_tail:
+        return None
+    return f"{episode_date.isoformat()} {cleaned_tail}"
+
+
 def _default_episodes_dir() -> Path:
     """Default episodes dir: ./episodes relative to cwd (run from repo root)."""
     return Path.cwd() / "episodes"
@@ -260,7 +277,9 @@ def cmd_upload(
         episodes_dir=episodes_dir,
         articles_json_path=None,
     )
-    title = _episode_title_from_articles(episode_date, articles or [])
+    title = _title_from_audio_filename(episode_date, file_path) or _episode_title_from_articles(
+        episode_date, articles or []
+    )
     description = (
         f"Resumo das principais notícias do dia {episode_date.isoformat()} (edição Portugal)."
     )
