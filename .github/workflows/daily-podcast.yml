@@ -105,6 +105,20 @@ jobs:
           retry_wait_seconds: 60
           command: news-podcast audio --date "${{ env.EPISODE_DATE }}"
 
+      - name: Resolve audio file path
+        if: >-
+          success() &&
+          !(github.event_name == 'workflow_dispatch' &&
+          (github.event.inputs.dry_run == true || github.event.inputs.dry_run == 'true'))
+        run: |
+          AUDIO_FILE=$(ls episodes/${{ env.EPISODE_DATE }}*.m4a 2>/dev/null | head -1)
+          if [ -z "$AUDIO_FILE" ]; then
+            echo "::error::No audio file found for ${{ env.EPISODE_DATE }}"
+            exit 1
+          fi
+          echo "AUDIO_FILE=$AUDIO_FILE" >> "$GITHUB_ENV"
+          echo "Found audio: $AUDIO_FILE"
+
       - name: Upload episode to Internet Archive
         if: >-
           success() &&
@@ -115,7 +129,7 @@ jobs:
           timeout_minutes: 25
           max_attempts: 3
           retry_wait_seconds: 45
-          command: news-podcast upload "episodes/${{ env.EPISODE_DATE }}.m4a" --date "${{ env.EPISODE_DATE }}"
+          command: news-podcast upload "${{ env.AUDIO_FILE }}" --date "${{ env.EPISODE_DATE }}"
 
       - name: Format before publish
         if: >-
