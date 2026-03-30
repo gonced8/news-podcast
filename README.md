@@ -138,8 +138,8 @@ You can run the pipeline in one go with `news-podcast run`, or run each step sep
 | `news-podcast run --dry-run` | Download from IA + collect only (no audio, upload, or feed changes). |
 | `news-podcast publish` | Upload `docs/feed.xml` and `docs/_data/episodes.json` to the Archive item (`--feed` / `--episodes` to override paths). |
 | `news-podcast collect` | Fetch news for a date, decode Google News links, write `episodes/news-{date}.md`. |
-| `news-podcast audio` | Generate audio from a markdown file using NotebookLM. Use `--date YYYY-MM-DD` or `--input PATH` and optional `--output PATH`. |
-| `news-podcast upload` | Upload a local audio file to Archive.org and **add or update** the episode in the feed. If an episode for that date already exists without a URL (e.g. from `add-episode`), it is updated with the URL. |
+| `news-podcast audio` | Generate audio from a markdown file using NotebookLM. Use `--date YYYY-MM-DD` or `--input PATH` and optional `--output PATH`. With `--date` and no `--output`, the file is renamed to `episodes/{date}_{slug}.m4a` from the NotebookLM artifact title, and `episodes/{date}.meta.json` stores the lossless feed title for `upload`. |
+| `news-podcast upload` | Upload a local audio file to Archive.org and **add or update** the episode in the feed. Episode title: `feed_title` from `episodes/{date}.meta.json` if present; else derived from the filename; else from the first article headline. Use `--episodes-dir` if not `./episodes`. If an episode for that date already exists without a URL (e.g. from `add-episode`), it is updated with the URL. |
 | `news-podcast add-episode` | **Only add** an episode to the list (no upload). Pass a **file** (e.g. `episodes/news-{date}.md`) to derive title/date and load articles from the markdown, or use `--date` and `--title`. Optional `--url`; if omitted, adds a placeholder—run `upload` later to set the URL. Optional: `--articles-json` (fallback if articles can’t be parsed from the markdown), `--description`, `--length`, `--duration`, `--docs-dir`. |
 
 ### Examples (step-by-step)
@@ -149,12 +149,13 @@ You can run the pipeline in one go with `news-podcast run`, or run each step sep
 news-podcast collect
 news-podcast collect --date 2026-02-26
 
-# 2. Generate audio from the markdown produced by collect
+# 2. Generate audio from the markdown produced by collect (renames to
+#    episodes/2026-02-26_<artifact_slug>.m4a and writes episodes/2026-02-26.meta.json)
 news-podcast audio --date 2026-02-26
-# or: news-podcast audio --input episodes/news-2026-02-26.md --output episodes/2026-02-26.mp3
+# or fixed output path (no rename / no meta): --input ... --output episodes/custom.m4a
 
-# 3. Upload the audio and add/update the episode in the feed (one command)
-news-podcast upload episodes/2026-02-26.mp3 --date 2026-02-26
+# 3. Upload the audio and add/update the episode in the feed (use the path after rename)
+news-podcast upload episodes/2026-02-26_<artifact_slug>.m4a --date 2026-02-26
 
 # 4. Or add the episode first (no URL), then upload later to set the URL
 news-podcast add-episode episodes/2026-02-26.mp3 --date 2026-02-26 \
