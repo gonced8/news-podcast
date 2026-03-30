@@ -79,6 +79,18 @@ def _stem_without_date_prefix(stem: str) -> str:
     return re.sub(r"^\d{4}-\d{2}-\d{2}[-_ ]*", "", stem).strip()
 
 
+def _load_episode_meta(episodes_dir: Path, episode_date: date) -> dict | None:
+    """Load sidecar JSON written by `news-podcast audio --date` (lossless feed_title)."""
+    meta_path = episodes_dir / f"{episode_date.isoformat()}.meta.json"
+    if not meta_path.exists():
+        return None
+    try:
+        data = json.loads(meta_path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else None
+    except (json.JSONDecodeError, OSError):
+        return None
+
+
 def _title_from_audio_filename(episode_date: date, file_path: Path) -> str | None:
     """Build episode title from local audio filename when it carries a meaningful tail.
 
@@ -207,10 +219,12 @@ def cmd_audio(
     output_path: Path | None,
     episode_date: date | None,
     episodes_dir: Path,
+    *,
+    explicit_output: bool = False,
 ) -> None:
     """Generate audio from a markdown file using NotebookLM."""
     from news_podcast.audio import generate_episode
-    from news_podcast.main import _episode_title_from_articles
+    from news_podcast.main import _episode_audio_path, _episode_title_from_articles
 
     if episode_date is not None:
         in_path = input_path or (episodes_dir / f"news-{episode_date.isoformat()}.md")
@@ -237,8 +251,34 @@ def cmd_audio(
     else:
         title = f"Notícias de {in_path.stem.replace('news-', '')}"
     logger.info("Generating audio from %s -> %s", in_path, out_path)
-    generate_episode(doc, out_path, title=title)
-    logger.info("Saved %s (%.2f MB)", out_path, out_path.stat().st_size / (1024 * 1024))
+    audio_path, artifact_title = generate_episode(doc, out_path, title=title)
+
+    if episode_date is not None and not explicit_output:
+        date_prefix = f"{episode_date.isoformat()} "
+        feed_title = (
+            artifact_title
+            if artifact_title.strip().startswith(date_prefix)
+            else f"{episode_date.isoformat()} {artifact_title.strip()}"
+        )
+        final_audio_path = _episode_audio_path(
+            episodes_dir, feed_title, extension=audio_path.suffix or ".m4a"
+        )
+        if audio_path != final_audio_path:
+            final_audio_path.parent.mkdir(parents=True, exist_ok=True)
+            audio_path.replace(final_audio_path)
+            audio_path = final_audio_path
+        meta_path = episodes_dir / f"{episode_date.isoformat()}.meta.json"
+        meta_path.write_text(
+            json.dumps(
+                {"feed_title": feed_title, "audio_file": audio_path.name},
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        logger.info("Wrote episode metadata %s", meta_path)
+
+    logger.info("Saved %s (%.2f MB)", audio_path, audio_path.stat().st_size / (1024 * 1024))
 
 
 # --- upload (upload to Archive.org and add/update episode in feed) ----------
@@ -277,9 +317,14 @@ def cmd_upload(
         episodes_dir=episodes_dir,
         articles_json_path=None,
     )
-    title = _title_from_audio_filename(episode_date, file_path) or _episode_title_from_articles(
-        episode_date, articles or []
-    )
+    meta = _load_episode_meta(episodes_dir, episode_date)
+    feed_from_meta = (meta or {}).get("feed_title")
+    if isinstance(feed_from_meta, str) and feed_from_meta.strip():
+        title = feed_from_meta.strip()
+    else:
+        title = _title_from_audio_filename(episode_date, file_path) or _episode_title_from_articles(
+            episode_date, articles or []
+        )
     description = (
         f"Resumo das principais notícias do dia {episode_date.isoformat()} (edição Portugal)."
     )
@@ -504,7 +549,7 @@ def main() -> None:
         "--output",
         type=Path,
         metavar="PATH",
-        help="Path for output audio (default: episodes/{date}.m4a)",
+        help="Path for output audio (default: episodes/{date}.m4a, then renamed to episodes/{date}_{slug}.m4a when using --date)",
     )
     audio_parser.add_argument(
         "--date",
@@ -546,6 +591,12 @@ def main() -> None:
         type=Path,
         default=None,
         help="Directory containing feed.xml and _data/episodes.json (default: ./docs in cwd)",
+    )
+    upload_parser.add_argument(
+        "--episodes-dir",
+        type=Path,
+        default=None,
+        help="Episodes directory (for news-*.md and *.meta.json; default: ./episodes in cwd)",
     )
 
     # add-episode (only add to list; no upload; optional url)
@@ -657,7 +708,8 @@ def main() -> None:
         episodes_dir = (getattr(args, "episodes_dir", None) or _default_episodes_dir()).resolve()
         in_path = args.input.resolve() if getattr(args, "input", None) else None
         out_path = args.output.resolve() if getattr(args, "output", None) else None
-        cmd_audio(in_path, out_path, episode_date, episodes_dir)
+        explicit_output = getattr(args, "output", None) is not None
+        cmd_audio(in_path, out_path, episode_date, episodes_dir, explicit_output=explicit_output)
         return
 
     if args.command == "upload":
