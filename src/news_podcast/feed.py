@@ -16,7 +16,7 @@ from news_podcast.news import FEED_LABELS
 logger = logging.getLogger(__name__)
 
 FEED_TITLE = "Notícias do Dia"
-FEED_DESCRIPTION = "Resumo diário das principais notícias (edição Portugal), em formato podcast com dois apresentadores."
+FEED_DESCRIPTION = "Resumo diário das principais notícias (edição Portugal), em formato podcast com dois apresentadores. Gerado por IA."
 _DEFAULT_FEED_LINK = "https://news-podcast.goncaloraposo.com"
 FEED_LANGUAGE = "pt-pt"
 
