@@ -1,6 +1,6 @@
 # Jekyll config for GitHub Pages (source: docs/)
 title: Notícias do Dia
-description: Resumo diário das principais notícias (edição Portugal), em formato podcast.
+description: Resumo diário das principais notícias (edição Portugal), em formato podcast com dois apresentadores. Gerado por IA.
 lang: pt
 # Internet Archive item id (same as ARCHIVE_ITEM_ID / default in code) — used for episodes.json URL in the browser
 archive_item_id: news-podcast-gonced8
