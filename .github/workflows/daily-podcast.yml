@@ -150,5 +150,19 @@ jobs:
           retry_wait_seconds: 30
           command: news-podcast publish
 
+      - name: Upload run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-podcast-${{ env.EPISODE_DATE }}
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            episodes/news-${{ env.EPISODE_DATE }}.md
+            episodes/${{ env.EPISODE_DATE }}.meta.json
+            episodes/${{ env.EPISODE_DATE }}*.m4a
+            docs/feed.xml
+            docs/_data/episodes.json
+
 permissions:
   contents: read
