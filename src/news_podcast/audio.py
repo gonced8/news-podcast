@@ -20,6 +20,7 @@ logger = logging.getLogger(__name__)
 # Env key for optional episode duration override (e.g. "short" for ~5 min, "medium" for ~10 min).
 # Note: "long" is not available for pt-PT; default is medium.
 EPISODE_DURATION_ENV = "EPISODE_DURATION"
+NOTEBOOK_CLEANUP_THRESHOLD = 50
 
 _AUDIO_LENGTH_MAP = {
     "short": AudioLength.SHORT,
@@ -70,6 +71,48 @@ async def _wait_for_audio_with_feedback(
         interval = min(interval * 1.5, max_interval)
 
 
+async def _delete_oldest_notebook_if_needed(
+    client: NotebookLMClient,
+    *,
+    threshold: int = NOTEBOOK_CLEANUP_THRESHOLD,
+) -> None:
+    """Delete the oldest NotebookLM notebook when the account is at or above threshold."""
+    notebooks = await client.notebooks.list()
+    if len(notebooks) < threshold:
+        logger.info(
+            "NotebookLM cleanup skipped: %d notebooks (threshold: %d)",
+            len(notebooks),
+            threshold,
+        )
+        return
+
+    notebooks_with_timestamps = [
+        notebook
+        for notebook in notebooks
+        if getattr(notebook, "created_at", None) is not None
+        or getattr(notebook, "updated_at", None) is not None
+    ]
+    if not notebooks_with_timestamps:
+        logger.warning(
+            "NotebookLM cleanup skipped: %d notebooks but none had a timestamp",
+            len(notebooks),
+        )
+        return
+
+    oldest = min(
+        notebooks_with_timestamps,
+        key=lambda notebook: getattr(notebook, "created_at", None)
+        or getattr(notebook, "updated_at"),
+    )
+    notebook_id = getattr(oldest, "id")
+    logger.info(
+        "NotebookLM cleanup: deleting oldest notebook %s (%s)",
+        notebook_id,
+        getattr(oldest, "title", "untitled"),
+    )
+    await client.notebooks.delete(notebook_id)
+
+
 async def generate_episode_async(
     news_document: str,
     output_path: str | Path,
@@ -100,6 +143,7 @@ async def generate_episode_async(
     artifact_title = title  # fallback if we cannot read from API
     client = await NotebookLMClient.from_storage()
     async with client:
+        await _delete_oldest_notebook_if_needed(client)
         logger.info("Creating NotebookLM notebook: %s", title)
         nb = await client.notebooks.create(title)
         logger.info("Adding news document as source (waiting for processing)")
