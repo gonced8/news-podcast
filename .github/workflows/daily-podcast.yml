@@ -4,6 +4,8 @@ on:
   schedule:
     # 00:30 UTC to avoid "start of hour" queue delays
     - cron: "30 0 * * *"
+    # Catch up if GitHub drops the primary schedule; the episode guard makes this a no-op otherwise
+    - cron: "30 12 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -39,6 +41,7 @@ jobs:
       FEED_LINK: ${{ vars.FEED_LINK }}
       FEED_URL: ${{ vars.FEED_URL }}
       NEWS_MAX_ARTICLES_PER_FEED: ${{ vars.NEWS_MAX_ARTICLES_PER_FEED }}
+      SKIP_EXISTING_EPISODE: "false"
     steps:
       - uses: actions/checkout@v4
 
@@ -85,7 +88,39 @@ jobs:
           command: >-
             python -c "from pathlib import Path; from news_podcast.archive_upload import download_feed_artifacts; download_feed_artifacts(Path('docs'))"
 
+      - name: Check for existing scheduled episode
+        if: github.event_name == 'schedule'
+        run: |
+          python <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          episode_date = os.environ["EPISODE_DATE"]
+          episodes = json.loads(
+              Path("docs/_data/episodes.json").read_text(encoding="utf-8")
+          )
+          exists = any(
+              episode.get("date") == episode_date
+              and str(episode.get("url") or "").strip()
+              for episode in episodes
+          )
+          with Path(os.environ["GITHUB_ENV"]).open("a", encoding="utf-8") as env_file:
+              env_file.write(
+                  f"SKIP_EXISTING_EPISODE={'true' if exists else 'false'}\n"
+              )
+
+          if exists:
+              print(
+                  f"Published episode {episode_date} already exists; "
+                  "skipping this scheduled run."
+              )
+          else:
+              print(f"No published episode found for {episode_date}; continuing.")
+          PY
+
       - name: Fetch news
+        if: env.SKIP_EXISTING_EPISODE != 'true'
         uses: nick-fields/retry@v3
         with:
           timeout_minutes: 20
@@ -96,6 +131,7 @@ jobs:
       - name: Generate audio (NotebookLM)
         if: >-
           success() &&
+          env.SKIP_EXISTING_EPISODE != 'true' &&
           !(github.event_name == 'workflow_dispatch' &&
           (github.event.inputs.dry_run == true || github.event.inputs.dry_run == 'true'))
         uses: nick-fields/retry@v3
@@ -108,6 +144,7 @@ jobs:
       - name: Resolve audio file path
         if: >-
           success() &&
+          env.SKIP_EXISTING_EPISODE != 'true' &&
           !(github.event_name == 'workflow_dispatch' &&
           (github.event.inputs.dry_run == true || github.event.inputs.dry_run == 'true'))
         run: |
@@ -122,6 +159,7 @@ jobs:
       - name: Upload episode to Internet Archive
         if: >-
           success() &&
+          env.SKIP_EXISTING_EPISODE != 'true' &&
           !(github.event_name == 'workflow_dispatch' &&
           (github.event.inputs.dry_run == true || github.event.inputs.dry_run == 'true'))
         uses: nick-fields/retry@v3
@@ -134,6 +172,7 @@ jobs:
       - name: Format before publish
         if: >-
           success() &&
+          env.SKIP_EXISTING_EPISODE != 'true' &&
           !(github.event_name == 'workflow_dispatch' &&
           (github.event.inputs.dry_run == true || github.event.inputs.dry_run == 'true'))
         run: make format-json format-xml
@@ -141,6 +180,7 @@ jobs:
       - name: Publish feed to Internet Archive
         if: >-
           success() &&
+          env.SKIP_EXISTING_EPISODE != 'true' &&
           !(github.event_name == 'workflow_dispatch' &&
           (github.event.inputs.dry_run == true || github.event.inputs.dry_run == 'true'))
         uses: nick-fields/retry@v3
