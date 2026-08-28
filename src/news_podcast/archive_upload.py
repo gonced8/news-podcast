@@ -107,7 +107,7 @@ def download_feed_artifacts(docs_dir: Path) -> None:
     except json.JSONDecodeError as e:
         raise RuntimeError(f"Invalid JSON from {json_url}: {e}") from e
     if not isinstance(data, list):
-        raise RuntimeError("episodes.json from Archive must be a JSON array")
+        raise TypeError("episodes.json from Archive must be a JSON array")
     json_dest.write_text(
         json.dumps(data, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",

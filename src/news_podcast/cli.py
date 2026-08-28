@@ -18,7 +18,7 @@ import json
 import logging
 import re
 import sys
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -718,7 +718,7 @@ def main() -> None:
             episode_date = date.fromisoformat(args.date)
         else:
             parsed = _parse_date_from_filename(file_path)
-            episode_date = parsed if parsed is not None else (date.today() - timedelta(days=1))
+            episode_date = parsed if parsed is not None else _get_target_date(None)
         object_key = getattr(args, "object_key", None)
         docs_dir = (getattr(args, "docs_dir", None) or _default_docs_dir()).resolve()
         episodes_dir = (getattr(args, "episodes_dir", None) or _default_episodes_dir()).resolve()
@@ -733,7 +733,7 @@ def main() -> None:
                 ep_date = date.fromisoformat(args.date)
             else:
                 parsed = _parse_date_from_filename(file_path)
-                ep_date = parsed if parsed is not None else (date.today() - timedelta(days=1))
+                ep_date = parsed if parsed is not None else _get_target_date(None)
             display_tail = _stem_without_date_prefix(file_path.stem).replace("_", " ").strip()
             title = args.title or (
                 f"{ep_date.isoformat()} {display_tail}" if display_tail else ep_date.isoformat()
