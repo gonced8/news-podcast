@@ -181,7 +181,8 @@ def fetch_articles_for_date(target_date: date) -> list[Article]:
                 len(batch),
                 new_from_feed,
             )
-        except Exception as e:
+        # Keep collecting when a third-party parser or one feed fails unexpectedly.
+        except Exception as e:  # noqa: BLE001
             logger.error(
                 "RSS feed %s failed (skipping): %s — URL: %s",
                 label,
@@ -270,7 +271,8 @@ def decode_article_urls(
                     logger.debug("Decoded article URL to %s", r["decoded_url"][:60])
                 else:
                     result.append(a)
-            except Exception as e:
+            # Preserve the original URL if the third-party decoder fails unexpectedly.
+            except Exception as e:  # noqa: BLE001
                 logger.warning("Failed to decode URL %s: %s", url[:50], e)
                 result.append(a)
         else:
