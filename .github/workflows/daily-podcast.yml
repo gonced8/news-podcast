@@ -5,7 +5,7 @@ on:
     # 00:30 UTC to avoid "start of hour" queue delays
     - cron: "30 0 * * *"
     # Catch up if GitHub drops the primary schedule; the episode guard makes this a no-op otherwise
-    - cron: "30 6 * * *"
+    - cron: "30 12 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
