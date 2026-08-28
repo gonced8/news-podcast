@@ -101,10 +101,9 @@ async def _delete_oldest_notebook_if_needed(
 
     oldest = min(
         notebooks_with_timestamps,
-        key=lambda notebook: getattr(notebook, "created_at", None)
-        or getattr(notebook, "updated_at"),
+        key=lambda notebook: getattr(notebook, "created_at", None) or notebook.updated_at,
     )
-    notebook_id = getattr(oldest, "id")
+    notebook_id = oldest.id
     logger.info(
         "NotebookLM cleanup: deleting oldest notebook %s (%s)",
         notebook_id,
@@ -225,10 +224,10 @@ def get_audio_duration_seconds(path: Path) -> int | None:
         )
         value = (proc.stdout or "").strip()
         if value:
-            seconds = int(round(float(value)))
+            seconds = round(float(value))
             if seconds > 0:
                 return seconds
-    except Exception:
+    except (OSError, subprocess.SubprocessError, ValueError, OverflowError):
         return None
 
     return None
