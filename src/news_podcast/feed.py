@@ -270,9 +270,7 @@ def _should_backfill_title(existing_title: object, episode_date: date) -> bool:
     date_str = episode_date.isoformat()
     if normalized == date_str:
         return True
-    if normalized == f"Notícias de {date_str}":
-        return True
-    return False
+    return normalized == f"Notícias de {date_str}"
 
 
 def update_episode_url(
