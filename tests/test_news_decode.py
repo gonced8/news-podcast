@@ -5,6 +5,17 @@ from news_podcast.news import decode_article_urls
 GOOGLE_URL = "https://news.google.com/rss/articles/example?oc=5"
 
 
+def test_googlenewsdecoder_imports_its_selectolax_backend():
+    """Catch incompatible transitive selectolax releases during clean installs."""
+    from googlenewsdecoder import gnewsdecoder
+
+    # googlenewsdecoder 0.1.7 imports this legacy Modest-backed alias.
+    from selectolax.parser import HTMLParser
+
+    assert callable(gnewsdecoder)
+    assert HTMLParser("<p>ok</p>").css_first("p").text() == "ok"
+
+
 def test_decode_article_urls_accepts_0_1_7_response_format():
     articles = [{"title": "Example", "url": GOOGLE_URL, "category": "Principal"}]
 
