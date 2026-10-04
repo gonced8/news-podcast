@@ -1,7 +1,5 @@
 from unittest.mock import patch
 
-import pytest
-
 from news_podcast.news import decode_article_urls
 
 GOOGLE_URL = "https://news.google.com/rss/articles/example?oc=5"
@@ -9,11 +7,12 @@ GOOGLE_URL = "https://news.google.com/rss/articles/example?oc=5"
 
 def test_googlenewsdecoder_imports_its_selectolax_backend():
     """Catch incompatible transitive selectolax releases during clean installs."""
-    pytest.importorskip("googlenewsdecoder")
+    from googlenewsdecoder import gnewsdecoder
 
     # googlenewsdecoder 0.1.7 imports this legacy Modest-backed alias.
     from selectolax.parser import HTMLParser
 
+    assert callable(gnewsdecoder)
     assert HTMLParser("<p>ok</p>").css_first("p").text() == "ok"
 
 
