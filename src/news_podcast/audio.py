@@ -117,12 +117,15 @@ async def generate_episode_async(
     output_path: str | Path,
     *,
     title: str = "Notícias do dia",
-    language: str = "pt",
+    language: str = "pt_PT",
     audio_format: AudioFormat = AudioFormat.DEEP_DIVE,
     audio_length: AudioLength | None = None,
-    instructions: (
-        str | None
-    ) = "Dois apresentadores portugueses a discutir as notícias do dia anterior em tom conversacional.",
+    instructions: str | None = (
+        "Dois apresentadores portugueses a discutir as notícias do dia anterior "
+        "em tom conversacional. Todo o episódio deve ser em português europeu "
+        "(português de Portugal), com pronúncia, vocabulário e construções "
+        "gramaticais de Portugal. Não usar português do Brasil nem sotaque brasileiro."
+    ),
 ) -> tuple[Path, str]:
     """
     Create a notebook, add the news document as a text source, generate audio, and download.
@@ -153,7 +156,12 @@ async def generate_episode_async(
             wait=True,
             wait_timeout=300.0,
         )
-        logger.info("Starting audio generation (format=%s, length=%s)", audio_format, audio_length)
+        logger.info(
+            "Starting audio generation (language=%s, format=%s, length=%s)",
+            language,
+            audio_format,
+            audio_length,
+        )
         status = await client.artifacts.generate_audio(
             nb.id,
             language=language,
