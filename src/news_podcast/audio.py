@@ -140,6 +140,11 @@ async def generate_episode_async(
     path.parent.mkdir(parents=True, exist_ok=True)
     if audio_length is None:
         audio_length = get_audio_length_from_env()
+    if language.lower().replace("-", "_") == "pt_pt" and audio_length == AudioLength.LONG:
+        logger.warning(
+            "Long audio is unavailable for %s; using the default episode duration", language
+        )
+        audio_length = AudioLength.DEFAULT
     logger.info("Episode duration: %s (set EPISODE_DURATION to override)", audio_length.name)
 
     artifact_title = title  # fallback if we cannot read from API
