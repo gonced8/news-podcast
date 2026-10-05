@@ -24,7 +24,7 @@ Generates a ~20-minute daily podcast episode in European Portuguese (pt-PT) with
 | `FEED_LINK` | No | Channel `<link>` in RSS (default: `https://news-podcast.goncaloraposo.com`). |
 | `FEED_IMAGE` | No | `itunes:image` URL (default: `FEED_LINK/artwork.png`). |
 | `FEED_URL` | No | Canonical feed URL for `atom:link rel="self"` (default: `FEED_LINK/feed.xml`). Keep this on your **branded** feed URL even when enclosures point at Archive.org. |
-| `EPISODE_DURATION` | No | NotebookLM episode length: `short` or `5` (~5 min), `default`/`medium` (~10 min, default), or `long`/`20` (~20 min; not available for pt-PT). |
+| `EPISODE_DURATION` | No | NotebookLM episode length: `short` or `5` (~5 min), `default`/`medium` (~10 min, default), or `long`/`20` (~20 min; falls back to default for pt-PT). |
 | `NEWS_MAX_ARTICLES_PER_FEED` | No | Max articles per topic after dedup (default: 5). Up to this many from each feed (Main, World, …). |
 
 No GNews or other news API key is required; news comes from the public Google News RSS (Portugal edition).
