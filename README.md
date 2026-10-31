@@ -29,7 +29,7 @@ Generates a ~20-minute daily podcast episode in European Portuguese (pt-PT) with
 
 No GNews or other news API key is required; news comes from the public Google News RSS (Portugal edition).
 
-**CI no longer pushes `feed.xml` or `episodes.json` to git.** The workflow uses `permissions: contents: read` and runs `news-podcast publish` to upload those files to your Archive item after `make format-json format-xml`.
+**CI no longer pushes `feed.xml` or `episodes.json` to git.** The workflow uses read-only repository permissions and publishes through resumable jobs: prepare/generate, upload audio, publish `episodes.json`, publish `feed.xml`, and verify. A failed publishing job can therefore be re-run without regenerating the audio.
 
 **Article count and order:** We pull from nine feeds (main + Portugal + seven topics), then deduplicate by URL. Articles are ordered **main news first, then topics**; within each feed we keep **Google’s RSS order** (relevance-based, not chronological — Google doesn’t document the exact algorithm). We cap at **5 articles per topic by default** (so up to 45 total); set `NEWS_MAX_ARTICLES_PER_FEED` to change the per-topic cap. The generated Markdown lists each article with its **topic** (e.g. **Tópico:** Main). Results are limited to **pubDate on the previous calendar day in Lisbon**.
 
@@ -59,6 +59,12 @@ The site loads `https://archive.org/download/<item>/episodes.json` via `fetch`. 
 
 - **CLI:** `news-podcast run --dry-run` (or `-n`) — downloads feed artifacts from IA, runs **collect** only; skips NotebookLM, episode upload, and feed append.
 - **Actions:** **Run workflow** with **dry_run** enabled — same as above and skips format + `news-podcast publish`.
+
+### Resume a failed run
+
+Every non-dry run keeps `daily-podcast-YYYY-MM-DD` and the post-upload publication state for 7 days. To resume, use **Run workflow**, set `episode_date`, and set `resume_run_id` to the failed run ID. The workflow downloads that run's audio/news artifact, synchronizes the latest public indexes, skips an identical audio file already on Archive.org, and continues from publication. It never replaces the current indexes with the artifact's older copies.
+
+Archive.org `429`/`502`/`503`/`504` and `total_tasks_queued` failures use waits of 1, 2, 4, 8, and 15 minutes. Authentication and validation errors fail immediately.
 
 ## Quick start (local)
 
@@ -136,7 +142,7 @@ You can run the pipeline in one go with `news-podcast run`, or run each step sep
 | --- | --- |
 | `news-podcast run` | Full pipeline: download `feed.xml` + `episodes.json` from IA → collect → audio → upload → add-episode. Default when no subcommand is given. |
 | `news-podcast run --dry-run` | Download from IA + collect only (no audio, upload, or feed changes). |
-| `news-podcast publish` | Upload `docs/feed.xml` and `docs/_data/episodes.json` to the Archive item (`--feed` / `--episodes` to override paths). |
+| `news-podcast publish` | Upload the public indexes to Archive.org. Use `--target episodes`, `--target feed`, or the default `--target all` (JSON first, then XML); `--feed` / `--episodes` override paths. |
 | `news-podcast collect` | Fetch news for a date, decode Google News links, write `episodes/news-{date}.md`. |
 | `news-podcast audio` | Generate audio from a markdown file using NotebookLM. Use `--date YYYY-MM-DD` or `--input PATH` and optional `--output PATH`. With `--date` and no `--output`, the file is renamed to `episodes/{date}_{slug}.m4a` from the NotebookLM artifact title, and `episodes/{date}.meta.json` stores the lossless feed title for `upload`. |
 | `news-podcast upload` | Upload a local audio file to Archive.org and **add or update** the episode in the feed. Episode title: `feed_title` from `episodes/{date}.meta.json` if present; else derived from the filename; else from the first article headline. Use `--episodes-dir` if not `./episodes`. If an episode for that date already exists without a URL (e.g. from `add-episode`), it is updated with the URL. |
