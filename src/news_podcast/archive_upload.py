@@ -12,6 +12,7 @@ import json
 import logging
 import os
 import re
+import tempfile
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -219,6 +220,68 @@ def upload_feed_files(
         upload_feed_file(episodes_path, "episodes.json")
     if target in {"feed", "all"}:
         upload_feed_file(feed_path, "feed.xml")
+
+
+def reconcile_feed_artifacts(
+    feed_path: Path,
+    episodes_path: Path,
+    *,
+    prefer_local_date: str | None = None,
+) -> None:
+    """Merge public episodes into a local checkpoint and rebuild its RSS feed.
+
+    Public entries win date conflicts except for ``prefer_local_date``, which
+    identifies the episode this run is publishing. This makes rerunning an old
+    checkpoint monotonic without discarding an intended update to its episode.
+    """
+    from news_podcast.feed import build_feed_xml, load_episodes_json, save_episodes_json
+
+    feed_path = Path(feed_path)
+    episodes_path = Path(episodes_path)
+    with tempfile.TemporaryDirectory(prefix="news-podcast-public-") as temp_dir:
+        remote_docs = Path(temp_dir) / "docs"
+        download_feed_artifacts(remote_docs)
+        public_episodes = load_episodes_json(remote_docs / "_data" / "episodes.json")
+
+    local_episodes = load_episodes_json(episodes_path)
+
+    def episode_identity(episode: dict) -> tuple[str, str]:
+        episode_date = episode.get("date")
+        if isinstance(episode_date, str) and episode_date:
+            return ("date", episode_date)
+        for field in ("url", "guid"):
+            value = episode.get(field)
+            if isinstance(value, str) and value:
+                return (field, value)
+        return ("content", json.dumps(episode, sort_keys=True, ensure_ascii=False))
+
+    local_preferred = any(
+        episode.get("date") == prefer_local_date for episode in local_episodes
+    )
+    preserved_public = [
+        episode
+        for episode in public_episodes
+        if not (local_preferred and episode.get("date") == prefer_local_date)
+    ]
+    public_identities = {episode_identity(episode) for episode in preserved_public}
+    merged = list(preserved_public)
+    for episode in local_episodes:
+        identity = episode_identity(episode)
+        if identity in public_identities:
+            continue
+        merged.append(episode)
+        public_identities.add(identity)
+    merged.sort(key=lambda episode: str(episode.get("date") or ""), reverse=True)
+
+    save_episodes_json(episodes_path, merged)
+    feed_path.parent.mkdir(parents=True, exist_ok=True)
+    feed_path.write_text(build_feed_xml(merged), encoding="utf-8")
+    logger.info(
+        "Reconciled publication state: %d public + %d local = %d episodes",
+        len(public_episodes),
+        len(local_episodes),
+        len(merged),
+    )
 
 
 def _file_md5(path: Path) -> str:

@@ -162,7 +162,8 @@ jobs:
       - name: Fetch news
         if: >-
           env.SKIP_EXISTING_EPISODE != 'true' &&
-          !(github.event_name == 'workflow_dispatch' && inputs.resume_run_id != '')
+          !(github.event_name == 'workflow_dispatch' &&
+          inputs.resume_run_id != '' && !inputs.dry_run)
         uses: nick-fields/retry@v3
         with:
           timeout_minutes: 20
@@ -257,6 +258,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: daily-podcast-${{ env.EPISODE_DATE }}
+      - name: Refresh current indexes before applying episode
+        uses: nick-fields/retry@v3
+        with:
+          timeout_minutes: 10
+          max_attempts: 3
+          retry_wait_seconds: 20
+          command: >-
+            python -c "from pathlib import Path; from news_podcast.archive_upload import download_feed_artifacts; download_feed_artifacts(Path('docs'))"
       - name: Upload or reuse episode audio and update local indexes
         run: |
           AUDIO_FILE=$(find episodes -maxdepth 1 -type f -name "${EPISODE_DATE}*.m4a" -print -quit)
@@ -294,6 +303,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: daily-podcast-state-${{ env.EPISODE_DATE }}
+          path: docs
       - run: news-podcast publish --target episodes
 
   publish_feed:
@@ -315,6 +325,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: daily-podcast-state-${{ env.EPISODE_DATE }}
+          path: docs
       - run: news-podcast publish --target feed
 
   verify:
@@ -328,12 +339,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: daily-podcast-state-${{ env.EPISODE_DATE }}
+          path: docs
       - name: Verify public audio and indexes
         run: |
           python <<'PY'
           import json
           import os
           import time
+          import xml.etree.ElementTree as ET
           from pathlib import Path
           from urllib.parse import quote
           from urllib.request import Request, urlopen
@@ -353,14 +366,19 @@ jobs:
                   with urlopen(f"{base}/episodes.json?verify={token}", timeout=120) as response:
                       public_episodes = json.load(response)
                   with urlopen(f"{base}/feed.xml?verify={token}", timeout=120) as response:
-                      public_feed = response.read().decode("utf-8")
+                      public_feed = ET.fromstring(response.read())
+                  public_feed_urls = {
+                      enclosure.get("url")
+                      for enclosure in public_feed.iter("enclosure")
+                      if enclosure.get("url")
+                  }
                   with urlopen(Request(audio_url, method="HEAD"), timeout=120) as response:
                       public_size = int(response.headers.get("Content-Length") or 0)
                   public_match = [ep for ep in public_episodes if ep.get("date") == episode_date]
                   if (
                       len(public_match) == 1
                       and public_match[0].get("url") == episode["url"]
-                      and episode["url"] in public_feed
+                      and episode["url"] in public_feed_urls
                       and public_size == int(episode["length"])
                   ):
                       print(f"Verified public episode {episode_date} on attempt {attempt}")

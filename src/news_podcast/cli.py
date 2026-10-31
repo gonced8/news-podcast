@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import re
 import sys
 from datetime import date
@@ -405,8 +406,14 @@ def cmd_add_episode(
 
 def cmd_publish(feed_path: Path, episodes_path: Path, target: str = "all") -> None:
     """Upload one or both feed artifacts to the Archive.org item."""
-    from news_podcast.archive_upload import upload_feed_files
+    from news_podcast.archive_upload import reconcile_feed_artifacts, upload_feed_files
 
+    preferred_date = (os.environ.get("EPISODE_DATE") or "").strip() or None
+    reconcile_feed_artifacts(
+        feed_path,
+        episodes_path,
+        prefer_local_date=preferred_date,
+    )
     upload_feed_files(feed_path, episodes_path, target=target)
     logger.info("Published target=%s to Internet Archive", target)
 

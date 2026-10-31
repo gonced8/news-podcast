@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -97,6 +98,102 @@ def test_upload_feed_file_disables_derivation(monkeypatch, tmp_path: Path) -> No
     archive_upload.upload_feed_file(episodes, "episodes.json")
 
     assert seen[0][1]["queue_derive"] is False
+
+
+def test_reconcile_feed_artifacts_preserves_newer_public_episodes(
+    monkeypatch, tmp_path: Path
+) -> None:
+    docs = tmp_path / "docs"
+    episodes = docs / "_data" / "episodes.json"
+    feed = docs / "feed.xml"
+    episodes.parent.mkdir(parents=True)
+    old_checkpoint = [
+        {
+            "date": "2026-10-30",
+            "title": "Stale copy of newer episode",
+            "description": "Stale",
+            "pub_date": "2026-10-30T01:00:00+00:00",
+            "url": "https://example.test/stale.m4a",
+            "length": 5,
+        },
+        {
+            "date": "2026-10-29",
+            "title": "Recovered episode",
+            "description": "Recovered",
+            "pub_date": "2026-10-30T01:00:00+00:00",
+            "url": "https://example.test/recovered.m4a",
+            "length": 10,
+        }
+    ]
+    episodes.write_text(json.dumps(old_checkpoint), encoding="utf-8")
+    feed.write_text("<rss />", encoding="utf-8")
+
+    def fake_download(remote_docs: Path) -> None:
+        remote_episodes = remote_docs / "_data" / "episodes.json"
+        remote_episodes.parent.mkdir(parents=True)
+        remote_episodes.write_text(
+            json.dumps(
+                [
+                    {
+                        "date": "2026-10-30",
+                        "title": "Newer public episode",
+                        "description": "Public",
+                        "pub_date": "2026-10-31T01:00:00+00:00",
+                        "url": "https://example.test/newer.m4a?x=1&y=2",
+                        "length": 20,
+                    }
+                ]
+            ),
+            encoding="utf-8",
+        )
+        (remote_docs / "feed.xml").write_text("<rss />", encoding="utf-8")
+
+    monkeypatch.setattr(archive_upload, "download_feed_artifacts", fake_download)
+
+    archive_upload.reconcile_feed_artifacts(feed, episodes)
+
+    merged = json.loads(episodes.read_text(encoding="utf-8"))
+    assert [episode["date"] for episode in merged] == ["2026-10-30", "2026-10-29"]
+    assert merged[0]["title"] == "Newer public episode"
+    assert "https://example.test/newer.m4a?x=1&amp;y=2" in feed.read_text(encoding="utf-8")
+
+
+def test_reconcile_feed_artifacts_prefers_current_runs_episode(
+    monkeypatch, tmp_path: Path
+) -> None:
+    docs = tmp_path / "docs"
+    episodes = docs / "_data" / "episodes.json"
+    feed = docs / "feed.xml"
+    episodes.parent.mkdir(parents=True)
+    local = {
+        "date": "2026-10-30",
+        "title": "Completed episode",
+        "description": "Local",
+        "pub_date": "2026-10-31T01:00:00+00:00",
+        "url": "https://example.test/completed.m4a",
+        "length": 20,
+    }
+    episodes.write_text(json.dumps([local]), encoding="utf-8")
+
+    def fake_download(remote_docs: Path) -> None:
+        remote_episodes = remote_docs / "_data" / "episodes.json"
+        remote_episodes.parent.mkdir(parents=True)
+        remote_episodes.write_text(
+            json.dumps([{**local, "title": "Placeholder", "url": ""}]),
+            encoding="utf-8",
+        )
+        (remote_docs / "feed.xml").write_text("<rss />", encoding="utf-8")
+
+    monkeypatch.setattr(archive_upload, "download_feed_artifacts", fake_download)
+
+    archive_upload.reconcile_feed_artifacts(
+        feed,
+        episodes,
+        prefer_local_date="2026-10-30",
+    )
+
+    merged = json.loads(episodes.read_text(encoding="utf-8"))
+    assert merged == [local]
 
 
 def test_upload_episode_skips_identical_remote_file(monkeypatch, tmp_path: Path) -> None:
