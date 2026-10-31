@@ -26,3 +26,6 @@ jobs:
 
       - name: Ruff
         run: make lint
+
+      - name: Tests
+        run: python -m pytest -q

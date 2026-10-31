@@ -284,7 +284,7 @@ def update_episode_url(
     articles: list[dict] | None = None,
 ) -> bool:
     """
-    Find an episode with the given date and no URL; set its URL metadata and rebuild feed.
+    Find an episode with the given date; set its URL metadata and rebuild the feed.
 
     Besides URL/length/duration, this can also backfill title/description/articles when
     placeholders were created without complete metadata.
@@ -295,7 +295,7 @@ def update_episode_url(
     episodes = load_episodes_json(episodes_path)
     date_str = episode_date.isoformat()
     for ep in episodes:
-        if ep.get("date") == date_str and not (ep.get("url") or "").strip():
+        if ep.get("date") == date_str:
             ep["url"] = url
             if length is not None:
                 ep["length"] = length
