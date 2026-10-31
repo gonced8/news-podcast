@@ -403,12 +403,12 @@ def cmd_add_episode(
         logger.info("Episode added (no URL yet); run upload to set URL later.")
 
 
-def cmd_publish(feed_path: Path, episodes_path: Path) -> None:
-    """Upload feed.xml and episodes.json to the Archive.org item."""
+def cmd_publish(feed_path: Path, episodes_path: Path, target: str = "all") -> None:
+    """Upload one or both feed artifacts to the Archive.org item."""
     from news_podcast.archive_upload import upload_feed_files
 
-    upload_feed_files(feed_path, episodes_path)
-    logger.info("Published %s and %s to Internet Archive", feed_path, episodes_path)
+    upload_feed_files(feed_path, episodes_path, target=target)
+    logger.info("Published target=%s to Internet Archive", target)
 
 
 def cmd_backfill_durations(audios_dir: Path, docs_dir: Path) -> None:
@@ -514,6 +514,12 @@ def main() -> None:
         default=None,
         metavar="PATH",
         help="Path to episodes.json (default: ./docs/_data/episodes.json)",
+    )
+    publish_parser.add_argument(
+        "--target",
+        choices=("episodes", "feed", "all"),
+        default="all",
+        help="Publish episodes.json, feed.xml, or both in that order (default: all)",
     )
 
     # collect
@@ -694,7 +700,7 @@ def main() -> None:
         docs = _default_docs_dir().resolve()
         feed_path = (args.feed or (docs / "feed.xml")).resolve()
         episodes_path = (args.episodes or (docs / "_data" / "episodes.json")).resolve()
-        cmd_publish(feed_path, episodes_path)
+        cmd_publish(feed_path, episodes_path, target=args.target)
         return
 
     if args.command == "collect":

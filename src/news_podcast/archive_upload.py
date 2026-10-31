@@ -7,11 +7,14 @@ at https://archive.org/account/s3.php and set ARCHIVE_ACCESS_KEY and ARCHIVE_SEC
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import os
 import re
+import time
 from pathlib import Path
+from typing import Callable
 
 import requests
 from internetarchive import upload as ia_upload
@@ -21,6 +24,8 @@ logger = logging.getLogger(__name__)
 # Default item identifier for the podcast (one item = one show, many episode files)
 DEFAULT_ITEM_ID = "news-podcast-gonced8"
 BASE_URL = "https://archive.org/download"
+METADATA_URL = "https://archive.org/metadata"
+IA_UPLOAD_RETRY_DELAYS = (60, 120, 240, 480, 900)
 
 
 def get_item_id() -> str:
@@ -115,34 +120,134 @@ def download_feed_artifacts(docs_dir: Path) -> None:
     logger.info("Downloaded %s -> %s", json_url, json_dest)
 
 
-def upload_feed_files(feed_path: Path, episodes_path: Path) -> None:
-    """Upload feed.xml and episodes.json to the configured Archive.org item."""
-    feed_path = Path(feed_path)
-    episodes_path = Path(episodes_path)
-    if not feed_path.is_file():
-        raise FileNotFoundError(feed_path)
-    if not episodes_path.is_file():
-        raise FileNotFoundError(episodes_path)
+def _is_retryable_upload_error(exc: BaseException) -> bool:
+    """Return whether an Archive upload failure is likely to be transient."""
+    response = getattr(exc, "response", None)
+    status_code = getattr(response, "status_code", None)
+    if status_code in {429, 502, 503, 504}:
+        return True
+    message = str(exc).lower()
+    return any(
+        marker in message
+        for marker in (
+            "429",
+            "502",
+            "503",
+            "504",
+            "slow down",
+            "total_tasks_queued",
+        )
+    )
+
+
+def _upload_named_file(
+    local_path: Path,
+    remote_name: str,
+    *,
+    queue_derive: bool | None = None,
+    retry_delays: tuple[int, ...] = IA_UPLOAD_RETRY_DELAYS,
+    sleep_fn: Callable[[float], None] = time.sleep,
+) -> None:
+    """Upload one file, retrying only transient Archive.org failures."""
     item_id = get_item_id()
     access_key = os.environ.get("ARCHIVE_ACCESS_KEY")
     secret_key = os.environ.get("ARCHIVE_SECRET_KEY")
-    kwargs = {
-        "feed.xml": str(feed_path),
-        "episodes.json": str(episodes_path),
-    }
-    logger.info("Uploading feed.xml and episodes.json to Archive.org item=%s", item_id)
-    r = ia_upload(
-        item_id,
-        kwargs,
-        access_key=access_key,
-        secret_key=secret_key,
-    )
-    if r and len(r) > 0:
-        code = getattr(r[0], "status_code", None)
-        if code is not None and code not in (200, 201):
-            logger.error("Archive.org upload failed: status_code=%s response=%s", code, r)
-            raise RuntimeError(f"Archive.org upload failed: {r}")
-    logger.info("Published feed artifacts to %s/%s", BASE_URL, item_id)
+
+    for attempt in range(1, len(retry_delays) + 2):
+        try:
+            responses = ia_upload(
+                item_id,
+                {remote_name: str(local_path)},
+                access_key=access_key,
+                secret_key=secret_key,
+                queue_derive=queue_derive,
+                verify=True,
+                retries=0,
+            )
+            for response in responses or []:
+                code = getattr(response, "status_code", None)
+                if code is not None and code not in (200, 201):
+                    raise RuntimeError(
+                        f"Archive.org upload failed: status_code={code} response={response}"
+                    )
+            return
+        except Exception as exc:
+            if attempt > len(retry_delays) or not _is_retryable_upload_error(exc):
+                raise
+            delay = retry_delays[attempt - 1]
+            logger.warning(
+                "Transient Archive.org upload failure for %s (attempt %d/%d): %s; "
+                "retrying in %ds",
+                remote_name,
+                attempt,
+                len(retry_delays) + 1,
+                exc,
+                delay,
+            )
+            sleep_fn(delay)
+
+
+def upload_feed_file(local_path: Path, remote_name: str) -> None:
+    """Upload one public feed artifact to the configured Archive.org item."""
+    local_path = Path(local_path)
+    if remote_name not in {"feed.xml", "episodes.json"}:
+        raise ValueError(f"Unsupported feed artifact: {remote_name}")
+    if not local_path.is_file():
+        raise FileNotFoundError(local_path)
+    item_id = get_item_id()
+    logger.info("Uploading %s to Archive.org item=%s", remote_name, item_id)
+    # These files are consumed directly and do not need IA derivatives. Avoiding
+    # a derive task also avoids unnecessary pressure on IA's global task queue.
+    _upload_named_file(local_path, remote_name, queue_derive=False)
+    logger.info("Published %s to %s/%s/%s", remote_name, BASE_URL, item_id, remote_name)
+
+
+def upload_feed_files(
+    feed_path: Path,
+    episodes_path: Path,
+    *,
+    target: str = "all",
+) -> None:
+    """Upload one or both public feed artifacts to Archive.org."""
+    feed_path = Path(feed_path)
+    episodes_path = Path(episodes_path)
+    if target not in {"episodes", "feed", "all"}:
+        raise ValueError(f"Unsupported publish target: {target}")
+    # Publish the website index first. If the feed upload then fails, the website
+    # can already expose the episode and the feed-only job can be retried safely.
+    if target in {"episodes", "all"}:
+        upload_feed_file(episodes_path, "episodes.json")
+    if target in {"feed", "all"}:
+        upload_feed_file(feed_path, "feed.xml")
+
+
+def _file_md5(path: Path) -> str:
+    digest = hashlib.md5(usedforsecurity=False)
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _remote_file_matches(local_path: Path, remote_name: str, item_id: str) -> bool:
+    """Return whether IA metadata reports the same remote file size and MD5."""
+    try:
+        response = requests.get(f"{METADATA_URL}/{item_id}", timeout=120)
+        response.raise_for_status()
+        files = response.json().get("files", [])
+    except (requests.RequestException, ValueError, AttributeError) as exc:
+        logger.warning("Could not inspect Archive.org metadata; upload will continue: %s", exc)
+        return False
+
+    expected_size = str(local_path.stat().st_size)
+    expected_md5: str | None = None
+    for remote in files:
+        if remote.get("name") != remote_name or str(remote.get("size")) != expected_size:
+            continue
+        if expected_md5 is None:
+            expected_md5 = _file_md5(local_path)
+        return str(remote.get("md5") or "").lower() == expected_md5
+    return False
 
 
 def upload_episode(
@@ -166,21 +271,11 @@ def upload_episode(
     # Use the last path part as the remote filename (e.g. 2025-02-25.mp3)
     remote_name = Path(object_key).name
     size_mb = local_path.stat().st_size / (1024 * 1024)
-    logger.info("Uploading to Archive.org item=%s file=%s (%.2f MB)", item_id, remote_name, size_mb)
-    access_key = os.environ.get("ARCHIVE_ACCESS_KEY")
-    secret_key = os.environ.get("ARCHIVE_SECRET_KEY")
-    kwargs = {remote_name: str(local_path)}
-    r = ia_upload(
-        item_id,
-        kwargs,
-        access_key=access_key,
-        secret_key=secret_key,
-    )
-    if r and len(r) > 0:
-        code = getattr(r[0], "status_code", None)
-        if code is not None and code not in (200, 201):
-            logger.error("Archive.org upload failed: status_code=%s response=%s", code, r)
-            raise RuntimeError(f"Archive.org upload failed: {r}")
     url = f"{BASE_URL}/{item_id}/{remote_name}"
+    if _remote_file_matches(local_path, remote_name, item_id):
+        logger.info("Archive.org already has identical file; skipping upload: %s", url)
+        return url
+    logger.info("Uploading to Archive.org item=%s file=%s (%.2f MB)", item_id, remote_name, size_mb)
+    _upload_named_file(local_path, remote_name)
     logger.info("Archive.org upload succeeded: %s", url)
     return url
