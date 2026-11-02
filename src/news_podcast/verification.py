@@ -7,10 +7,20 @@ import json
 import time
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
+from http.client import HTTPException
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 from urllib.request import Request, urlopen
+
+VERIFICATION_ERRORS = (
+    OSError,
+    ValueError,
+    TypeError,
+    AttributeError,
+    ET.ParseError,
+    HTTPException,
+)
 
 
 def _cache_busted(url: str, token: int) -> str:
@@ -64,7 +74,7 @@ def verify_publication(
         try:
             with opener(episodes_url, timeout=request_timeout) as response:
                 public_episodes = json.load(response)
-        except Exception as exc:
+        except VERIFICATION_ERRORS as exc:
             failures.append(f"episodes.json ({episodes_url}): {type(exc).__name__}: {exc}")
 
         feed_url = _cache_busted(f"{base}/feed.xml", token)
@@ -76,7 +86,7 @@ def verify_publication(
                 for enclosure in public_feed.iter("enclosure")
                 if enclosure.get("url")
             }
-        except Exception as exc:
+        except VERIFICATION_ERRORS as exc:
             failures.append(f"feed.xml ({feed_url}): {type(exc).__name__}: {exc}")
 
         checked_audio_url = _cache_busted(audio_url, token)
@@ -84,7 +94,7 @@ def verify_publication(
             request = Request(checked_audio_url, method="HEAD")
             with opener(request, timeout=request_timeout) as response:
                 public_size = int(response.headers.get("Content-Length") or 0)
-        except Exception as exc:
+        except VERIFICATION_ERRORS as exc:
             failures.append(f"audio ({checked_audio_url}): {type(exc).__name__}: {exc}")
 
         if public_episodes is not None:
