@@ -55,10 +55,6 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - name: Install ffmpeg (ffprobe)
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
@@ -250,10 +246,6 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - name: Install ffmpeg (ffprobe)
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
       - run: pip install -e .
       - uses: actions/download-artifact@v4
         with:
