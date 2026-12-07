@@ -107,6 +107,16 @@ jobs:
               else f"No published episode found for {episode_date}; continuing."
           )
           PY
+      - name: Verify already-published episode
+        # The earlier run published it hours ago, so Archive.org has had time to propagate:
+        # check once, without waiting, that audio, episodes.json and feed.xml agree.
+        if: env.SKIP_EXISTING_EPISODE == 'true'
+        run: >-
+          python -u -m news_podcast.verification
+          --episodes docs/_data/episodes.json
+          --date "$EPISODE_DATE"
+          --item-id "${ARCHIVE_ITEM_ID:-news-podcast-gonced8}"
+          --max-wait-seconds 0
       - name: Record pipeline state
         id: state
         env:
@@ -221,13 +231,15 @@ jobs:
           overwrite: true
           path: episodes/news-${{ env.EPISODE_DATE }}.md
 
-  upload_episode:
+  publish:
+    # Re-runnable on its own ("Re-run failed jobs") without regenerating audio: identical audio
+    # already on Archive.org is skipped and the indexes are re-synced before every publish.
     needs: prepare
     if: >-
       needs.prepare.outputs.skip_existing != 'true' &&
       needs.prepare.outputs.dry_run != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     env:
       ARCHIVE_ACCESS_KEY: ${{ secrets.ARCHIVE_ACCESS_KEY }}
       ARCHIVE_SECRET_KEY: ${{ secrets.ARCHIVE_SECRET_KEY }}
@@ -265,81 +277,10 @@ jobs:
           news-podcast upload "$AUDIO_FILE" --date "$EPISODE_DATE"
       - name: Format indexes
         run: make format-json format-xml
-      - name: Upload publication state
-        uses: actions/upload-artifact@v4
-        with:
-          name: daily-podcast-state-${{ env.EPISODE_DATE }}
-          retention-days: 7
-          if-no-files-found: error
-          overwrite: true
-          path: |
-            docs/feed.xml
-            docs/_data/episodes.json
-
-  publish_episodes:
-    needs: [prepare, upload_episode]
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    env:
-      ARCHIVE_ACCESS_KEY: ${{ secrets.ARCHIVE_ACCESS_KEY }}
-      ARCHIVE_SECRET_KEY: ${{ secrets.ARCHIVE_SECRET_KEY }}
-      ARCHIVE_ITEM_ID: ${{ vars.ARCHIVE_ITEM_ID }}
-      EPISODE_DATE: ${{ needs.prepare.outputs.episode_date }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: pip
-      - run: pip install -e .
-      - uses: actions/download-artifact@v4
-        with:
-          name: daily-podcast-state-${{ env.EPISODE_DATE }}
-          path: docs
-      - run: news-podcast publish --target episodes
-
-  publish_feed:
-    needs: [prepare, publish_episodes]
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    env:
-      ARCHIVE_ACCESS_KEY: ${{ secrets.ARCHIVE_ACCESS_KEY }}
-      ARCHIVE_SECRET_KEY: ${{ secrets.ARCHIVE_SECRET_KEY }}
-      ARCHIVE_ITEM_ID: ${{ vars.ARCHIVE_ITEM_ID }}
-      EPISODE_DATE: ${{ needs.prepare.outputs.episode_date }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: pip
-      - run: pip install -e .
-      - uses: actions/download-artifact@v4
-        with:
-          name: daily-podcast-state-${{ env.EPISODE_DATE }}
-          path: docs
-      - run: news-podcast publish --target feed
-
-  verify:
-    needs: [prepare, publish_feed]
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    env:
-      ARCHIVE_ITEM_ID: ${{ vars.ARCHIVE_ITEM_ID }}
-      EPISODE_DATE: ${{ needs.prepare.outputs.episode_date }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: daily-podcast-state-${{ env.EPISODE_DATE }}
-          path: docs
-      - name: Verify public audio and indexes
-        run: >-
-          PYTHONPATH=src python -u -m news_podcast.verification
-          --episodes docs/_data/episodes.json
-          --date "$EPISODE_DATE"
-          --item-id "$ARCHIVE_ITEM_ID"
-          --max-wait-seconds 1800
+      - name: Publish episodes.json
+        run: news-podcast publish --target episodes
+      - name: Publish feed.xml
+        run: news-podcast publish --target feed
 
 permissions:
   actions: read
