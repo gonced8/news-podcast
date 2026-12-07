@@ -7,7 +7,7 @@ import json
 import logging
 import os
 from collections import defaultdict
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -347,11 +347,15 @@ def append_episode_and_save_feed(
     episodes_path = docs_dir / "_data" / "episodes.json"
     episodes = load_episodes_json(episodes_path)
     logger.info("Loaded %d existing episodes from %s", len(episodes), episodes_path)
-    # pub_date = when the episode is published (today in UTC), not the news date (episode_date)
+    # pub_date = when the episode is published (today in UTC), not the news date (episode_date).
+    # Backfilled episodes keep the day they would have been published (episode_date + 1).
     now_utc = datetime.now(timezone.utc)
-    today_utc = date(now_utc.year, now_utc.month, now_utc.day)
+    publish_day = min(
+        date(now_utc.year, now_utc.month, now_utc.day),
+        episode_date + timedelta(days=1),
+    )
     pub_date = datetime(
-        today_utc.year, today_utc.month, today_utc.day, 1, 0, 0, tzinfo=timezone.utc
+        publish_day.year, publish_day.month, publish_day.day, 1, 0, 0, tzinfo=timezone.utc
     )
     new_ep = {
         "title": title,
@@ -376,7 +380,13 @@ def append_episode_and_save_feed(
             }
             for a in articles
         ]
-    episodes.insert(0, new_ep)
+    # Keep newest-first order by news date (backfilled episodes go in their place, not on top).
+    new_date = new_ep["date"]
+    position = next(
+        (i for i, ep in enumerate(episodes) if str(ep.get("date") or "") < new_date),
+        len(episodes),
+    )
+    episodes.insert(position, new_ep)
     save_episodes_json(episodes_path, episodes)
     feed_xml = build_feed_xml(episodes)
     feed_path = docs_dir / "feed.xml"

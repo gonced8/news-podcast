@@ -27,6 +27,9 @@ DEFAULT_ITEM_ID = "news-podcast-gonced8"
 BASE_URL = "https://archive.org/download"
 METADATA_URL = "https://archive.org/metadata"
 IA_UPLOAD_RETRY_DELAYS = (60, 120, 240, 480, 900)
+# Archive.org briefly answers 403 for a file that was just replaced (its task is still running).
+IA_DOWNLOAD_RETRY_STATUSES = {403, 429, 500, 502, 503, 504}
+IA_DOWNLOAD_RETRY_DELAYS = (15, 30, 60, 120, 240)
 
 
 def get_item_id() -> str:
@@ -74,6 +77,19 @@ def _artifact_urls() -> tuple[str, str]:
     return f"{base}/feed.xml", f"{base}/episodes.json"
 
 
+def _get_artifact(url: str) -> requests.Response:
+    """GET a public item file, retrying the transient errors Archive.org returns after writes."""
+    for delay in (*IA_DOWNLOAD_RETRY_DELAYS, None):
+        response = requests.get(url, timeout=120)
+        if response.status_code not in IA_DOWNLOAD_RETRY_STATUSES or delay is None:
+            return response
+        logger.warning(
+            "GET %s returned %d; retrying in %ds", url, response.status_code, delay
+        )
+        time.sleep(delay)
+    raise AssertionError("unreachable")
+
+
 def download_feed_artifacts(docs_dir: Path) -> None:
     """
     Download feed.xml and episodes.json from the Archive item into docs_dir.
@@ -89,7 +105,7 @@ def download_feed_artifacts(docs_dir: Path) -> None:
     feed_dest = docs_dir / "feed.xml"
     json_dest = data_dir / "episodes.json"
 
-    r_feed = requests.get(feed_url, timeout=120)
+    r_feed = _get_artifact(feed_url)
     if r_feed.status_code == 404:
         raise RuntimeError(
             "No feed.xml on Internet Archive yet. Create minimal docs/feed.xml and "
@@ -100,7 +116,7 @@ def download_feed_artifacts(docs_dir: Path) -> None:
     feed_dest.write_text(r_feed.text, encoding="utf-8")
     logger.info("Downloaded %s -> %s", feed_url, feed_dest)
 
-    r_json = requests.get(json_url, timeout=120)
+    r_json = _get_artifact(json_url)
     if r_json.status_code == 404:
         raise RuntimeError(
             "No episodes.json on Internet Archive yet. Create minimal docs/_data/episodes.json "

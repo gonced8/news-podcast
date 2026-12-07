@@ -233,3 +233,23 @@ def test_remote_file_matches_size_and_md5(monkeypatch, tmp_path: Path) -> None:
     monkeypatch.setattr(archive_upload.requests, "get", lambda *args, **kwargs: FakeResponse())
 
     assert archive_upload._remote_file_matches(audio, "episode.m4a", "podcast-item")
+
+
+
+def test_download_feed_artifacts_retries_transient_403(tmp_path, monkeypatch):
+    responses = [
+        SimpleNamespace(status_code=200, text="<rss/>", raise_for_status=lambda: None),
+        SimpleNamespace(status_code=403, text="", raise_for_status=lambda: None),
+        SimpleNamespace(
+            status_code=200, text="[]", raise_for_status=lambda: None, json=lambda: []
+        ),
+    ]
+    sleeps = []
+    monkeypatch.setattr(archive_upload.requests, "get", lambda *a, **k: responses.pop(0))
+    monkeypatch.setattr(archive_upload.time, "sleep", sleeps.append)
+
+    archive_upload.download_feed_artifacts(tmp_path)
+
+    assert (tmp_path / "_data" / "episodes.json").read_text() == "[]\n"
+    assert responses == []
+    assert sleeps == [archive_upload.IA_DOWNLOAD_RETRY_DELAYS[0]]
