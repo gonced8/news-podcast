@@ -29,7 +29,9 @@ Generates a ~20-minute daily podcast episode in European Portuguese (pt-PT) with
 
 No GNews or other news API key is required; news comes from the public Google News RSS (Portugal edition).
 
-**CI no longer pushes `feed.xml` or `episodes.json` to git.** The workflow uses read-only repository permissions and publishes through resumable jobs: prepare/generate, upload audio, publish `episodes.json`, publish `feed.xml`, and verify. A failed publishing job can therefore be re-run without regenerating the audio.
+**CI no longer pushes `feed.xml` or `episodes.json` to git.** The workflow uses read-only repository permissions and has two jobs: `prepare` (collect news, generate audio, save it as an artifact) and `publish` (upload audio, publish `episodes.json`, then `feed.xml`). A failed `publish` job can be re-run (**Re-run failed jobs**) without regenerating the audio: identical audio already on Archive.org is skipped and the indexes are re-synced first.
+
+There is no blocking verification after publishing (Archive.org sometimes takes over 30 minutes to serve updated files). Instead, the second daily scheduled run, which finds the episode already published, checks once that the audio, `episodes.json` and `feed.xml` on Archive.org agree, and fails if they do not.
 
 **Article count and order:** We pull from nine feeds (main + Portugal + seven topics), then deduplicate by URL. Articles are ordered **main news first, then topics**; within each feed we keep **Google’s RSS order** (relevance-based, not chronological — Google doesn’t document the exact algorithm). We cap at **5 articles per topic by default** (so up to 45 total); set `NEWS_MAX_ARTICLES_PER_FEED` to change the per-topic cap. The generated Markdown lists each article with its **topic** (e.g. **Tópico:** Main). Results are limited to **pubDate on the previous calendar day in Lisbon**.
 
