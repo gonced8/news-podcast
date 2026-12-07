@@ -6,6 +6,7 @@ import html
 import logging
 import os
 import re
+import urllib.parse
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
@@ -51,6 +52,74 @@ FEED_LABELS = [
 ]
 # Order for the doc: Main first, then topic feeds (by this index).
 FEED_ORDER = {label: i for i, label in enumerate(FEED_LABELS)}
+
+# Topic feeds only keep the last few days. For older dates (backfills) we use Google News
+# search with after:/before: bounds, restricted to news-site sections (plain keyword search
+# returns mostly local press releases). Google ignores the date bounds when site: filters are
+# combined with OR, so each topic uses several single-site queries whose results are interleaved.
+# "{ymd}" is replaced by the target date as YYYY/MM/DD (Público puts it in article paths).
+BACKFILL_MIN_AGE_DAYS = 3
+BACKFILL_SEARCH_QUERIES: dict[str, list[str]] = {
+    "Principal": ["site:rtp.pt/noticias/politica", "site:rtp.pt/noticias/pais"],
+    "Portugal": ["site:sicnoticias.pt/pais", "site:publico.pt/{ymd}/sociedade"],
+    "Mundo": ["site:rtp.pt/noticias/mundo", "site:publico.pt/{ymd}/mundo"],
+    "Negócios": ["site:rtp.pt/noticias/economia", "site:publico.pt/{ymd}/economia"],
+    "Tecnologia": ["site:noticiasaominuto.com/tech", "site:pplware.sapo.pt"],
+    "Ciência": ["site:publico.pt/{ymd}/ciencia", "ciência site:sicnoticias.pt"],
+    "Saúde": ["site:healthnews.pt/{ymd}", "saúde site:sicnoticias.pt"],
+    "Entretenimento": [
+        "site:sicnoticias.pt/cultura",
+        "site:rtp.pt/noticias/cultura",
+        "site:noticiasaominuto.com/fama",
+    ],
+    "Desporto": ["site:rtp.pt/noticias/desporto", "site:publico.pt/{ymd}/desporto"],
+}
+
+
+def is_backfill_date(target_date: date, today: date | None = None) -> bool:
+    """True when target_date is too old for the regular (recent-only) topic feeds."""
+    if today is None:
+        today = datetime.now(LISBON).date()
+    return (today - target_date).days >= BACKFILL_MIN_AGE_DAYS
+
+
+def backfill_feed_urls(target_date: date) -> dict[str, list[str]]:
+    """Date-bounded Google News search feeds (Portugal edition) for target_date, per topic."""
+    after = (target_date - timedelta(days=1)).isoformat()
+    before = (target_date + timedelta(days=1)).isoformat()
+    ymd = target_date.strftime("%Y/%m/%d")
+    return {
+        label: [
+            "https://news.google.com/rss/search?q="
+            + urllib.parse.quote_plus(
+                f"{query.format(ymd=ymd)} after:{after} before:{before}"
+            )
+            + f"&{_PORTUGAL_PARAMS}"
+            for query in queries
+        ]
+        for label, queries in BACKFILL_SEARCH_QUERIES.items()
+    }
+
+
+def _interleave(batches: list[list[Article]]) -> list[Article]:
+    """Round-robin merge so every source of a topic contributes to its first articles."""
+    result: list[Article] = []
+    for i in range(max((len(b) for b in batches), default=0)):
+        result.extend(b[i] for b in batches if i < len(b))
+    return result
+
+
+def _fetch_backfill_feed(urls: list[str], target_date: date, source_feed: str) -> list[Article]:
+    batches = []
+    for url in urls:
+        try:
+            batches.append(_fetch_one_feed(url, target_date, source_feed=source_feed))
+        except Exception as e:  # noqa: BLE001
+            logger.error("Backfill search for %s failed (skipping): %s", source_feed, e)
+    if urls and not batches:
+        raise RuntimeError(f"All backfill searches failed for {source_feed}")
+    return _interleave(batches)
+
 
 # Max articles per feed/topic after dedup. Override with NEWS_MAX_ARTICLES_PER_FEED env.
 DEFAULT_MAX_ARTICLES_PER_FEED = 5
@@ -165,11 +234,19 @@ def fetch_articles_for_date(target_date: date) -> list[Article]:
     seen_urls: set[str] = set()
     merged: list[Article] = []
 
+    backfill = is_backfill_date(target_date)
+    backfill_urls = backfill_feed_urls(target_date) if backfill else {}
+    if backfill:
+        logger.info("Date %s is older than the topic feeds; using date-bounded search", target_date)
+
     for i, feed_url in enumerate(ALL_PORTUGAL_FEEDS):
         label = FEED_LABELS[i] if i < len(FEED_LABELS) else f"Feed_{i}"
         logger.info("Fetching RSS feed: %s", label)
         try:
-            batch = _fetch_one_feed(feed_url, target_date, source_feed=label)
+            if backfill:
+                batch = _fetch_backfill_feed(backfill_urls.get(label, []), target_date, label)
+            else:
+                batch = _fetch_one_feed(feed_url, target_date, source_feed=label)
             new_from_feed = sum(1 for a in batch if a.url and a.url not in seen_urls)
             for a in batch:
                 if a.url and a.url not in seen_urls:
